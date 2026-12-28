@@ -67,7 +67,9 @@ Changed in the assembly steps only: wall and floor fixing now comes before the c
 Drawn terminal to terminal in the CAD's Build it tab, steps 46-62, 100 wires; GPIO map in the tab "خريطة التوصيل".
 - Battery + > 30 A fuse > isolator > controller BAT+. Panel > 15 A inline fuse > PV+, connected last, disconnected first
 - LOAD+ > 3-way fuse box, 5 A each: F2 > emergency stop NC > motor drivers; F3 > XL4015 at 5.1 V > ESP32, camera, HC-SR04; F4 > LEDs and metal sensor. All grounds meet at terminals 7-12 from LOAD-
-- Open: no hole or gland drawn for the panel cable; panel fuse needs an inline holder; at 1 A per coil the cradle may lack torque with a full 2 L bottle; door switches stop the motors in software only; driver-board terminals, camera pins 21/47, controller terminal order and motor ratings unconfirmed; Pi 5 not wired
+- Open: no hole or gland drawn for the panel cable; panel fuse needs an inline holder; at 1 A per coil the cradle may lack torque with a full 2 L bottle; driver-board terminals, camera pins 21/47, controller terminal order and motor ratings unconfirmed; Pi 5 not wired
+- Door cut-off (user request, schematic draft 0.2): each door gets a second micro switch. SW9-SW11 sit in series after the emergency stop and cut the motor 12 V without the program; SW6-SW8 still tell the ESP32. Uses 11 of the 12 switches. Not in the CAD: no mounting drawn. Switch rating at 12 V DC unconfirmed
+- Camera: OV3660 on the ESP32-S3-CAM, serial link to the main ESP32. An ESP32-C3 was considered; it has no camera port. Ribbon pin order unconfirmed
 - Metal sensor: one sensor misses a 115 mm can in about half of the possible resting positions. Three sensors proposed, not accepted yet
 
 ## Wind and water tests (28 Dec 2026, simplified simulations, not checked against real tests)

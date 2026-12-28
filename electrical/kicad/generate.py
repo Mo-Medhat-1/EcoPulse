@@ -87,7 +87,8 @@ DRV = box('DRV8825_on_expansion_board', [('EN', 'EN'), ('M0', 'M0'), ('M1', 'M1'
 MOT = box('Stepper_4wire', [('B-', 'coil 2 -'), ('B+', 'coil 2 +'), ('A+', 'coil 1 +'), ('A-', 'coil 1 -')], [], 20.32, 'M', 'Find each coil with a multimeter')
 US = box('HC-SR04', [], [('1', 'VCC'), ('2', 'TRIG'), ('3', 'ECHO'), ('4', 'GND')], 15.24, 'US')
 PROX = box('MetalSensor_NPN_NO_12V', [], [('BN', 'brown 12V'), ('BK', 'black out'), ('BU', 'blue 0V')], 25.4, 'B', 'NPN normally open')
-CAM = box('ESP32-S3-CAM', [('5V', '5V'), ('GND', 'GND'), ('47', 'GPIO47 RX'), ('21', 'GPIO21 TX')], [], 25.4, 'U', 'Pins 21/47 NOT confirmed')
+CAM = box('ESP32-S3-CAM', [('47', 'GPIO47 RX'), ('21', 'GPIO21 TX'), ('5V', '5V'), ('GND', 'GND')], [('FPC', 'camera ribbon')], 35.56, 'U', 'Pins 21/47 NOT confirmed')
+OV = box('OV3660_camera', [('FPC', '24-pin ribbon')], [], 25.4, 'J', 'WS-OV3660-8225N-40027. Ribbon pin order NOT confirmed')
 FET = box('MOSFET_module', [('V+', 'VIN+'), ('V-', 'VIN-'), None, ('SIG', 'SIG')], [('O+', 'OUT+'), ('O-', 'OUT-')], 20.32, 'U', 'Must switch fully at 3.3 V')
 LED = box('LED_strip_12V', [('+', '+12V'), ('-', '-')], [], 17.78, 'LED')
 LVL = box('I2C_level_shifter', [('LV', 'LV'), ('LV1', 'LV1'), ('LV2', 'LV2'), ('GL', 'GND')], [('HV', 'HV'), ('HV1', 'HV1'), ('HV2', 'HV2'), ('GH', 'GND')], 20.32, 'U')
@@ -170,7 +171,7 @@ class Sheet:
         open(f'{HERE}/{s.file}', 'w').write(f'(kicad_sch (version 20230121) (generator ecopulse_generate)\n(uuid {uid("file"+s.file)})\n(paper "A3")\n'
             + titleblock(s.title) + f'\n(lib_symbols {syms})\n' + '\n'.join(s.items) + '\n)\n')
 def titleblock(t):
-    return (f'(title_block (title {q("EcoPulse - " + t)}) (date "2026-12-28") (rev "0.1 draft") (company "Beni-Suef University, IEEE-R8SUP-2026/012") '
+    return (f'(title_block (title {q("EcoPulse - " + t)}) (date "2026-12-28") (rev "0.2 draft") (company "Beni-Suef University, IEEE-R8SUP-2026/012") '
             '(comment 1 "PROVISIONAL. Never powered. Not reviewed by an electrician."))')
 
 # --- 1 power
@@ -191,19 +192,25 @@ y2, y3, y4 = (s.pin(r, '1')[1] for r in ('F2', 'F3', 'F4'))
 s.wire((lx, ly), (bus, ly)); ys = sorted([y2, y3, y4, ly])
 for a, b in zip(ys, ys[1:]): s.wire((bus, a), (bus, b))
 for yy in ys[1:-1]: s.dot(bus, yy)
-s.put(ESTOP, 'S2', 'E-STOP, NC contact', 230, s.pin('F2', '2')[1]); s.join(('F2', '2'), ('S2', '1')); s.net('S2', '2', '+12V_MOT')
+s.put(ESTOP, 'S2', 'E-STOP, NC contact', 230, s.pin('F2', '2')[1]); s.join(('F2', '2'), ('S2', '1'))
+prev = ('S2', '2')                               # door interlock: spare switches cut the motor 12 V itself
+for i, (ref, val) in enumerate([('SW9', 'door left 12V'), ('SW10', 'door right 12V'), ('SW11', 'door rear 12V')]):
+    s.put(MSW, ref, val, 262 + i * 33, s.pin('S2', '2')[1]); s.join(prev, (ref, 'COM')); s.nc(ref, 'NC'); prev = (ref, 'NO')
+s.net('SW11', 'NO', '+12V_MOT')
 px, py, _ = s.pin('F3', '2'); s.put(BUCK, 'U2', 'XL4015 set to 5.1V', 245, py + 1.27*2)
 s.join(('F3', '2'), ('U2', '1')); s.net('U2', '2', 'GND', 7.62); s.net('U2', '3', '+5V'); s.net('U2', '4', 'GND', 7.62)
 s.net('F4', '2', '+12V_AUX')
-s.put(TB, 'TB1', '12-way strip', 340, 80)
+s.put(TB, 'TB1', '12-way strip', 340, 105)
 for i, n in enumerate(['+12V_MOT']*2 + ['+12V_AUX']*2 + ['+5V']*2): s.net('TB1', str(i + 1), n)
 for i in range(7, 13): s.net('TB1', str(i), 'GND', 5.08 + 5.08 * (i - 6))
 s.text('ORDER: battery first, panel last. To disconnect: panel first, then battery isolator.\n'
        'S2 is NORMALLY CLOSED and opens when pressed.\n'
-       'It cuts motor power only. The battery and the 5 V boards stay live.', 25, 175)
+       'SW9-SW11: a closed door presses its switch (COM to NO). Any open door cuts the motor 12 V, even if the program hangs.\n'
+       'Both cut motor power only. The battery, the lights and the 5 V boards stay live.', 25, 170)
 s.text('OPEN ITEMS\n- BT1: do not use this pack until its capacity and BMS are proven.\n- F1 must sit within 100 mm of the battery +. It is drawn farther away in the CAD.\n'
        '- U1: terminal order and LOAD polarity not confirmed. Measure before fitting F2-F4.\n- XL4015 not confirmed as bought. Set 5.1 V on the bench BEFORE any board is connected.\n'
        '- Wire sizes to be confirmed by an electrician: battery 6 mm2, panel 4 mm2, LOAD 2.5 mm2, branches 1 mm2.\n'
+       '- SW9-SW11 are the spare V-156-1C25 switches. Their DC rating at 12 V and their mounting are NOT confirmed; not drawn in the CAD yet.\n'
        '- The 0 V bar joins LOAD- only. Never join it to BAT- outside the controller.', 25, 200)
 
 # --- 2 controller
@@ -258,7 +265,7 @@ sw('SW4', 'cradle end left', 195, 80); sw('SW5', 'cradle end right', 240, 80)
 s.net('SW4', 'COM', 'GND', 2.54); s.join(('SW4', 'NC'), ('SW5', 'COM')); s.net('SW5', 'NC', 'SW_ENDS'); s.nc('SW4', 'NO'); s.nc('SW5', 'NO')
 for i, (ref, val) in enumerate([('SW6', 'door left'), ('SW7', 'door right'), ('SW8', 'door rear')]): sw(ref, val, 195 + i * 45, 115); s.nc(ref, 'NC')
 s.net('SW6', 'COM', 'GND', 2.54); s.join(('SW6', 'NO'), ('SW7', 'COM')); s.join(('SW7', 'NO'), ('SW8', 'COM')); s.net('SW8', 'NO', 'DOORS')
-s.text('A closed door presses its switch (COM to NO). Any open door breaks the loop\nand the program switches the drivers off. This does NOT cut 12 V: press the E-stop before service.', 180, 130)
+s.text('A closed door presses its switch (COM to NO). Any open door breaks the loop\nand the program switches the drivers off. SW9-SW11 (power sheet) also cut the motor 12 V.', 180, 130)
 s.text('Metal sensor, isolated from the ESP32', 170, 155, bold=True)
 s.put(PROX, 'B1', 'NPN NO metal sensor', 195, 180); s.net('B1', 'BN', '+12V_AUX'); s.net('B1', 'BU', 'GND', 5.08)
 s.put(OPTO, 'U4', 'PC817', 300, 183); s.put(R, 'R8', '1k', 270, s.pin('U4', '1')[1], 90)
@@ -269,10 +276,11 @@ s.text('LOW = metal. One sensor misses a can in about half of its positions; thr
 # --- 5 camera, lights, display
 s = Sheet('camera_lights.kicad_sch', 'Camera, lights and display', 6)
 s.text('Camera board', 25, 22, bold=True)
-s.put(CAM, 'U5', 'ESP32-S3-CAM', 150, 50); s.net('U5', '5V', '+5V'); s.net('U5', 'GND', 'GND', 25.4)
+s.put(CAM, 'U5', 'ESP32-S3-CAM', 150, 50); s.net('U5', '5V', '+5V'); s.net('U5', 'GND', 'GND', 10.16)
+s.put(OV, 'J1', 'OV3660 camera module', 200, s.pin('U5', 'FPC')[1]); s.join(('U5', 'FPC'), ('J1', 'FPC'))
 for r, p, n, x in (('R20', '47', 'CAM_TX', 95), ('R21', '21', 'CAM_RX', 75)):
     s.put(R, r, '1k', x, s.pin('U5', p)[1], 90); s.net(r, '1', n); s.join((r, '2'), ('U5', p))
-s.text('CAM_TX: ESP32 GPIO5 to camera RX. CAM_RX: camera TX to ESP32 GPIO15. Camera pins 21 and 47 are not confirmed.', 25, 72)
+s.text('CAM_TX: ESP32 GPIO5 to camera RX. CAM_RX: camera TX to ESP32 GPIO15. Camera pins 21 and 47 are not confirmed.\nJ1 is ONE 24-way ribbon. Lift the socket latch, power off. ESP32-C3 cannot take this camera: it has no camera port.', 25, 72)
 s.text('Chamber lights', 25, 95, bold=True)
 s.put(FET, 'U6', 'MOSFET module', 80, 125); s.net('U6', 'V+', '+12V_AUX'); s.net('U6', 'V-', 'GND', 7.62); s.net('U6', 'SIG', 'LED_EN')
 s.put(LED, 'LED1', '12V strip 1', 160, 122); s.put(LED, 'LED2', '12V strip 2', 160, 145)
@@ -289,16 +297,16 @@ s.text('Without the display leave GPIO21 and GPIO22 empty.\nTwo-row LCD only fit
 if __name__ == '__main__':
     for s in SHEETS: s.write()
     boxes = []
-    info = ['Panel, battery, controller, fuses, E-stop, 5 V', 'ESP32 pins and pull-ups', '3 drivers, 3 motors', '4 distance sensors, 8 switches, metal sensor', 'Camera board, LED strips, optional LCD']
+    info = ['Panel, battery, controller, fuses, E-stop, door cut-off, 5 V', 'ESP32 pins and pull-ups', '3 drivers, 3 motors', '4 distance sensors, 8 switches, metal sensor', 'Camera board, LED strips, optional LCD']
     for i, s in enumerate(SHEETS):
         x, y = 30 + (i % 3) * 125, 60 + (i // 3) * 70
         boxes.append(f'(sheet (at {x} {y}) (size 105 40) (fields_autoplaced) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid {s.sid}) '
             f'(property "Sheetname" {q(s.title)} (at {x} {y-1} 0) (effects (font (size 2 2) bold) (justify left bottom))) (property "Sheetfile" {q(s.file)} (at {x} {y+41} 0) (effects (font (size 1.27 1.27)) (justify left top))) '
             f'(instances (project "EcoPulse" (path "/{ROOT}" (page "{s.page}")))))'
             f'(text {q(info[i])} (at {x+4} {y+20} 0) (effects (font (size 1.8 1.8)) (justify left)) (uuid {uid()}))')
-    note = ('EcoPulse wiring, draft 0.1. Sheets connect through global labels with the same name.\n\n'
+    note = ('EcoPulse wiring, draft 0.2. Sheets connect through global labels with the same name.\n\n'
             'DO NOT POWER FROM THIS DRAWING. It has never been powered and no electrician has reviewed it.\n'
-            'Nets: +12V_MOT motors after the E-stop, +12V_AUX lights and metal sensor, +5V boards, +3V3 signals only, GND = LOAD- bar.')
+            'Nets: +12V_MOT motors after the E-stop and door switches, +12V_AUX lights and metal sensor, +5V boards, +3V3 signals only, GND = LOAD- bar.')
     open(f'{HERE}/EcoPulse.kicad_sch', 'w').write(f'(kicad_sch (version 20230121) (generator ecopulse_generate)\n(uuid {ROOT})\n(paper "A3")\n{titleblock("wiring overview")}\n(lib_symbols)\n'
         + f'(text {q(note)} (at 30 25 0) (effects (font (size 2 2)) (justify left top)) (uuid {uid()}))\n' + '\n'.join(boxes) + '\n(sheet_instances (path "/" (page "1")))\n)\n')
     open(f'{HERE}/EcoPulse.kicad_sym', 'w').write('(kicad_symbol_lib (version 20220914) (generator ecopulse_generate)\n' + '\n'.join(v.replace(f'(symbol "{k}"', f'(symbol "{k[9:]}"', 1) for k, v in LIB.items() if k.startswith('EcoPulse:')) + '\n)\n')

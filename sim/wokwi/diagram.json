@@ -301,6 +301,69 @@
    }
   },
   {
+   "type": "wokwi-text",
+   "id": "t_cut",
+   "left": -560,
+   "top": 365,
+   "attrs": {
+    "text": "12 V door switches (left = open)"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "cut_l",
+   "left": -560,
+   "top": 410,
+   "attrs": {
+    "value": "1"
+   }
+  },
+  {
+   "type": "wokwi-text",
+   "id": "t_cut_l",
+   "left": -560,
+   "top": 390,
+   "attrs": {
+    "text": "12V L"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "cut_r",
+   "left": -480,
+   "top": 410,
+   "attrs": {
+    "value": "1"
+   }
+  },
+  {
+   "type": "wokwi-text",
+   "id": "t_cut_r",
+   "left": -480,
+   "top": 390,
+   "attrs": {
+    "text": "12V R"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "cut_b",
+   "left": -400,
+   "top": 410,
+   "attrs": {
+    "value": "1"
+   }
+  },
+  {
+   "type": "wokwi-text",
+   "id": "t_cut_b",
+   "left": -400,
+   "top": 390,
+   "attrs": {
+    "text": "12V back"
+   }
+  },
+  {
    "type": "wokwi-led",
    "id": "led",
    "left": 220,
@@ -406,7 +469,7 @@
   ],
   [
    "drv_a1:VMOT",
-   "estop:2",
+   "cut_b:3",
    "red",
    []
   ],
@@ -490,7 +553,7 @@
   ],
   [
    "drv_a2:VMOT",
-   "estop:2",
+   "cut_b:3",
    "red",
    []
   ],
@@ -574,7 +637,7 @@
   ],
   [
    "drv_a3:VMOT",
-   "estop:2",
+   "cut_b:3",
    "red",
    []
   ],
@@ -682,6 +745,24 @@
   ],
   [
    "estop:2",
+   "cut_l:2",
+   "red",
+   []
+  ],
+  [
+   "cut_l:3",
+   "cut_r:2",
+   "red",
+   []
+  ],
+  [
+   "cut_r:3",
+   "cut_b:2",
+   "red",
+   []
+  ],
+  [
+   "cut_b:3",
    "mech:VMOT",
    "red",
    []

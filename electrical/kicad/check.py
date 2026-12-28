@@ -45,11 +45,17 @@ def pin(e):
     if n == 'isolator': return ('S1', '1' if x > 0 else '2')
     raise KeyError(e)
 SERIES = {frozenset([('U3', '29'), ('U5', '47')]): 'R20', frozenset([('U3', '35'), ('U5', '21')]): 'R21'}   # 1k drawn as a plain wire in the CAD
+CUTOFF = [('S2', '2'), ('SW9', 'COM'), ('SW9', 'NO'), ('SW10', 'COM'), ('SW10', 'NO'), ('SW11', 'COM'), ('SW11', 'NO'), ('TB1', '1')]   # added after the CAD
 wires = 0
+pairs = [(CUTOFF[i], CUTOFF[i + 1]) for i in range(0, len(CUTOFF), 2)]
+cutoff_ok = all(of.get(a) and of.get(a) == of.get(b) for a, b in pairs) and len({of[a] for a, _ in pairs}) == len(pairs)
+if not cutoff_ok: bad.append('door cut-off SW9-SW11 is not in series between the E-stop and +12V_MOT')
+if {of[(f'A{i}', 'VMOT')] for i in (1, 2, 3)} != {of[('SW11', 'NO')]}: bad.append('a driver gets 12 V without passing the doors')
 def same(a, b, why):
     global wires; wires += 1
     r = SERIES.get(frozenset([a, b]))
-    if r: ok = {of[a], of[b]} == {of[(r, '1')], of[(r, '2')]}
+    if {a, b} == {('S2', '2'), ('TB1', '1')}: ok = cutoff_ok
+    elif r: ok = {of[a], of[b]} == {of[(r, '1')], of[(r, '2')]}
     else: ok = of.get(a) is not None and of.get(a) == of.get(b)
     if not ok: bad.append(f'{why}: {a} on {of.get(a)}, {b} on {of.get(b)}')
 for step, st in enumerate(json.load(open(f'{REPO}/cad/build_it.tab.txt'))['steps'], 1):
@@ -77,7 +83,7 @@ if set(found) != set(WANT): bad.append(f'sketch pins not covered: {set(found) ^ 
 
 # 3. Rails must stay apart, and every pin is either wired or marked unused
 rails = {'GND': ('U1', '6'), 'BAT-': ('U1', '4'), 'PV-': ('U1', '2'), 'PV+': ('U1', '1'), 'PV+ raw': ('PV1', '1'), 'BAT+': ('U1', '3'), 'BAT+ raw': ('BT1', '1'), 'LOAD+': ('U1', '5'),
-         'F2 out': ('F2', '2'), 'F3 out': ('F3', '2'), '12V mot': ('S2', '2'), '12V aux': ('F4', '2'), '5V': ('U2', '3'), '3V3': ('U3', '1')}
+         'F2 out': ('F2', '2'), 'F3 out': ('F3', '2'), 'E-stop out': ('S2', '2'), '12V mot': ('SW11', 'NO'), '12V aux': ('F4', '2'), '5V': ('U2', '3'), '3V3': ('U3', '1')}
 if len({of[p] for p in rails.values()}) != len(rails): bad.append('two power rails are shorted: ' + str({k: of[p] for k, p in rails.items()}))
 for n, ps in nets.items():
     if len(ps) == 1 and not n.startswith('unconnected-'): bad.append(f'net {n} has one pin only: {ps}')
