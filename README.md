@@ -27,11 +27,13 @@ Supported by the IEEE Region 8 Sustainable Universities Program (IEEE-R8SUP-2026
 | Controller logic (ESP32) | Runs in the Wokwi simulator, not on hardware |
 | Wiring schematic | Draft 0.2, waiting for an electrician |
 | Weather protection | Fails the simulated rain test; fixes proposed |
-| Camera model and app | Not started in this repository |
+| Firmware | Three sketches compile; not run on hardware |
+| Recognition model and app | Not started in this repository |
 
 ## Try it
 
 - **Simulation:** follow [`sim/wokwi/README.md`](sim/wokwi/README.md) (Arabic) to run the controller in your browser, or watch [one full plastic cycle](sim/wokwi-plastic-cycle.mp4).
+- **Firmware:** three Arduino sketches (`.ino`) with steps in [`firmware/README.md`](firmware/README.md) (Arabic).
 - **Wiring:** see the [full circuit on one page](electrical/EcoPulse-full-circuit.pdf), the [detailed sheets](electrical/EcoPulse-wiring.pdf), or `electrical/kicad/EcoPulse.kicad_pro` in KiCad 7 or later.
 - **3D viewer:** run the command below, then open <http://localhost:8000>. It needs an internet connection.
 
@@ -46,6 +48,7 @@ python3 -m http.server 8000 --directory viewer
 | [`docs/`](docs) | [Specification](docs/spec.md), [component list](docs/components.md) and design history |
 | [`cad/`](cad) | Newest CAD source, build steps, and wind and water simulations |
 | [`electrical/`](electrical) | Wiring PDF and KiCad project |
+| [`firmware/`](firmware) | Arduino sketches: main controller, camera board and wiring test |
 | [`sim/`](sim) | ESP32 sketch, Wokwi circuit and recordings |
 | [`viewer/`](viewer) | 3D viewer of the older v3.1 model |
 | [`model/`](model) | Reserved for the FreeCAD script, not added yet |

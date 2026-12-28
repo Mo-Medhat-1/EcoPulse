@@ -1,0 +1,200 @@
+/*
+  EcoPulse - camera board (ESP32-S3-CAM with OV3660). Arduino C++.
+  Board in Arduino IDE: "ESP32S3 Dev Module".
+  Tools > PSRAM: "OPI PSRAM" for N8R8 / N16R8 modules (read the metal can on the board).
+  Never run on real hardware.
+
+  Link to the main ESP32, 115200 baud, through R20 and R21:
+    receives "SNAP"  -> answers "PLASTIC,0.93" / "METAL,0.88" / "NONE,0.00"
+    receives "PING"  -> answers "READY" or "NOCAM"
+
+  THERE IS NO RECOGNITION MODEL YET. classify() always answers NONE, so the main
+  board gives every item back. To train a model, collect photos from inside the
+  machine: join the Wi-Fi network this board prints on USB, open http://192.168.4.1
+  and save photos of plastic, metal and other items.
+
+  USB Serial commands (115200):
+    p / m / n = TEST ONLY: pretend every item is plastic / metal / nothing
+    a         = back to the real answer
+    i         = information, including the Wi-Fi password
+*/
+#include <Preferences.h>
+#include <WebServer.h>
+#include <WiFi.h>
+#include "esp_camera.h"
+#include "esp_random.h"
+
+// ---------- Link to the main board (docs/spec.md, pins NOT confirmed) ----------
+const int PIN_LINK_RX = 47, PIN_LINK_TX = 21;
+
+// ---------- Camera pins ----------
+// ASSUMED: the common ESP32-S3 camera layout (Freenove ESP32-S3-WROOM CAM, ESP32-S3-EYE).
+// If the camera does not start, compare these with the pin map of your own board.
+const int CAM_XCLK = 15, CAM_SDA = 4, CAM_SCL = 5, CAM_VSYNC = 6, CAM_HREF = 7, CAM_PCLK = 13;
+const int CAM_D0 = 11, CAM_D1 = 9, CAM_D2 = 8, CAM_D3 = 10, CAM_D4 = 12, CAM_D5 = 18, CAM_D6 = 17, CAM_D7 = 16;
+const int CAM_PWDN = -1, CAM_RESET = -1;
+
+const char *WIFI_NAME = "EcoPulse-Camera";
+const int STALE_FRAMES = 2;        // thrown away, so exposure settles after the light turns on
+
+enum Answer { AN_REAL, AN_PLASTIC, AN_METAL, AN_NONE };
+Answer forced = AN_REAL;           // test answer, lost at every restart
+HardwareSerial Link(1);
+WebServer web(80);
+Preferences store;
+String wifiPassword;
+bool cameraOk = false;
+
+// ---------- Camera ----------
+bool startCamera() {
+  camera_config_t c = {};
+  c.ledc_channel = LEDC_CHANNEL_0;
+  c.ledc_timer = LEDC_TIMER_0;
+  c.pin_d0 = CAM_D0; c.pin_d1 = CAM_D1; c.pin_d2 = CAM_D2; c.pin_d3 = CAM_D3;
+  c.pin_d4 = CAM_D4; c.pin_d5 = CAM_D5; c.pin_d6 = CAM_D6; c.pin_d7 = CAM_D7;
+  c.pin_xclk = CAM_XCLK; c.pin_pclk = CAM_PCLK; c.pin_vsync = CAM_VSYNC; c.pin_href = CAM_HREF;
+  c.pin_sccb_sda = CAM_SDA; c.pin_sccb_scl = CAM_SCL;
+  c.pin_pwdn = CAM_PWDN; c.pin_reset = CAM_RESET;
+  c.xclk_freq_hz = 20000000;
+  c.pixel_format = PIXFORMAT_JPEG;
+  c.jpeg_quality = 10;             // lower number = better picture
+  c.grab_mode = CAMERA_GRAB_LATEST;
+  if (psramFound()) {
+    c.frame_size = FRAMESIZE_VGA;
+    c.fb_location = CAMERA_FB_IN_PSRAM;
+    c.fb_count = 2;
+  } else {
+    Serial.println("No PSRAM found: small pictures. Check Tools > PSRAM.");
+    c.frame_size = FRAMESIZE_QVGA;
+    c.fb_location = CAMERA_FB_IN_DRAM;
+    c.fb_count = 1;
+  }
+  esp_err_t e = esp_camera_init(&c);
+  if (e != ESP_OK) {
+    Serial.printf("Camera did not start: 0x%x. Check the ribbon and the pin map.\n", e);
+    return false;
+  }
+  sensor_t *s = esp_camera_sensor_get();
+  Serial.printf("Camera started, sensor 0x%x%s\n", s->id.PID, s->id.PID == OV3660_PID ? " (OV3660)" : "");
+  return true;
+}
+
+// The caller must give the frame back with esp_camera_fb_return().
+camera_fb_t *takePhoto() {
+  if (!cameraOk) return nullptr;
+  for (int i = 0; i < STALE_FRAMES; i++) {
+    camera_fb_t *old = esp_camera_fb_get();
+    if (old) esp_camera_fb_return(old);
+  }
+  return esp_camera_fb_get();
+}
+
+// ---------- Recognition ----------
+// Put the trained model here: read photo->buf (JPEG, photo->len bytes), set confidence
+// (0 to 1) and return AN_PLASTIC, AN_METAL or AN_NONE. The answer must reach the main
+// board within 3 seconds of SNAP.
+Answer classify(const camera_fb_t *photo, float &confidence) {
+  confidence = 0;
+  return AN_NONE;
+}
+
+void answerSnap() {
+  Answer a = AN_NONE;
+  float confidence = 0;
+  if (forced != AN_REAL) {
+    a = forced;
+    confidence = a == AN_NONE ? 0 : 0.99;
+    Serial.println("TEST ANSWER, not recognition");
+  } else {
+    camera_fb_t *photo = takePhoto();
+    if (photo) {
+      a = classify(photo, confidence);
+      esp_camera_fb_return(photo);
+    } else {
+      Serial.println("No photo");
+    }
+  }
+  const char *name = a == AN_PLASTIC ? "PLASTIC" : a == AN_METAL ? "METAL" : "NONE";
+  Link.printf("%s,%.2f\n", name, confidence);
+  Serial.printf("SNAP -> %s,%.2f\n", name, confidence);
+}
+
+// ---------- Photo page ----------
+const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>كاميرا EcoPulse</title>
+<style>body{font:18px system-ui;margin:0;padding:16px;max-width:640px;margin:auto;background:#f4f7f4;color:#152}
+img{width:100%;border-radius:10px;background:#ccd;min-height:200px}button{font:inherit;padding:14px;margin:6px 0;width:100%;border:0;border-radius:10px;background:#176b3a;color:#fff}
+.r{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.r button{background:#1d4f91}</style></head><body>
+<h1>كاميرا EcoPulse</h1><img id="i" alt="آخر صورة"><button onclick="snap()">صوّر</button>
+<p>الصورة دي لإيه؟ دوس عشان تتحفظ على جهازك:</p>
+<div class="r"><button onclick="save('plastic')">بلاستيك</button><button onclick="save('metal')">معدن</button><button onclick="save('other')">حاجة تانية</button></div>
+<p id="m" role="status"></p><script>
+let b=null;const m=document.getElementById('m'),n={plastic:0,metal:0,other:0};
+async function snap(){m.textContent='بيصوّر...';try{const r=await fetch('/photo.jpg?'+Date.now());if(!r.ok)throw 0;b=await r.blob();
+const i=document.getElementById('i');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b);m.textContent=''}catch(e){b=null;m.textContent='الكاميرا مردتش. راجع الشريطة.'}}
+function save(k){if(!b){m.textContent='صوّر الأول.';return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=k+'_'+Date.now()+'.jpg';a.click();n[k]++;
+m.textContent='اتحفظ: بلاستيك '+n.plastic+'، معدن '+n.metal+'، تانية '+n.other;b=null}snap()</script></body></html>)HTML";
+
+void startWeb() {
+  store.begin("camera", false);
+  wifiPassword = store.getString("wifi", "");
+  WiFi.mode(WIFI_AP);              // radio on first: the random numbers need it
+  if (wifiPassword.length() < 10) { // made once on this board, never in the source code
+    const char *letters = "abcdefghjkmnpqrstuvwxyz23456789";
+    wifiPassword = "";
+    for (int i = 0; i < 10; i++) wifiPassword += letters[esp_random() % strlen(letters)];
+    store.putString("wifi", wifiPassword);
+  }
+  if (!WiFi.softAP(WIFI_NAME, wifiPassword.c_str())) Serial.println("Wi-Fi did not start");
+  web.on("/", [] { web.send_P(200, "text/html; charset=utf-8", PAGE); });
+  web.on("/photo.jpg", [] {
+    camera_fb_t *photo = takePhoto();
+    if (!photo) { web.send(503, "text/plain", "no photo"); return; }
+    web.sendHeader("Cache-Control", "no-store");
+    web.send_P(200, "image/jpeg", (const char *)photo->buf, photo->len);
+    esp_camera_fb_return(photo);
+  });
+  web.begin();
+}
+
+void printInfo() {
+  Serial.printf("Camera: %s | PSRAM: %s | answers: %s\n", cameraOk ? "ok" : "NOT WORKING",
+                psramFound() ? "ok" : "none", forced == AN_REAL ? "real (no model yet: always NONE)" : "TEST");
+  Serial.printf("Photo page: Wi-Fi %s, password %s, then http://%s\n", WIFI_NAME,
+                wifiPassword.c_str(), WiFi.softAPIP().toString().c_str());
+}
+
+// ---------- Main ----------
+void setup() {
+  Serial.begin(115200);
+  Link.begin(115200, SERIAL_8N1, PIN_LINK_RX, PIN_LINK_TX);
+  delay(500);
+  Serial.println("\nEcoPulse camera. Commands: p, m, n = test answers, a = real, i = information");
+  cameraOk = startCamera();
+  startWeb();
+  printInfo();
+}
+
+void loop() {
+  static String line;
+  while (Link.available()) {
+    char c = Link.read();
+    if (c != '\n') { if (line.length() < 20) line += c; continue; }
+    line.trim();
+    // endsWith: the first bytes after power-up can be noise
+    if (line.endsWith("SNAP")) answerSnap();
+    else if (line.endsWith("PING")) Link.print(cameraOk ? "READY\n" : "NOCAM\n");
+    line = "";
+  }
+  while (Serial.available()) {
+    char c = Serial.read();
+    if (c == 'p') forced = AN_PLASTIC;
+    else if (c == 'm') forced = AN_METAL;
+    else if (c == 'n') forced = AN_NONE;
+    else if (c == 'a') forced = AN_REAL;
+    else if (c != 'i') continue;
+    printInfo();
+  }
+  web.handleClient();
+  delay(2);
+}
