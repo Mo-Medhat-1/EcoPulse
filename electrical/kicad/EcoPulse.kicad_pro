@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "filename": "EcoPulse.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "51eb5a9f-c7e1-574f-b46b-7fa46070a38d",
+      ""
+    ],
+    [
+      "879031eb-7e43-527a-a7ef-759a73b1a37a",
+      "12 V power and fuses"
+    ],
+    [
+      "6ecbfec6-2b61-59b2-a39e-412481b59a60",
+      "ESP32 controller"
+    ],
+    [
+      "4c6a93d3-8546-52bd-89ca-51957221e561",
+      "Stepper drivers and motors"
+    ],
+    [
+      "3ff69d98-bcb2-59ae-b132-e03b5131f05c",
+      "Switches and sensors"
+    ],
+    [
+      "d84220fe-e47b-5e22-a92e-d814ab6dba06",
+      "Camera, lights and display"
+    ]
+  ]
+}
