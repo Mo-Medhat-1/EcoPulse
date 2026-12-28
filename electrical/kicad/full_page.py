@@ -133,7 +133,7 @@ left_pin('U6', 'SIG'); rail('U6', 'V+'); rail('U6', 'V-')
 for r, dy in (('LED1', 40), ('LED2', 100)): box(r, '', 2000, y + dy - 12, 2160, y + dy + 32, {'+': (y + dy, '+'), '-': (y + dy + 20, '-')}, fill='#fffbe0'); T(2090, y + dy + 14, f'{r} strip 12 V', 12, 'middle', True)
 for k, o, x in (('+', 'O+', 1900), ('-', 'O-', 1870)):
     go(('U6', o), ('LED1', k)); a, b = pin('LED1', k), pin('LED2', k); wire(NET[('U6', o)], (x, a[1]), (x, b[1]), b)
-y += 190; head(y - 26, 'Display (optional, not confirmed as bought)')
+y += 190; head(y - 26, 'Display (optional, not bought yet)')
 box('U7', '', XL + 60, y - 16, XL + 240, y + 116, {'LV1': (y, 'LV1'), 'LV2': (y + 20, 'LV2'), 'LV': (y + 40, 'LV')}, {'HV1': (y, 'HV1'), 'HV2': (y + 20, 'HV2'), 'HV': (y + 60, 'HV'), 'GH': (y + 80, 'GND'), 'GL': (y + 100, 'GND')}, opt=True); T(XL + 135, y + 65, 'U7 level shifter', 12, 'middle', True)
 box('DS1', '', 2000, y - 16, 2160, y + 36, {'SDA': (y, 'SDA'), 'SCL': (y + 20, 'SCL')}, {'VCC': (y, 'VCC'), 'GND': (y + 20, 'GND')}, opt=True); T(2080, y + 14, 'DS1 LCD', 12, 'middle', True)
 go(('U7', 'HV1'), ('DS1', 'SDA')); go(('U7', 'HV2'), ('DS1', 'SCL'))
@@ -173,8 +173,8 @@ notes = ['How to read it', 'Same colour touching = same wire. A dot is a joint. 
  'Doors', 'Each door has two micro switches. One cuts the motor 12 V, the other tells the program.', 'The 5 V boards, the lights and the battery side stay live with a door open.',
  'Before service: press the E-stop, then open the battery isolator S1.', '',
  'Camera', 'Fit the OV3660 on the ESP32-S3-CAM. An ESP32-C3 has no camera port, so it cannot replace it.', '',
- 'Check on the real parts first', 'Terminal order of U1 and the driver boards; camera pins 21 and 47; ribbon pin order.', 'Micro switch rating at 12 V DC; motor current; 100 uF on each driver VMOT.',
- 'Not confirmed as bought: U2, U4, U6, U7, DS1, B1, S1, S2, fuses, LED strips.', '',
+ 'Check on the real parts first', 'LOAD polarity of U1; terminal order of the driver boards; camera pins 21 and 47; ribbon pin order.', 'Micro switch rating at 12 V DC; motor current; 100 uF on each driver VMOT.',
+ 'Not bought yet: U2, U4, U6, U7, DS1, B1, S1, S2, TB1, fuses, LED strips.', '',
  'Spare, not wired', '3 motors 17HS4401, 4 or 5 DRV8825, 1 micro switch, second solar panel.']
 ny = 1740
 for n in notes:

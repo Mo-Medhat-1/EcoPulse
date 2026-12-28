@@ -76,7 +76,7 @@ ESTOP = stock('Switch', 'SW_Push_Open')
 MSW = microswitch()
 def nums(names): return [(str(i + 1), n) for i, n in enumerate(names)]
 PANEL = box('SolarPanel', [], [('1', 'PV+'), ('2', 'PV-')], 20.32, 'PV', '160 W panel')
-CHG = box('ChargeController_PWM_20A', [('1', 'PV+'), ('2', 'PV-'), None, ('3', 'BAT+'), ('4', 'BAT-')], [('5', 'LOAD+'), ('6', 'LOAD-')], 30.48, 'U', 'Terminal order on the real unit NOT confirmed')
+CHG = box('ChargeController_PWM_20A', [('1', 'PV+'), ('2', 'PV-'), None, ('3', 'BAT+'), ('4', 'BAT-')], [('5', 'LOAD+'), ('6', 'LOAD-')], 30.48, 'U', 'Terminal order read from a photo of the real unit')
 BUCK = box('XL4015', [('1', 'IN+'), ('2', 'IN-')], [('3', 'OUT+'), ('4', 'OUT-')], 20.32, 'U', 'Set to 5.1 V before connecting any board')
 TB = box('Terminals_12', nums(['1', '2', '3', '4', '5', '6']), [(str(i), str(i)) for i in range(7, 13)], 20.32, 'TB', '12-way terminal strip')
 EL = ['3V3', 'EN', 'GPIO36/VP', 'GPIO39/VN', 'GPIO34', 'GPIO35', 'GPIO32', 'GPIO33', 'GPIO25', 'GPIO26', 'GPIO27', 'GPIO14', 'GPIO12', 'GND', 'GPIO13', 'GPIO9/SD2', 'GPIO10/SD3', 'GPIO11/CMD', '5V']
@@ -208,7 +208,7 @@ s.text('ORDER: battery first, panel last. To disconnect: panel first, then batte
        'SW9-SW11: a closed door presses its switch (COM to NO). Any open door cuts the motor 12 V, even if the program hangs.\n'
        'Both cut motor power only. The battery, the lights and the 5 V boards stay live.', 25, 170)
 s.text('OPEN ITEMS\n- BT1: do not use this pack until its capacity and BMS are proven.\n- F1 must sit within 100 mm of the battery +. It is drawn farther away in the CAD.\n'
-       '- U1: terminal order and LOAD polarity not confirmed. Measure before fitting F2-F4.\n- XL4015 not confirmed as bought. Set 5.1 V on the bench BEFORE any board is connected.\n'
+       '- U1: terminal order matches the marks on the real unit (photo, 28 Dec 2026). Still measure LOAD polarity before fitting F2-F4.\n- XL4015 not bought yet. Set 5.1 V on the bench BEFORE any board is connected.\n'
        '- Wire sizes to be confirmed by an electrician: battery 6 mm2, panel 4 mm2, LOAD 2.5 mm2, branches 1 mm2.\n'
        '- SW9-SW11 are the spare V-156-1C25 switches. Their DC rating at 12 V and their mounting are NOT confirmed; not drawn in the CAD yet.\n'
        '- The 0 V bar joins LOAD- only. Never join it to BAT- outside the controller.', 25, 200)

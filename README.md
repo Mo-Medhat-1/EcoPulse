@@ -34,7 +34,7 @@ Supported by the IEEE Region 8 Sustainable Universities Program (IEEE-R8SUP-2026
 
 - **Simulation:** follow [`sim/wokwi/README.md`](sim/wokwi/README.md) (Arabic) to run the controller in your browser, or watch [one full plastic cycle](sim/wokwi-plastic-cycle.mp4).
 - **Firmware:** three Arduino sketches (`.ino`) with steps in [`firmware/README.md`](firmware/README.md) (Arabic).
-- **Wiring:** see the [full circuit on one page](electrical/EcoPulse-full-circuit.pdf), the [detailed sheets](electrical/EcoPulse-wiring.pdf), or `electrical/kicad/EcoPulse.kicad_pro` in KiCad 7 or later.
+- **Wiring:** read the [electrical pack](electrical/EcoPulse-electrical-pack.pdf) (drawings plus Arabic connection tables), the [full circuit on one page](electrical/EcoPulse-full-circuit.pdf), the [detailed sheets](electrical/EcoPulse-wiring.pdf), or `electrical/kicad/EcoPulse.kicad_pro` in KiCad 7 or later.
 - **3D viewer:** run the command below, then open <http://localhost:8000>. It needs an internet connection.
 
 ```bash
