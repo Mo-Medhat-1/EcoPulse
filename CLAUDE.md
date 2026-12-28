@@ -39,6 +39,9 @@ Snapshot moved from the claude.ai Project "EcoPulse" on 28 Dec 2026.
 - `docs/history.md`: earlier decisions, superseded designs, grant application. Read only when history matters.
 - `cad/`: newest CAD source (v3.1 plus the "Engineering CAD rebuild" additions). `main.asm.txt` is the top assembly,
   `*.part.txt` the parts, `*.tab.txt` build steps / wiring map / simulations, `FORMAT.md` the language reference.
+- `sim/wokwi/`: ESP32 sketch and Wokwi circuit (logic only). Steps in its `README.md`.
+- `electrical/`: wiring PDF and KiCad 7+ project, draft, never powered. `kicad/generate.py` writes the `.kicad_*` files,
+  `kicad/check.py` compares the netlist with the CAD wires and the sketch pins. Run both after a change.
 - `viewer/`: the older v3.1 3D viewer. `parts.json` is 1.8 MB of mesh data: query it with a script, never read it whole.
 - `model/`: put the FreeCAD script (`source/model.py` from the v3.1 zip) here. It is not included in this snapshot.
 

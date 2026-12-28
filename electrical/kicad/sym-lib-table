@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "EcoPulse")(type "KiCad")(uri "${KIPRJMOD}/EcoPulse.kicad_sym")(options "")(descr "EcoPulse modules"))
+)
