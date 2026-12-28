@@ -1,17 +1,20 @@
 /*
-  EcoPulse - main controller logic, Wokwi simulation build.
-  Pins follow docs/spec.md v3.1 (28 Dec 2026). Never run on real hardware.
+  EcoPulse - main controller (ESP32-WROOM-32, 38 pins). Arduino C++.
+  Board in Arduino IDE: "ESP32 Dev Module". Library: LiquidCrystal I2C.
+  Pins follow electrical/EcoPulse-full-circuit.pdf. Never run on real hardware.
   Every value marked ASSUMED must be measured or confirmed on the machine.
 
-  Real machine -> simulation:
+  The same file runs in Wokwi (sim/wokwi/sketch.ino is a copy). There:
     DRV8825 -> A4988 (both are 1/8 step with pins 1,1,0 = high,high,low)
     ESP32-S3-CAM -> "camera" chip; cam, belt, switches -> "mechanism" chip
-    PC817, MOSFET, 1k/2k ECHO dividers -> left out of the diagram
 
-  Serial commands (115200): s = status, r = reset after a fault
+  Upload ecopulse_test first and pass every check, then upload this file.
+  Never connect USB while the 5 V wire feeds the board.
+  Serial commands (115200): s = status, r = reset after a fault, z = clear counters
 */
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
+#include <Preferences.h>
 
 // ---------- Pins (docs/spec.md) ----------
 const int PIN_SHUT_STEP = 25, PIN_SHUT_DIR = 26;
@@ -20,7 +23,7 @@ const int PIN_EN = 13;                            // all drivers, active LOW
 const int PIN_SW_CLOSED = 32, PIN_SW_OPEN = 33;   // NO to GND: LOW = reached
 const int PIN_SW_HOME = 4;                        // NO to GND: LOW = centred
 const int PIN_SW_ENDS = 16;   // two NC in series: HIGH = at an end OR wire cut
-const int PIN_DOORS = 17;     // three in series: LOW = all closed
+const int PIN_DOORS = 17;     // SW6-SW8 in series: LOW = all closed (SW9-SW11 cut the 12 V)
 const int PIN_TRIG_BINS = 18, PIN_TRIG_ITEM = 19; // 18 also fires the user sensor
 const int PIN_ECHO_PLASTIC = 34, PIN_ECHO_METAL = 35;
 const int PIN_ECHO_ITEM = 36, PIN_ECHO_USER = 39;
@@ -62,7 +65,8 @@ const char *STATE_NAME[] = {"BOOT", "IDLE", "OPEN", "WAIT_ITEM", "CLOSE", "IDENT
 enum Move { MV_OK, MV_NOT_REACHED, MV_DOOR };
 enum Item { IT_UNKNOWN, IT_PLASTIC, IT_METAL };
 
-LiquidCrystal_I2C lcd(0x27, 16, 2);
+LiquidCrystal_I2C *lcd = nullptr;  // stays null when no display is fitted
+Preferences store;                 // counters survive a power cut
 State state = ST_BOOT;
 String faultText;
 bool fullPlastic = false, fullMetal = false;
@@ -90,9 +94,10 @@ void motorsOn()  { digitalWrite(PIN_EN, LOW); delay(5); }
 void motorsOff() { digitalWrite(PIN_EN, HIGH); }
 
 void show(const char *a, const char *b) {
+  if (!lcd) return;
   char line[17];
-  snprintf(line, sizeof line, "%-16s", a); lcd.setCursor(0, 0); lcd.print(line);
-  snprintf(line, sizeof line, "%-16s", b); lcd.setCursor(0, 1); lcd.print(line);
+  snprintf(line, sizeof line, "%-16s", a); lcd->setCursor(0, 0); lcd->print(line);
+  snprintf(line, sizeof line, "%-16s", b); lcd->setCursor(0, 1); lcd->print(line);
 }
 
 void go(State next) {
@@ -250,7 +255,7 @@ bool closeShutter() {
 }
 
 // ---------- Camera ----------
-// ASSUMED protocol, 115200: send "SNAP\n", get "PLASTIC,0.93" / "METAL,0.88" / "NONE,0.00"
+// Protocol of ecopulse_camera.ino, 115200: send "SNAP\n", get "PLASTIC,0.93" / "METAL,0.88" / "NONE,0.00"
 Item askCamera(float &conf) {
   while (Serial2.available()) Serial2.read();
   Serial2.print("SNAP\n");
@@ -313,8 +318,7 @@ Item current = IT_UNKNOWN;
 unsigned long stateStart = 0;
 
 void setup() {
-  digitalWrite(PIN_EN, HIGH);      // before pinMode, so the motors never twitch
-  pinMode(PIN_EN, OUTPUT);
+  pinMode(PIN_EN, OUTPUT);         // first of all: drivers off (R1 holds them off before this)
   digitalWrite(PIN_EN, HIGH);
   for (int p : {PIN_SHUT_STEP, PIN_SHUT_DIR, PIN_TILT_STEP, PIN_TILT_DIR,
                 PIN_TRIG_BINS, PIN_TRIG_ITEM, PIN_LED}) {
@@ -327,9 +331,19 @@ void setup() {
   Serial.begin(115200);
   Serial2.begin(115200, SERIAL_8N1, PIN_CAM_RX, PIN_CAM_TX);
   Wire.begin(PIN_SDA, PIN_SCL);
-  lcd.init();
-  lcd.backlight();
-  Serial.println("\nEcoPulse simulation build. Commands: s = status, r = reset");
+  for (int address : {0x27, 0x3F}) {   // the two usual addresses of these displays
+    Wire.beginTransmission(address);
+    if (Wire.endTransmission() != 0) continue;
+    lcd = new LiquidCrystal_I2C(address, 16, 2);
+    lcd->init();
+    lcd->backlight();
+    break;
+  }
+  Serial.println("\nEcoPulse controller. Commands: s = status, r = reset, z = clear counters");
+  if (!lcd) Serial.println("No display found: running without it");
+  store.begin("ecopulse", false);
+  countPlastic = store.getLong("plastic", 0);
+  countMetal = store.getLong("metal", 0);
   show("EcoPulse", "Starting...");
 }
 
@@ -338,6 +352,12 @@ void loop() {
     char c = Serial.read();
     if (c == 's') printStatus();
     if (c == 'r' && state == ST_FAULT) go(ST_BOOT);
+    if (c == 'z') {
+      countPlastic = countMetal = countReturned = 0;
+      store.putLong("plastic", 0);
+      store.putLong("metal", 0);
+      Serial.println("Counters cleared");
+    }
   }
   if (state != ST_FAULT && state != ST_DOOR && !doorsClosed()) { doorStop(); return; }
 
@@ -443,7 +463,8 @@ void loop() {
       if (!doorsClosed()) { doorStop(); break; }
       if (!gone) { fault("Item stuck"); break; }
       int pts = current == IT_PLASTIC ? POINTS_PLASTIC : POINTS_METAL;
-      if (current == IT_PLASTIC) countPlastic++; else countMetal++;
+      if (current == IT_PLASTIC) store.putLong("plastic", ++countPlastic);
+      else store.putLong("metal", ++countMetal);
       // The app link does not exist yet: this line is where it would be sent.
       Serial.printf("EVENT {\"item\":\"%s\",\"points\":%d}\n",
                     current == IT_PLASTIC ? "plastic" : "metal", pts);

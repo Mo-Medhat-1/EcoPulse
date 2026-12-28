@@ -39,6 +39,8 @@ Snapshot moved from the claude.ai Project "EcoPulse" on 28 Dec 2026.
 - `docs/history.md`: earlier decisions, superseded designs, grant application. Read only when history matters.
 - `cad/`: newest CAD source (v3.1 plus the "Engineering CAD rebuild" additions). `main.asm.txt` is the top assembly,
   `*.part.txt` the parts, `*.tab.txt` build steps / wiring map / simulations, `FORMAT.md` the language reference.
+- `firmware/`: Arduino `.ino` sketches (main, camera, part test), compiled with esp32 core 3.3.5, never run on hardware.
+  `sim/wokwi/sketch.ino` must stay a copy of `ecopulse_main.ino`. No recognition model yet: `classify()` answers NONE.
 - `sim/wokwi/`: ESP32 sketch and Wokwi circuit (logic only). Steps in its `README.md`.
 - `electrical/`: wiring PDF and KiCad 7+ project, draft, never powered. `kicad/generate.py` writes the `.kicad_*` files,
   `kicad/check.py` compares the netlist with the CAD wires and the sketch pins,
