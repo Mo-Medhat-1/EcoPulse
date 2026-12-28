@@ -1,0 +1,23 @@
+partdown 3
+part "سير GT2 مقفول 280 مم" {
+  // rough: السنون مش مرسومة
+  material "Neoprene" (density: 1250 kg/m3)
+  color "#17191a"
+  bought
+  designation "GT2 closed belt, 280 mm x 6 mm"
+
+  param side = 35 mm "الموتور عن المحور: X"
+  param drop = 61.2 mm "الموتور تحت المحور"
+
+  // السير حوالين التلات بكرات، من غير سنون
+  let reach = sqrt(side * side + drop * drop)
+  let sp = 12.7 mm / reach
+  let cp = sqrt(1 - sp * sp)
+  let mx = (sp * side + cp * drop) / reach
+  let my = (cp * side - sp * drop) / reach
+  let loop = formula(big, small, is: path([big * mx, big * my], line([side + small * mx, -drop + small * my]), arc([side, -drop - small], center: [side, -drop], way: cw), line([-side, -drop - small]), arc([-side - small * mx, -drop + small * my], center: [-side, -drop], way: cw), line([-big * mx, big * my]), arc([big * mx, big * my], center: [0, 0], way: cw)))
+  sketch loop_plan on xz(-6 mm) { outline = loop(20.4 mm, 7.7 mm) - loop(19.1 mm, 6.4 mm) }
+  belt = extrude(loop_plan, 6 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

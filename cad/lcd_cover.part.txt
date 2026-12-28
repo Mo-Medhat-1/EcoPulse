@@ -1,0 +1,17 @@
+partdown 3
+part "D6 غطا الشاشة الشفاف" {
+  material "Acrylic" (density: 1190 kg/m3)
+  color "#bfe3ee"
+  made by saw then drill
+  or made by laser
+
+  param width = 96 mm "العرض"
+  param height = 49 mm "الارتفاع"
+  param thick = 3 mm "التخانة"
+
+  // بيتلزق بسليكون من بره حوالين الشباك
+  sketch plan on xz { outline = rect(width, height, corner: 5 mm) }
+  cover = extrude(plan, thick)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

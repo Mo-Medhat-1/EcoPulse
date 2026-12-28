@@ -1,0 +1,16 @@
+partdown 3
+part "روزتة توصيل 12 طرف" {
+  mass 40 g
+  color "#eef0f2"
+  bought
+  designation "12-way screw terminal"
+
+
+  sketch base_plan on xz { outline = rect(119 mm, 22 mm, center: [59.5 mm, 11 mm]) }
+  base = extrude(base_plan, 8 mm, down: true)
+  sketch poles_plan on base.back { poles = repeat(rect(9 mm, 22 mm), at: row(from: [-4.5 mm, 11 mm], to: [-114.5 mm, 11 mm], count: 12)) }
+  poles = extrude(poles_plan, 8 mm)
+  screws = hole(poles.back, at: row(from: [-4.5 mm, 6 mm], to: [-114.5 mm, 6 mm], count: 12), d: 4 mm, depth: 4 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

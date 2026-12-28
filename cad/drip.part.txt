@@ -1,0 +1,17 @@
+partdown 3
+part "D4 شريحة تنقيط" {
+  material "Galvanized steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 240 MPa)
+  color "#b9c2c8"
+  made by shear then drill then bend
+  or made by laser then bend, material "304 stainless"
+
+  param length = 996 mm "الطول"
+  param out = 12 mm "البروز"
+  param gauge = 0.5 mm "تخانة الصاج"
+
+  // بتاخد المية من فوق الفاصل وتنزّلها بعيد عنه
+  sketch profile on yz(-length / 2) { skin = stroke([[gauge / 2, 24 mm], [gauge / 2, 0], [out, -9 mm], [out, -14 mm]], width: gauge) }
+  skin = extrude(profile, length)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

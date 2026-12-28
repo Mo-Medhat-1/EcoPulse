@@ -1,0 +1,68 @@
+{
+ "title": "قزازة 2 لتر مليانة",
+ "format": "5.160",
+ "target": 2,
+ "maxDeflection": "5 mm",
+ "body": "cradle.vee_r",
+ "inputs": [
+  "main.vee_leg",
+  "cradle.rib_m.ymin - cradle.rib_f.ymax",
+  "cradle.rib_r.ymin - cradle.rib_m.ymax"
+ ],
+ "partMaterial": "Water-resistant plywood",
+ "madeFor": {
+  "loads": "source=d1oen58w2166136261;axis=z;parts=067zc,2,0 08ohh,26,0 0j2k0,1,0 22u82,1,0 2exv5,3,0 2fvqe,1,0 2oasv,5,0 2zv4u,1,0 3m2r3,4,0 3q873,1,0 3r31i,2,0 3tmh2,2,0 4oqnp,1,0 4pku6,2,0 4wbxa,4,0 4xqu2,8,0 59yiy,1,1 5dx7x,1,0 5osmp,1,0 5r2ta,1,0 5vu6k,1,0 5yxzv,2,0 640zf,1,0 68bev,1,0 725yo,1,1 7ermj,1,0 7hjmv,1,0 7w25x,1,0 8uunu,3,0 9wv89,2,0 9yp0n,1,0 aitkd,2,0 akmux,1,0 an0cl,1,0 axpw0,1,0 b0qug,1,0 b4b8w,1,0 bd1yz,1,0 bowgw,5,0 bygb9,2,0 c78d5,1,0 cah0x,1,0 cuslx,20,0 d6kw1,1,0 dfs3t,1,0 e4c2i,3,0 e54q0,1,0 e5l7j,3,0 ejkir,1,0 eyp0d,3,0 ez4kk,1,0 feow3,1,1 fh292,4,0 fhec9,2,0 fnzsq,3,0 glvxh,1,0 h805m,1,0 h9kco,1,1 i766h,1,0 iqyht,2,2 j85w3,1,0 j9du6,1,0 k0cau,2,0 liowm,1,1 mzuct,1,0 ncrn1,1,0 nkvge,1,0 o8f17,32,0 p3z5l,1,0 pdnpq,2,0 pq9vo,1,0 rbbg4,1,0 rs0rc,1,0 sk743,1,0 stak5,1,0 t2ppw,1,0 t3b50,2,0 tp2r7,1,1 v3r3h,2,0 w3ryk,1,0 wj1p6,1,0 wrbm8,2,0 x6xov,1,0 xl76m,3,0 xxdix,1,0 y8171,2,1 yn7b3,3,2 ynpl1,1,0 ynqqh,1,0 z6w76,1,0 zbe9s,1,0 zibfs,1,0 zkyw9,3,0;59yiy:contact=0,115,0,105.7 0,350,166,184 0,6,0,6;725yo:contact=0,115,0,115 0,350,0,350 0,6,0,6;feow3:contact=0,115,0,0 0,350,0,350 0,6,0,6;h9kco:contact=0,115,0,115 0,350,0,38 0,6,0,6;iqyht:contact=0,115,0,0,105.7,105.7 0,350,8,324,26,342 0,6,0,0,6,6;liowm:contact=0,115,26.5,43.5 0,350,128.2,147.8 0,6,0,6;tp2r7:contact=0,115,0,115 0,350,0,350 0,6,0,6;y8171:contact=0,115,60.1,115 0,350,0,350 0,6,0,6;yn7b3:contact=0,115,0,0,2.8,2.8 0,350,0,342,8,350 0,6,0,0,6,6;iqyht:material=Water-resistant plywood;59yiy:material=Water-resistant plywood;main.vee_leg @ main.vee_leg:mm1:115 @ main.vee_leg=115;cradle.rib_m.ymin - cradle.rib_f.ymax @ cradle.rib_m.ymin:mm1:228 cradle.rib_f.ymax:mm1:88 @ cradle.rib_m.ymin-cradle.rib_f.ymax=140;cradle.rib_r.ymin - cradle.rib_m.ymax @ cradle.rib_r.ymin:mm1:386 cradle.rib_m.ymax:mm1:246 @ cradle.rib_r.ymin-cradle.rib_m.ymax=140;iqyht:layout=39000,158,4.8,175,10.8,115,350,6;59yiy:layout=19500,0,4.8,175,10.8,115,350,6;#=1dkwhu8",
+  "touches": "0=0.98;0:iqyht=0.98;1=0.98;1:59yiy=0.98;2=0.98;2:iqyht=0.98;3=0",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=2310040627;yield=22",
+  "answer": "source=d1oen58w2166136261;axis=z;solid=3621123308;strength=2191520566;up=[0.707,0,0.707];asked=3348239747;seconds=3",
+  "edges": "1xzmopz=x 0~101 0~115 near min:0 max:115,y 8~26 0~350 near min:0 min0:131.8|sensor_hole hole [0,0,-1] from [28.8,131.8,0] to [41.2,144.2,6] 0t7z-lpm3-152-@3t7m;13xe3v3=x 0~101 0~115 near max0:41.2 max:115,y 166~184 0~350 near max0:144.2 max:350|sensor_hole hole [0,0,-1] from [28.8,131.8,0] to [41.2,144.2,6] 0t7z-lpm3-152-@3t7m;xqgnhn=x 0~101 0~115 near min:0 max:115,y 324~342 0~350 near max:350 max0:144.2|sensor_hole hole [0,0,-1] from [28.8,131.8,0] to [41.2,144.2,6] 0t7z-lpm3-152-@3t7m;1d57iyv=x 90~90 0~115 near max:115 max0:41.2,y 96~96 0~350 median min0:131.8 min:0,z 6~6 6~6 near min:6 min:6|sensor_hole hole [0,0,-1] from [28.8,131.8,0] to [41.2,144.2,6] 0t7z-lpm3-152-@3t7m"
+ },
+ "partBox": [
+  [0,0,0],
+  [115,350,6]
+ ],
+ "partUp": [0.707,0,0.707],
+ "down": [-0.70711,0,-0.70711],
+ "clamps": [
+  {
+   "name": "ضلع أمامي",
+   "faces": [
+    "board flat [0,0,-1] from [0,0,0] to [115,350,0] 0t7z-lpm3-100-@hj85"
+   ],
+   "between": {
+    "x": [0,"101 mm"],
+    "y": ["8 mm","26 mm"]
+   }
+  },
+  {
+   "name": "ضلع أوسط",
+   "faces": [
+    "board flat [0,0,-1] from [0,0,0] to [115,350,0] 0t7z-lpm3-100-@hj85"
+   ],
+   "between": {
+    "x": [0,"101 mm"],
+    "y": ["166 mm","184 mm"]
+   }
+  },
+  {
+   "name": "ضلع خلفي",
+   "faces": [
+    "board flat [0,0,-1] from [0,0,0] to [115,350,0] 0t7z-lpm3-100-@hj85"
+   ],
+   "between": {
+    "x": [0,"101 mm"],
+    "y": ["324 mm","342 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "خبطة القزازة",
+   "faces": [
+    "board flat [0,0,1] from [0,0,6] to [115,350,6] 0t7z-lpm3-100-@cn9o"
+   ],
+   "spot": ["90 mm","96 mm","6 mm"],
+   "force": [0,0,"-248 N"]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "A24 خابور ميل السقف" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param length = 802 mm "الطول"
+  param high = 32.0065 mm "الارتفاع قدام"
+  param low = 4 mm "الارتفاع ورا"
+  param thick = 18 mm "التخانة"
+
+  sketch profile on yz { outline = polygon([[0, 0], [length, 0], [length, low], [0, high]]) }
+  board = extrude(profile, thick)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

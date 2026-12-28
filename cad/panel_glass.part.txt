@@ -1,0 +1,19 @@
+partdown 3
+part "خلايا اللوح الشمسي" {
+  mass 8 kg
+  color "#14264d"
+  bought
+  designation ""
+
+  param length = 1220 mm "الطول"
+  param width = 680 mm "العرض"
+
+  sketch sheet_plan on xy { outline = rect(length - 24.4 mm, width - 24.4 mm) }
+  sheet = extrude(sheet_plan, 2.8 mm)
+  // خطوط الخلايا
+  sketch grid_plan on sheet.top { lines = repeat(rect(2 mm, width - 50 mm), at: row(from: [-length * 0.38, 0], to: [length * 0.38, 0], count: 8)) + repeat(rect(length - 50 mm, 2 mm), at: row(from: [0, -width * 0.235], to: [0, width * 0.235], count: 3)) }
+  lines = cut(grid_plan, depth: 0.3 mm)
+  color lines.floor "#8ea2c4"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

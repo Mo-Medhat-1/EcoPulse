@@ -1,0 +1,26 @@
+partdown 3
+part "A10 سقف السلة - يمين" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 482 mm "العرض"
+  param depth = 570 mm "العمق"
+  param thick = 18 mm "التخانة"
+  param open_x0 = 56 mm "بداية الفتحة"
+  param open_x1 = 446 mm "نهاية الفتحة"
+  param open_y1 = 404 mm "ضهر الفتحة"
+
+  sketch plan on xy { outline = rect(width, depth, center: [width / 2, depth / 2]) }
+  board = extrude(plan, thick)
+  // الفتحة اللي القطعة بتنزل منها للسلة
+  sketch open_plan on board.top { opening = rect(open_x1 - open_x0, open_y1 - 20 mm, center: [(open_x0 + open_x1) / 2, (open_y1 + 20 mm) / 2]) }
+  opening = cut(open_plan)
+  // مكان لسان القفل، وفوقه خوصة الصلب
+  lock_bore = hole(board.bottom, at: [150 mm, -13 mm], d: 10 mm, depth: 12 mm)
+  // فتحة سلك حساس الامتلاء
+  wire_hole = hole(board.top, at: [200 mm, 492 mm], d: 12 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

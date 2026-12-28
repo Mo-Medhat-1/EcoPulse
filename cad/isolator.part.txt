@@ -1,0 +1,16 @@
+partdown 3
+part "مفتاح فصل البطارية" {
+  mass 150 g
+  color "#c92a2a"
+  bought
+  designation "Battery isolator switch, 12 V"
+
+
+  sketch base_plan on xz { outline = rect(64 mm, 64 mm, corner: 10 mm) }
+  base = extrude(base_plan, 35 mm, down: true)
+  color base.sides "#2a2d30"
+  sketch knob_plan on base.back { knob = circle(d: 38 mm) - repeat(circle(d: 14 mm), at: [[-24 mm, 0], [24 mm, 0]]) }
+  knob = extrude(knob_plan, 20 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

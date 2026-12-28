@@ -1,0 +1,18 @@
+partdown 3
+part "اسم EcoPulse (استيكر)" {
+  material "Vinyl film" (density: 1350 kg/m3)
+  color "#f1f4f1"
+  made by "vinyl cutting"
+  or made by laser, material "Acrylic" (density: 1190 kg/m3)
+
+
+  // الخط اللي تحت الاسم بيخلّي الاستيكر حتة واحدة
+  sketch word_plan on xz {
+    word = text("EcoPulse", height: 74 mm, font: bold, at: [0, 0], align: center)
+    base_line = rect(470 mm, 9 mm, center: [0, -3 mm])
+    outline = word + base_line
+  }
+  word = extrude(word_plan, 0.5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

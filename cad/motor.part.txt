@@ -1,0 +1,30 @@
+partdown 3
+part "موتور خطوة NEMA17" {
+  mass 280 g
+  color "#b9bec3"
+  bought
+  designation "NEMA 17, {length:mm} mm, 5 mm shaft"
+
+  param length = 40 mm "طول الجسم"
+
+  // الجسم من ورق الصلب، والغطا قدام وورا
+  let k = 21.15 mm
+  let c = 3.5 mm
+  let ring_pts = [[-k + c, -k], [k - c, -k], [k, -k + c], [k, k - c], [k - c, k], [-k + c, k], [-k, k - c], [-k, -k + c]]
+  sketch core_plan on xz(-length) { outline = offset(polygon(ring_pts), -0.4 mm) }
+  core = extrude(core_plan, length)
+  sketch cap_plan on xz(-9 mm) { outline = polygon(ring_pts) }
+  front_cap = extrude(cap_plan, 9 mm)
+  sketch rear_plan on xz(-length) { outline = polygon(ring_pts) }
+  rear_cap = extrude(rear_plan, 11 mm)
+  color core.sides "#24272b"
+  sketch boss_plan on front_cap.front { boss = circle(d: 22 mm) }
+  boss = extrude(boss_plan, 2 mm)
+  sketch shaft_plan on boss.end { shaft = circle(d: 5 mm) }
+  shaft = extrude(shaft_plan, 22 mm)
+  screws = hole(front_cap.front, at: grid(center: [0, 0], count: [2, 2], step: [31 mm, 31 mm]), thread: "M3", depth: 4.5 mm)
+  sketch plug_plan on xz(-length + 9 mm) { plug = rect(16 mm, 3 mm, center: [0, 22 mm]) }
+  plug = extrude(plug_plan, 7 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

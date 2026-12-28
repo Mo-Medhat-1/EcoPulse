@@ -1,0 +1,17 @@
+partdown 3
+part "C3 شريحة رفع البطارية" {
+  // why: البطارية تبقى أعلى من أي مية على الأرضية بـ 20 مم
+  material "Fibre cement board" (density: 1300 kg/m3, modulus: 6 GPa, ultimate: 9 MPa)
+  color "#b8b6ae"
+  made by saw then drill then coat
+  or made by waterjet
+
+  param width = 40 mm "العرض"
+  param depth = 150 mm "الطول"
+  param thick = 10 mm "التخانة"
+
+  sketch plan on xy { outline = rect(width, depth, center: [width / 2, depth / 2]) }
+  board = extrude(plan, thick)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

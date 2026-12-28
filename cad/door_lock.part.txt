@@ -1,0 +1,23 @@
+partdown 3
+part "قفل ضلفة بمفتاح" {
+  mass 120 g
+  color "#c5ccd2"
+  bought
+  designation "Cabinet rim lock with strike, 19 mm barrel"
+
+  param panel = 18 mm "تخانة الضلفة"
+
+  // مرسوم وهو مفتوح؛ لما يتقفل اللسان بيطلع 10 مم في خوصة السقف
+  sketch barrel_plan on xz(-panel) { barrel = circle(d: 19 mm) }
+  barrel = extrude(barrel_plan, panel)
+  sketch rose_plan on xz { rose = circle(d: 25 mm) }
+  rose = extrude(rose_plan, 2 mm)
+  sketch key_plan on rose.front { key = rect(1.6 mm, 9 mm) }
+  key = cut(key_plan, depth: 2 mm)
+  sketch body_plan on xz(-panel - 18 mm) { body = rect(40 mm, 34 mm, corner: 2 mm) }
+  body = extrude(body_plan, 18 mm)
+  sketch bolt_plan on body.top { bolt = circle(d: 8 mm, center: [0, panel + 13 mm]) }
+  bolt = extrude(bolt_plan, 2 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

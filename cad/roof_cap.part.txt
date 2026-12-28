@@ -1,0 +1,32 @@
+partdown 3
+part "D1 صاج السقف المايل" {
+  // why: السقف الخشب مسطح والقوايم بتخرمه: دي أكبر فتحة للمية فوق البطارية
+  material "Galvanized steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 240 MPa)
+  color "#b9c2c8"
+  made by shear then drill then bend
+  or made by laser then bend, material "304 stainless"
+
+  param width = 1005 mm "العرض بين الجناب المتنية"
+  param depth = 870 mm "العمق"
+  param gauge = 0.5 mm "تخانة الصاج"
+  param side_lip = 40 mm "تنية الجناب"
+  param front_lip = 25 mm "تنية قدام"
+  param back_lip = 8 mm "تنية ورا"
+
+  // محور القطعة على حرف الجسم الخلفي، والميل بيتعمل في التركيب
+  sketch plan on xy {
+    sheet = rect(width, depth, center: [0, 25 mm - depth / 2])
+    notches = repeat(rect(56 mm, 56 mm), at: [[-width / 2 + 45.5 mm, 110 mm - depth], [width / 2 - 45.5 mm, 110 mm - depth], [-width / 2 + 45.5 mm, -60 mm], [width / 2 - 45.5 mm, -60 mm]])
+    outline = sheet - notches
+  }
+  sheet = extrude(plan, gauge)
+  // التنيات بتنزّل المية بعيد عن الخشب
+  sketch side_plan on xy(-side_lip) { lips = rect(gauge, depth, center: [-width / 2 + gauge / 2, 25 mm - depth / 2]) + rect(gauge, depth, center: [width / 2 - gauge / 2, 25 mm - depth / 2]) }
+  side_lips = extrude(side_plan, side_lip + gauge)
+  sketch front_plan on xy(-front_lip) { lip = rect(width, gauge, center: [0, 25 mm - depth + gauge / 2]) }
+  front_drip = extrude(front_plan, front_lip + gauge)
+  sketch back_plan on xy(-back_lip) { lip = rect(width, gauge, center: [0, 25 mm - gauge / 2]) }
+  back_drip = extrude(back_plan, back_lip + gauge)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

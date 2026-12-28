@@ -1,0 +1,26 @@
+partdown 3
+part "A14 ظهر غرفة التصوير (شايل الموتورين)" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 502 mm "العرض"
+  param height = 392 mm "الارتفاع"
+  param thick = 18 mm "التخانة"
+  param shaft_z = 132 mm "ارتفاع العمود"
+
+  sketch plan on xz(-thick) { outline = rect(width, height, center: [width / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // ثقب عدّى العمود 8 مم
+  shaft_hole = hole(board.front, at: [width / 2, shaft_z], d: 24 mm)
+  // مسامير كرسي الرولمان الخلفي
+  bearing_holes = hole(board.front, at: [[width / 2 - 18 mm, shaft_z], [width / 2 + 18 mm, shaft_z]], d: 5 mm)
+  // مسامير مباعدات لوحة السويتشات
+  spacer_holes = hole(board.front, at: grid(center: [width / 2, shaft_z + 28 mm], count: [2, 2], step: [134 mm, 56 mm]), d: 4.5 mm)
+  // شقين رأسيين بيزحلق فيهم رف الموتورين 5 مم لفوق ولتحت
+  sketch slide_plan on board.front { slides = repeat(slot(from: [0, -5 mm], to: [0, 5 mm], width: 9 mm), at: [[width / 2 - 90 mm, shaft_z - 66.2 mm], [width / 2 + 90 mm, shaft_z - 66.2 mm]]) }
+  shelf_slots = cut(slide_plan)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

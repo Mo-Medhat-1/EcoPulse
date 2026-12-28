@@ -1,0 +1,34 @@
+partdown 3
+part "B1 باب الصيانة الخلفي" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#dcbb88"
+  made by saw then drill then coat
+  or made by laser then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 960 mm "العرض"
+  param height = 944 mm "الارتفاع"
+  param thick = 6 mm "التخانة"
+
+  sketch plan on xz(-thick) { outline = rect(width, height, center: [width / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // فتحات تهوية
+  vents = hole(board.back, at: row(from: [-width / 2 - 120 mm, height - 92 mm], to: [-width / 2 + 120 mm, height - 92 mm], count: 5), d: 30 mm)
+  // القفلين
+  lock_holes = hole(board.back, at: [[-width + 55 mm, 352 mm], [-width + 55 mm, 752 mm]], d: 19.5 mm)
+  // المقبض
+  handle_holes = hole(board.back, at: [[-width + 120 mm, 488 mm], [-width + 120 mm, 616 mm]], d: 5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [-1 mm, thick + 2.6 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_seats = place(origin: [width - 55 mm, thick, 352 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_seat_b = place(origin: [width - 55 mm, thick, 752 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame handle_at = place(origin: [width - 120 mm, thick, 552 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame drip_at = place(origin: [width / 2, thick, 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hood_at = place(origin: [width / 2, thick, height - 92 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame mesh_at = place(origin: [width / 2, 0, height - 92 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame stiff_a = place(origin: [width / 2 - 140 mm, 0, 24 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame stiff_b = place(origin: [width / 2 + 180 mm, 0, 24 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame leaf_a = place(origin: [-1 mm, thick, 100 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame leaf_b = place(origin: [-1 mm, thick, height / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame leaf_c = place(origin: [-1 mm, thick, height - 100 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

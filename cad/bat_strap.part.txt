@@ -1,0 +1,20 @@
+partdown 3
+part "حزام تثبيت البطارية" {
+  material "Polypropylene" (density: 910 kg/m3)
+  color "#2b2e31"
+  bought
+  designation "Strap 25 mm with buckle and 2 feet"
+
+  param length = 190 mm "طول البطارية"
+  param width = 150 mm "عمق البطارية"
+  param height = 100 mm "ارتفاع البطارية"
+
+  // بيمنع البطارية تتزحلق وقت نقل الكشك
+  sketch strap_plan on xz(-width / 2 - 12.5 mm) { strap = polygon([[-32 mm, 0], [0, 0], [0, height + 0.5 mm], [length, height + 0.5 mm], [length, 0], [length + 32 mm, 0], [length + 32 mm, 2.5 mm], [length + 2.5 mm, 2.5 mm], [length + 2.5 mm, height + 3 mm], [-2.5 mm, height + 3 mm], [-2.5 mm, 2.5 mm], [-32 mm, 2.5 mm]]) }
+  strap = extrude(strap_plan, 25 mm)
+  sketch buckle_plan on xz(-width / 2 - 18 mm) { buckle = rect(44 mm, 8 mm, center: [length / 2, height + 6 mm], corner: 2 mm) }
+  buckle = extrude(buckle_plan, 36 mm)
+  color buckle.sides "#8a8f98"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

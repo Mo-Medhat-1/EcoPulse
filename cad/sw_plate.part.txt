@@ -1,0 +1,30 @@
+partdown 3
+part "B15 لوحة سويتشات النهاية" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#dcbb88"
+  made by saw then drill then coat
+  or made by laser then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 144 mm "العرض"
+  param height = 90 mm "الارتفاع"
+  param thick = 6 mm "التخانة"
+
+  sketch plan on xz(-thick) { outline = rect(width, height, center: [width / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // مباعدات من ظهر الغرفة
+  spacer_holes = hole(board.front, at: grid(center: [width / 2, 52 mm], count: [2, 2], step: [134 mm, 56 mm]), d: 4.5 mm)
+  // عدّى طرف العمود
+  shaft_gap = hole(board.front, at: [width / 2, 24 mm], d: 14 mm)
+  // شقوق M3 عشان كل سويتش يتقرّب أو يبعد عن الكامة 2 مم
+  sketch slot_plan on board.front {
+    s0 = slot(from: [93.10 mm, 69.00 mm], to: [93.10 mm, 73.00 mm], width: 3.4 mm)
+    s1 = slot(from: [70.90 mm, 59.00 mm], to: [70.90 mm, 63.00 mm], width: 3.4 mm)
+    s2 = slot(from: [33.99 mm, 56.03 mm], to: [30.13 mm, 57.06 mm], width: 3.4 mm)
+    s3 = slot(from: [37.91 mm, 32.00 mm], to: [34.04 mm, 33.03 mm], width: 3.4 mm)
+    s4 = slot(from: [120.93 mm, 15.27 mm], to: [124.79 mm, 16.30 mm], width: 3.4 mm)
+    s5 = slot(from: [105.52 mm, 34.12 mm], to: [109.39 mm, 35.16 mm], width: 3.4 mm)
+  }
+  adjust_slots = cut(slot_plan)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

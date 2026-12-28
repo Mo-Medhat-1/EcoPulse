@@ -1,0 +1,16 @@
+partdown 3
+part "علبة فيوزات فرعية" {
+  mass 80 g
+  color "#26282b"
+  bought
+  designation "3-way blade fuse box"
+
+
+  sketch base_plan on xz { outline = rect(110 mm, 45 mm, center: [55 mm, 22.5 mm], corner: 4 mm) }
+  base = extrude(base_plan, 18 mm, down: true)
+  sketch lid_plan on base.back { lid = rect(100 mm, 37 mm, center: [-55 mm, 22.5 mm], corner: 4 mm) }
+  lid = extrude(lid_plan, 17 mm)
+  color lid "#a9c8d6"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

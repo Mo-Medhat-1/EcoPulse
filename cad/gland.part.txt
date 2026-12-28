@@ -1,0 +1,21 @@
+partdown 3
+part "جلاند M16 لسلك اللوح" {
+  material "Nylon" (density: 1140 kg/m3)
+  color "#2b2e31"
+  bought
+  designation "M16 nylon cable gland, IP68"
+
+
+  sketch flange_plan on yz { flange = ngon(6, across: 22 mm) }
+  flange = extrude(flange_plan, 5 mm)
+  sketch dome_plan on flange.end { dome = circle(d: 19 mm) }
+  dome = extrude(dome_plan, 13 mm)
+  soft = fillet(edges(dome.end, dome.sides), 3 mm)
+  sketch neck_plan on yz(-25 mm) { neck = circle(d: 16 mm) }
+  neck = extrude(neck_plan, 25 mm)
+  sketch nut_plan on yz(-23.5 mm) { nut = ngon(6, across: 22 mm) }
+  nut = extrude(nut_plan, 5 mm)
+  bore = hole(dome.end, at: [0, 0], d: 6 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

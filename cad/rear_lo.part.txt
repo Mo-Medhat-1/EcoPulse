@@ -1,0 +1,20 @@
+partdown 3
+part "B2 غطاء البطارية الخلفي" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#dcbb88"
+  made by saw then drill then coat
+  or made by laser then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 960 mm "العرض"
+  param height = 940 mm "الارتفاع"
+  param thick = 6 mm "التخانة"
+
+  sketch plan on xz(-thick) { outline = rect(width, height, center: [width / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // فتحات تهوية البطارية
+  vents = hole(board.back, at: row(from: [-width / 2 - 120 mm, 145 mm], to: [-width / 2 + 120 mm, 145 mm], count: 5), d: 30 mm)
+  // مسامير التثبيت في مراين الأركان
+  screw_holes = hole(board.back, at: grid(center: [-width / 2, 500 mm], count: [2, 4], step: [width - 36 mm, 260 mm]), d: 5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

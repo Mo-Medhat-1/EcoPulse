@@ -1,0 +1,18 @@
+partdown 3
+part "D2 ياقة صاج حوالين القايم" {
+  material "Galvanized steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 240 MPa)
+  color "#b9c2c8"
+  made by shear then drill then bend
+  or made by laser then bend, material "304 stainless"
+
+  param height = 30 mm "الارتفاع"
+  param gauge = 0.5 mm "تخانة الصاج"
+
+  // قاعدة على صاج السقف، ورقبة حوالين القايم بسليكون
+  sketch base_plan on xy { base = rect(87 mm, 87 mm) - rect(54 mm, 54 mm) }
+  base = extrude(base_plan, gauge)
+  sketch neck_plan on xy { neck = rect(54 mm + 2 * gauge, 54 mm + 2 * gauge) - rect(54 mm, 54 mm) }
+  neck = extrude(neck_plan, height)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

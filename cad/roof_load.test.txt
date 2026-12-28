@@ -1,0 +1,113 @@
+{
+ "title": "ركبة على السقف",
+ "format": "5.160",
+ "target": 1.5,
+ "maxDeflection": "10 mm",
+ "body": "roof",
+ "inputs": [
+  "joist_a.xmin",
+  "joist_b.xmin",
+  "joist_c.xmin",
+  "main.body_d"
+ ],
+ "partMaterial": "Water-resistant plywood",
+ "madeFor": {
+  "loads": "source=d1oen58w2166136261;axis=z;parts=067zc,2,0 08ohh,26,0 0j2k0,1,0 22u82,1,0 2exv5,3,0 2fvqe,1,0 2oasv,5,0 2zv4u,1,0 3m2r3,4,0 3q873,1,0 3r31i,2,0 3tmh2,2,0 4oqnp,1,0 4pku6,2,0 4wbxa,4,0 4xqu2,8,2 59yiy,1,0 5dx7x,1,0 5osmp,1,0 5r2ta,1,0 5vu6k,1,0 5yxzv,2,0 640zf,1,0 68bev,1,0 725yo,1,1 7ermj,1,0 7hjmv,1,0 7w25x,1,0 8uunu,3,0 9wv89,2,0 9yp0n,1,0 aitkd,2,0 akmux,1,0 an0cl,1,0 axpw0,1,0 b0qug,1,1 b4b8w,1,0 bd1yz,1,0 bowgw,5,0 bygb9,2,0 c78d5,1,0 cah0x,1,0 cuslx,20,0 d6kw1,1,0 dfs3t,1,0 e4c2i,3,0 e54q0,1,0 e5l7j,3,0 ejkir,1,0 eyp0d,3,0 ez4kk,1,1 feow3,1,0 fh292,4,4 fhec9,2,0 fnzsq,3,0 glvxh,1,0 h805m,1,0 h9kco,1,0 i766h,1,0 iqyht,2,0 j85w3,1,0 k0cau,2,0 liowm,1,0 mzuct,1,0 ncrn1,1,0 nkvge,1,0 o8f17,32,3 oflc1,1,0 p3z5l,1,0 pdnpq,2,0 pq9vo,1,0 rbbg4,1,0 rs0rc,1,0 sk743,1,0 stak5,1,0 t2ppw,1,0 t3b50,2,0 tp2r7,1,0 v3r3h,2,0 w3ryk,1,0 wj1p6,1,1 wrbm8,2,0 x6xov,1,0 xl76m,3,0 xxdix,1,0 y8171,2,0 yn7b3,3,0 ynpl1,1,0 ynqqh,1,0 z6w76,1,0 zbe9s,1,0 zibfs,1,0 zkyw9,3,3;4xqu2:contact=0,964,50,859,105,914 0,820,45.6,45.6,94.6,94.6 0,6,6,6,6,6;725yo:contact=0,964,0,0 0,820,0,820 0,6,0,6;b0qug:contact=0,964,0,964 0,820,0,18 0,6,0,0;ez4kk:contact=0,964,2,962 0,820,814,820 0,6,0,0;fh292:contact=0,964,0,0,914,914,50,50,964,964 0,820,35,35,735,735,85,85,785,785 0,6,0,0,0,0,6,6,6,6;o8f17:contact=0,964,0,40,944,20,924,964 0,820,90,90,794,730,730,814 0,6,0,0,0,0,0,0;wj1p6:contact=0,964,964,964 0,820,0,820 0,6,0,6;zkyw9:contact=0,964,227,467,707,257,497,737 0,820,18,18,18,794,794,794 0,6,0,0,0,0,0,0;b0qug:material=Water-resistant plywood;zkyw9:material=Pine;725yo:material=Water-resistant plywood;o8f17:material=Pine;wj1p6:material=Water-resistant plywood;ez4kk:material=Water-resistant plywood;joist_a.xmin @ joist_a.xmin:mm1:-255 @ joist_a.xmin=-255;joist_b.xmin @ joist_b.xmin:mm1:-15 @ joist_b.xmin=-15;joist_c.xmin @ joist_c.xmin:mm1:225 @ joist_c.xmin=225;main.body_d @ main.body_d:mm1:820 @ main.body_d=820;zkyw9:layout=116000,160,482,406,-25,964,820,6;#=42afac",
+  "touches": "0=1;0:b0qug=1;1=1;1:zkyw9=1;2=1;2:zkyw9=1;3=1;3:zkyw9=1;4=1;4:725yo=0.31;4:o8f17=1;5=1;5:wj1p6=0.32;5:o8f17=1;6=0.96;6:o8f17=0.93;6:ez4kk=0.31;7=0",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=2310040627;yield=22",
+  "answer": "source=d1oen58w2166136261;axis=z;solid=1000008385;strength=2191520566;up=[0,0,1];asked=2998134756;seconds=11",
+  "edges": "11etyqh=y 0~18 0~820 near min:0 min0:34|board flat [0,1,0] from [913,34,0] to [964,34,6] 0t7z-vq3e-100-j3yz-47tr-@oyql;gnfp5i=x 227~257 0~964 middle min:0 max:964,y 18~794 0~820 middle min0:86 min1:734|board flat [0,-1,0] from [0,86,0] to [51,86,6] 0t7z-mxic-100-kwyk-sv3w-@51qs|board flat [0,1,0] from [0,734,0] to [51,734,6] 0t7z-8sm5-100-47tr-tck9-@kqme;i9oq0m=x 467~497 0~964 middle min:0 max:964,y 18~794 0~820 middle min:0 max:820;jacge6=x 707~737 0~964 middle max:964 min:0,y 18~794 0~820 middle min0:86 min1:734|board flat [0,-1,0] from [913,86,0] to [964,86,6] 0t7z-8fd9-100-kwyk-qiij-@4rs3|board flat [0,1,0] from [913,734,0] to [964,734,6] 0t7z-hff8-100-47tr-4n2i-@x5n7;3slzpl=x 0~20 0~964 near min:0 min0:51,y 90~730 0~820 middle min1:734 min2:86|board flat [-1,0,0] from [51,734,0] to [51,786,6] 0t7z-s8tj-100-0wmm-969n-@n4u1|board flat [0,1,0] from [0,734,0] to [51,734,6] 0t7z-8sm5-100-47tr-tck9-@kqme|board flat [0,-1,0] from [0,86,0] to [51,86,6] 0t7z-mxic-100-kwyk-sv3w-@51qs;1weqmnd=x 944~964 0~964 near max:964 min0:913,y 90~730 0~820 middle min1:86 min2:734|board flat [1,0,0] from [913,34,0] to [913,86,6] 0t7z-mxic-100-cpr6-lvp5-@fl1z|board flat [0,-1,0] from [913,86,0] to [964,86,6] 0t7z-8fd9-100-kwyk-qiij-@4rs3|board flat [0,1,0] from [913,734,0] to [964,734,6] 0t7z-hff8-100-47tr-4n2i-@x5n7;1p1kz2f=y 794~814 0~820 middle max:820 min0:786|board flat [0,-1,0] from [913,786,0] to [964,786,6] 0t7z-s8tj-100-8nty-kwyk-@lwq5;1sva98i=x 362~362 0~964 middle min:0 max:964,y 410~410 0~820 middle min:0 max:820,z 6~6 6~6 near min:6 min:6"
+ },
+ "partBox": [
+  [0,0,0],
+  [964,820,6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "واجهة",
+   "faces": [
+    "board flat [0,0,-1] from [0,0,0] to [964,820,0] 0t7z-lpm3-99-@hj85"
+   ],
+   "between": {
+    "y": [0,"18 mm"]
+   }
+  },
+  {
+   "name": "مرينة 1",
+   "faces": [
+    "board flat [0,0,-1] from [0,0,0] to [964,820,0] 0t7z-lpm3-99-@hj85"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["227 mm","257 mm"],
+    "y": ["18 mm","794 mm"]
+   }
+  },
+  {
+   "name": "مرينة 2",
+   "faces": [
+    "board flat [0,0,-1] from [0,0,0] to [964,820,0] 0t7z-lpm3-99-@hj85"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["467 mm","497 mm"],
+    "y": ["18 mm","794 mm"]
+   }
+  },
+  {
+   "name": "مرينة 3",
+   "faces": [
+    "board flat [0,0,-1] from [0,0,0] to [964,820,0] 0t7z-lpm3-99-@hj85"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["707 mm","737 mm"],
+    "y": ["18 mm","794 mm"]
+   }
+  },
+  {
+   "name": "شمال",
+   "faces": [
+    "board flat [0,0,-1] from [0,0,0] to [964,820,0] 0t7z-lpm3-99-@hj85"
+   ],
+   "rests": true,
+   "between": {
+    "x": [0,"20 mm"],
+    "y": ["90 mm","730 mm"]
+   }
+  },
+  {
+   "name": "يمين",
+   "faces": [
+    "board flat [0,0,-1] from [0,0,0] to [964,820,0] 0t7z-lpm3-99-@hj85"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["944 mm","964 mm"],
+    "y": ["90 mm","730 mm"]
+   }
+  },
+  {
+   "name": "ورا",
+   "faces": [
+    "board flat [0,0,-1] from [0,0,0] to [964,820,0] 0t7z-lpm3-99-@hj85"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["794 mm","814 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "ضغط الركبة",
+   "faces": [
+    "board flat [0,0,1] from [0,0,6] to [964,820,6] 0t7z-lpm3-99-@cn9o"
+   ],
+   "spot": ["362 mm","410 mm","6 mm"],
+   "force": [0,0,"-500 N"]
+  }
+ ]
+}

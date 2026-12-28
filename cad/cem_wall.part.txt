@@ -1,0 +1,17 @@
+partdown 3
+part "C1 لوح أسمنتي على الحاجز" {
+  // why: بيفصل البطارية والفيوز عن الخشب والسلتين
+  material "Fibre cement board" (density: 1300 kg/m3, modulus: 6 GPa, ultimate: 9 MPa)
+  color "#b8b6ae"
+  made by saw then drill then coat
+  or made by waterjet
+
+  param width = 630 mm "العرض"
+  param height = 360 mm "الارتفاع"
+  param thick = 10 mm "التخانة"
+
+  sketch plan on xz(-thick) { outline = rect(width, height, center: [width / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

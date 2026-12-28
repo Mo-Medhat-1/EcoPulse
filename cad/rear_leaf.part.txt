@@ -1,0 +1,14 @@
+partdown 3
+part "مفصلة الباب الخلفي: ورقة الباب" {
+  material "304 stainless"
+  color "#c5ccd2"
+  bought
+  designation ""
+
+
+  sketch leaf_plan on xz(-1.8 mm) { leaf = rect(27 mm, 60 mm, center: [16.6 mm, 0], corner: 2 mm) }
+  leaf = extrude(leaf_plan, 1.8 mm)
+  screws = hole(leaf.back, at: [[-20 mm, -20 mm], [-24 mm, 0], [-20 mm, 20 mm]], d: 4.5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

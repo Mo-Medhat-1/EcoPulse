@@ -1,0 +1,15 @@
+partdown 3
+part "مفصلة بيانو: ورقة الضلفة" {
+  material "304 stainless"
+  color "#c5ccd2"
+  bought
+  designation ""
+
+  param length = 734 mm "الطول"
+  param side: count = 1 "ناحية الضلفة"
+
+  sketch profile on xy { leaf = rect(0.9 mm, 15 mm, center: [side * 0.55 mm, 7.5 mm]) }
+  leaf = extrude(profile, length)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

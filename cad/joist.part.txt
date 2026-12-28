@@ -1,0 +1,17 @@
+partdown 3
+part "مرينة سقف 30×50" {
+  // why: بتشيل حد ساند إيده أو ركبته على السقف وهو بيركّب اللوح
+  material "Pine" (density: 500 kg/m3, modulus: 9 GPa, yield: 30 MPa, ultimate: 45 MPa)
+  color "#bf9054"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Beech" (density: 720 kg/m3)
+
+  param length = 570 mm "الطول"
+  param height = 50 mm "العمق"
+  param thick = 30 mm "التخانة"
+
+  sketch plan on xy { outline = rect(length, height, center: [length / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

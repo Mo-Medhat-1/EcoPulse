@@ -1,0 +1,16 @@
+partdown 3
+part "مفصلة الباب الخلفي: الجزء الثابت" {
+  material "304 stainless"
+  color "#c5ccd2"
+  bought
+  designation "Butt hinge 60 mm, stainless"
+
+
+  sketch leaf_plan on xz(-2 mm) { leaf = rect(17 mm, 60 mm, center: [-10 mm, 0], corner: 2 mm) }
+  leaf = extrude(leaf_plan, 2 mm)
+  sketch pin_plan on xy(-30 mm) { barrel = circle(d: 5 mm, center: [0, 2.6 mm]) }
+  barrel = extrude(pin_plan, 60 mm)
+  screws = hole(leaf.back, at: [[10 mm, -20 mm], [10 mm, 0], [10 mm, 20 mm]], d: 4.5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "مسمار M8 بصامولة ووردتين" {
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#b4bbc1"
+  bought
+  designation "M8 hex, grip {grip:mm} mm, galvanized, nylon lock nut"
+
+  param grip = 68 mm "التخانة الممسوكة"
+
+  // راس ووردة وساق وصامولة، والتخانة الممسوكة هي المقاس
+  sketch washer_plan on xy { washer = circle(d: 20 mm) }
+  washer = extrude(washer_plan, 2 mm)
+  sketch head_plan on washer.top { head = ngon(6, across: 13 mm) }
+  head = extrude(head_plan, 5.3 mm)
+  sketch shank_plan on xy { shank = circle(d: 8 mm) }
+  shank = extrude(shank_plan, grip + 12.5 mm, down: true)
+  sketch low_washer_plan on xy(-grip) { washer = circle(d: 20 mm) }
+  low_washer = extrude(low_washer_plan, 2 mm, down: true)
+  sketch nut_plan on xy(-grip - 2 mm) { nut = ngon(6, across: 13 mm) }
+  nut = extrude(nut_plan, 6.5 mm, down: true)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "مسمار خشب 5 مم راس عريض" {
+  // rough: السن اللي جوه المرينة مش مرسوم
+  material "304 stainless"
+  color "#c5ccd2"
+  bought
+  designation "Wood screw 5 x {total:mm} mm, washer head, stainless"
+
+  param length = 18 mm "الجزء اللي في اللوح"
+  param total = 35 mm "طول المسمار كله"
+
+  sketch head_plan on xy { head = circle(d: 11 mm) }
+  head = extrude(head_plan, 2.5 mm)
+  soft = fillet(edges(head.end, head.sides), 1.5 mm)
+  sketch drive_plan on head.top { drive = ngon(6, across: 3 mm) }
+  drive = cut(drive_plan, depth: 1.5 mm)
+  sketch shank_plan on xy { shank = circle(d: 4.8 mm) }
+  shank = extrude(shank_plan, length, down: true)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

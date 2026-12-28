@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>EcoPulse Kiosk v3.1: الموديل الهندسي</title>
+<meta name="claude:search" content="عارض ثلاثي الأبعاد لماكينة EcoPulse لفرز البلاستيك والمعدن، الإصدار 3.1. تقدر تدوّر الموديل وتفككه وتاخد مقطع فيه وتشغّل دورة فرز لعلبة أو زجاجة، وتشوف أي قطعة متأكد شراؤها وأيها ناقص. 3D kiosk viewer, reverse vending machine, exploded view.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe6df,#141916);--ink:light-dark(#131a16,#edf2ee);--card:light-dark(#fff,#212824);--ln:light-dark(#b9c4bb,#46524a);--ac:light-dark(#17613f,#7bd3a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;display:grid;grid-template-columns:330px minmax(0,1fr);overflow:hidden}
+aside{background:var(--card);padding:18px;overflow-y:auto;height:100dvh}h1{font-size:25px;line-height:1.15;margin:0 0 4px}p{margin:0 0 12px}small{font-size:14px;opacity:.8}
+main{position:relative;height:100dvh}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+fieldset{border:0;border-top:1px solid var(--ln);padding:12px 0 4px;margin:0}legend{font-weight:700;padding-inline-end:10px}
+.r{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}button{font:inherit;font-size:15px;min-height:44px;padding:6px 13px;border:1px solid var(--ln);border-radius:9px;background:transparent;color:inherit;cursor:pointer}button:hover{border-color:var(--ac)}button[aria-pressed=true],button.go{background:var(--ac);color:var(--card);border-color:var(--ac);font-weight:700}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}label.s{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:8px;min-height:40px}input[type=range]{width:100%;accent-color:var(--ac)}label.k{display:flex;gap:9px;align-items:center;min-height:36px;cursor:pointer}label.k input{width:19px;height:19px;accent-color:var(--ac)}
+#tip{position:absolute;inset-inline-start:14px;bottom:14px;background:var(--card);border-radius:10px;padding:10px 14px;max-width:min(400px,calc(100% - 28px));pointer-events:none}#tip b{display:block}#msg{position:absolute;top:14px;inset-inline-start:14px;background:var(--card);border-radius:10px;padding:8px 14px}#msg:empty,#tip:empty{display:none}
+.lg{display:flex;gap:8px;align-items:center;font-size:14px;margin:3px 0}.lg i{width:15px;height:15px;border-radius:4px;flex:none}
+@media(max-width:760px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:56dvh 1fr;height:100dvh}main{order:-1;height:56dvh}aside{height:auto}}
+</style></head><body>
+<aside><h1>EcoPulse Kiosk v3.1</h1><p><small>الجسم 1000 × 820 × 1900 مم. البطارية واللوح بمقاسكم. السلتين بمقاس الموقع، ويتأكدوا قبل التقطيع.</small></p>
+<fieldset><legend>جرّب الفرز</legend><div class="r"><button id="can" class="go">علبة معدن</button><button id="pet" class="go">زجاجة بلاستيك</button></div></fieldset>
+<fieldset><legend>شوف جوه</legend><div class="r" id="views"><button data-v="all">كامل</button><button data-v="open">من غير واجهة</button><button data-v="rear">من ورا</button><button data-v="mech">الآلية بس</button></div>
+<label class="s">تفكيك<input id="ex" type="range" min="0" max="100" value="0"></label><label class="s">مقطع<input id="cut" type="range" min="0" max="100" value="0"></label><label class="s">شفافية<input id="op" type="range" min="0" max="90" value="0"></label></fieldset>
+<fieldset><legend>حالة الشراء</legend><button id="st" aria-pressed="false">لوّن حسب الحالة</button><div id="lg" hidden></div></fieldset>
+<fieldset><legend>المجموعات</legend><div id="gr"></div></fieldset></aside>
+<main><canvas id="c" aria-label="موديل ثلاثي الأبعاد للماكينة"></canvas><div id="msg" role="status">بيحمّل الموديل…</div><div id="tip"></div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),COL={ply18:0xd9b47c,ply6:0xe9d2a6,timber:0xb98a4e,timber50:0xa97b43,timber30:0xa97b43,metal:0x9aa3ad,alu:0xc5ccd3,motor:0x2b2d33,rubber:0x111111,switch:0xd8452e,bin:0x33363b,bin2:0x3b6ea5,batt:0x27406f,elec:0x1f7a4d,red:0xd3222a,duct:0x8a8f98,white:0xeef0f2,ghost:0x9fd3e6,led:0xfff2b0,us:0x2a78c2,pv:0x14264d,ctrl:0xd9782a};
+const ST={BOUGHT:[0x2e8b57,'متأكد بفاتورة أو صورة'],'USER-STATED':[0xe0a100,'إنت قلت إنها موجودة، من غير فاتورة'],BUY:[0x3f7fc4,'ناقص، في قائمة المشتريات'],'NOT CONFIRMED':[0xc4372b,'مش مؤكد (مكان محجوز)']};
+const GN={Enclosure:'الهيكل 18 مم',Skins:'الألواح الرفيعة 6 مم',Timber:'المراين',Chutes:'المجاري',Mechanism:'الموتورات والسير',A2_Cradle:'المهد القلّاب',A1_Shutter:'بوابة المدخل',Bins:'السلتين',Power:'البطارية والشحن',Electronics:'الإلكترونيات والحساسات',Canopy:'المظلة والألواح الشمسية'};
+const cv=$('c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(32,1,50,20000);C.up.set(0,0,1);R.localClippingEnabled=true;
+S.add(new THREE.HemisphereLight(0xffffff,0x9aa39c,.75));const sun=new THREE.DirectionalLight(0xffffff,.65);sun.position.set(-2500,-4000,5000);S.add(sun);
+const PX=-140,ZP=1300,ZS=1545,plane=new THREE.Plane(new THREE.Vector3(0,1,0),1e5),G={},M=[];let parts=[],byStatus=false,dirty=true;
+const grp=n=>G[n]||(G[n]=S.add(new THREE.Group())&&S.children[S.children.length-1]);
+const wood=p=>/^(ply|timber)/.test(p.m);
+function build(d){parts=d;for(const p of d){let g=p.g=='CanopyG'?'Canopy':p.g,par=grp(g),off=[0,0,0];
+ if(g=='A2_Cradle'){par.position.set(PX,0,ZP);off=[PX,0,ZP]}if(g=='A1_Shutter'){par.position.set(PX,0,ZS);off=[PX,0,ZS]}
+ const v=new Float32Array(p.v.length);for(let i=0;i<v.length;i++)v[i]=p.v[i]-off[i%3];
+ let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(v,3));geo.setIndex(p.f);const e=new THREE.EdgesGeometry(geo,28);geo=geo.toNonIndexed();geo.computeVertexNormals();
+ const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:COL[p.m],roughness:.75,metalness:0,side:2,clippingPlanes:[plane]}));m.add(new THREE.LineSegments(e,new THREE.LineBasicMaterial({color:0x2a2417,transparent:true,opacity:.55,clippingPlanes:[plane]})));m.userData=p;par.add(m);M.push(m)}
+ for(const k in GN){const l=document.createElement('label');l.className='k';const i=document.createElement('input');i.type='checkbox';i.checked=true;i.id='g-'+k;i.onchange=()=>{grp(k).visible=i.checked;dirty=true};l.append(i,GN[k]);$('gr').append(l)}
+ $('msg').textContent='';fit();dirty=true}
+let th=-2.15,ph=1.22,zoom=6600;const T=new THREE.Vector3(0,410,1200);
+function fit(){zoom=6000*Math.max(1,.82/(C.aspect||1))}
+function cam(){const rad=zoom*(1+$('ex').value/100*.75);C.position.set(T.x+rad*Math.sin(ph)*Math.cos(th),T.y+rad*Math.sin(ph)*Math.sin(th),T.z+rad*Math.cos(ph));C.lookAt(T)}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();dirty=true}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const FR=['DoorL','DoorR','MidCover','FrontPanel_cut','LCD','EStop','US4','ClFront'],RE=['RearUp_cut','RearLo_cut'];
+const MECH=p=>['Mechanism','A2_Cradle','A1_Shutter','Chutes'].includes(p.g)||['ChamRear_cut','BearRail_cut','ShutBridge','MotShelf','SwPlate'].includes(p.o);
+function view(v){for(const m of M){const p=m.userData;m.visible=v=='open'?!FR.includes(p.o):v=='rear'?!RE.includes(p.o):v=='mech'?MECH(p):true}
+ th=v=='rear'?1.1:v=='open'?-1.95:-2.15;ph=v=='mech'?1.1:1.25;T.set(v=='mech'?0:0,v=='mech'?250:410,v=='mech'?1130:1200);fit();if(v=='mech')zoom*=.42;for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v==v);dirty=true}
+$('views').onclick=e=>e.target.dataset.v&&view(e.target.dataset.v);
+function pose(){const k=$('ex').value/100;for(const m of M)m.position.set(...m.userData.x.map(a=>a*k));plane.constant=+$('cut').value?-(+$('cut').value/100*620)+0:1e5;const o=1-$('op').value/100;for(const m of M)if(wood(m.userData)&&m.userData.g!='A2_Cradle'){m.material.transparent=o<1;m.material.opacity=o;m.material.depthWrite=o==1}dirty=true}
+for(const i of['ex','cut','op'])$(i).oninput=pose;
+$('lg').innerHTML=Object.values(ST).map(([c,t])=>`<div class="lg"><i style="background:#${c.toString(16).padStart(6,'0')}"></i>${t}</div>`).join('');
+$('st').onclick=()=>{byStatus=!byStatus;$('st').setAttribute('aria-pressed',byStatus);$('lg').hidden=!byStatus;for(const m of M)m.material.color.set(byStatus?(ST[m.userData.s]||ST.BUY)[0]:COL[m.userData.m]);dirty=true};
+/* sorting cycle: the item follows a scripted path, not a physics run */
+const can=new THREE.Group(),pet=new THREE.Group(),mk=(g,r,l,c,y,o)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,32),new THREE.MeshStandardMaterial({color:c,roughness:.35,transparent:!!o,opacity:o||1}));m.position.y=y;g.add(m)};
+mk(can,33,115,0xc9302c,0);mk(can,29,121,0xd8dde2,0);mk(pet,42,215,0x69b7e8,20,.75);mk(pet,14,45,0x69b7e8,-110,.75);mk(pet,16,18,0x1d62b5,-138);can.visible=pet.visible=false;S.add(can,pet);
+let run=null;const ez=t=>t<0?0:t>1?1:t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+function start(k){if(!M.length)return;for(const i of['ex'])$(i).value=0;pose();for(const m of M)m.visible=!FR.includes(m.userData.o)&&m.userData.o!='BearRail_cut';can.visible=pet.visible=false;run={k,t:0,it:k=='can'?can:pet,s:k=='can'?1:-1,r:k=='can'?33:42};run.it.visible=true;T.set(0,330,1080);th=-1.75;ph=1.35;fit();zoom*=.72}
+$('can').onclick=()=>start('can');$('pet').onclick=()=>start('pet');
+const SAY=[[0,'البوابة بتفتح'],[1,'المستخدم بيدخّل القطعة'],[2.6,'البوابة بتقفل'],[3.5,'الكاميرا وحساس المعادن بيحددوا النوع'],[5,'المهد بيميل ناحية السلة'],[6.7,'المهد بيرجع مكانه']];
+function step(dt){if(!run)return;const r=run;r.t+=dt;const t=r.t,s=r.s,h=28+r.r*1.4142;G.A1_Shutter.rotation.y=Math.PI/2*(ez(t/.9)-ez((t-2.6)/.8));
+ const a=s*75*Math.PI/180*(ez((t-5)/1)-ez((t-6.7)/1));G.A2_Cradle.rotation.y=a;const p=r.it.position;
+ if(t<5.75){const y=mix(-420,235,ez((t-1)/1.5)),lift=(1-ez((t-1)/1.5))*18;p.set(PX+h*Math.sin(a),y,ZP+h*Math.cos(a)+lift)}
+ else{if(!r.p0)r.p0=p.clone();const f=t-5.75,x1=PX+s*175,x2=s>0?190:-245;const z=r.p0.z-20*f-4905*f*f*.75;const q=ez(f/.28),w=ez((f-.22)/.3);p.set(mix(mix(r.p0.x,x1,q),x2,w),235,Math.max(z,140));r.it.rotation.y=s*f*7*(z>140)}
+ $('msg').textContent=SAY.filter(q=>q[0]<=t).pop()[1]+(t>5&&t<6.7?(s>0?' (المعدن)':' (البلاستيك)'):'');
+ if(t>8.2){run=null;G.A2_Cradle.rotation.y=G.A1_Shutter.rotation.y=0;$('msg').textContent=s>0?'وصلت سلة المعدن':'وصلت سلة البلاستيك'}dirty=true}
+const P=new Map(),RC=new THREE.Raycaster(),V=new THREE.Vector2();
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);pick(e)};cv.onpointerup=cv.onpointercancel=e=>P.delete(e.pointerId);
+cv.onpointermove=e=>{const o=P.get(e.pointerId);if(!o){pick(e);return}const b=[...P.values()],d0=b.length==2?Math.hypot(b[0][0]-b[1][0],b[0][1]-b[1][1]):0;P.set(e.pointerId,[e.clientX,e.clientY]);
+ if(P.size==1){th-=(e.clientX-o[0])*.007;ph=Math.min(3,Math.max(.08,ph-(e.clientY-o[1])*.007))}else{const q=[...P.values()],d=Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1]);if(d&&d0)zoom=Math.min(16000,Math.max(500,zoom*d0/d))}dirty=true};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(16000,Math.max(500,zoom*(1+e.deltaY*.001)));dirty=true},{passive:false});
+function pick(e){const r=cv.getBoundingClientRect();V.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);RC.setFromCamera(V,C);const h=RC.intersectObjects(M.filter(m=>m.visible&&m.parent.visible)).find(q=>plane.distanceToPoint(q.point)>=0),t=$('tip');t.textContent='';if(!h)return;const p=h.object.userData,b=document.createElement('b');b.textContent=(p.id?p.id+' · ':'')+p.ar;t.append(b,p.en+(p.c?' · '+p.c.map(Math.round).join(' × ')+' مم':'')+' · '+(ST[p.s]||ST.BUY)[1])}
+let last=0;function loop(n){requestAnimationFrame(loop);step(Math.min(.05,(n-last)/1000));last=n;if(dirty){dirty=false;cam();R.render(S,C)}}requestAnimationFrame(loop);
+window.__eco={view,start,step,get run(){return run}};
+fetch('parts.json').then(r=>r.json()).then(build).catch(()=>{$('msg').textContent='الموديل محمّلش. اعمل تحديث للصفحة.'});
+}</script></body></html>

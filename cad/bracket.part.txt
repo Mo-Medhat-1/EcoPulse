@@ -1,0 +1,19 @@
+partdown 3
+part "حامل NEMA17 زاوية" {
+  // rough: المقاسات من كتالوج عام، محتاجة قياس على القطعة نفسها
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#33383d"
+  bought
+  designation "NEMA 17 L bracket, 50 x 50 mm"
+
+
+  sketch wall_plan on xz { outline = rect(50 mm, 50 mm, corner: 2 mm) - circle(d: 23 mm) }
+  wall = extrude(wall_plan, 3 mm)
+  sketch foot_plan on xy(-25 mm) { outline = rect(50 mm, 51 mm, center: [0, 22.5 mm]) }
+  foot = extrude(foot_plan, 3 mm)
+  motor_holes = hole(wall.front, at: grid(center: [0, 0], count: [2, 2], step: [31 mm, 31 mm]), d: 3.4 mm)
+  sketch slot_plan on foot.bottom { slots = repeat(slot(from: [0, -14 mm], to: [0, -38 mm], width: 4 mm), at: [[-15.5 mm, 0], [15.5 mm, 0]]) }
+  slots = cut(slot_plan, depth: 3 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "محول 12 لـ 5 فولت XL4015" {
+  mass 20 g
+  color "#1f7a4d"
+  bought
+  designation "XL4015 5 A"
+
+
+  sketch board_plan on xz(-5 mm) { outline = rect(66 mm, 38 mm, center: [33 mm, 19 mm], corner: 1 mm) }
+  board = extrude(board_plan, 2 mm)
+  sketch feet_plan on board.front { feet = repeat(circle(d: 5 mm), at: grid(center: [33 mm, 19 mm], count: [2, 2], step: [58 mm, 30 mm])) }
+  feet = extrude(feet_plan, 3 mm)
+  sketch coil_plan on board.back { coil = rect(12 mm, 12 mm, center: [-26 mm, 16 mm], corner: 2 mm) }
+  coil = extrude(coil_plan, 11 mm)
+  color coil "#26282b"
+  sketch caps_plan on board.back { caps = repeat(circle(d: 8 mm), at: [[-10 mm, 19 mm], [-52 mm, 19 mm]]) }
+  caps = extrude(caps_plan, 10 mm)
+  color caps "#c5ccd2"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

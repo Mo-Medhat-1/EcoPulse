@@ -1,0 +1,15 @@
+partdown 3
+part "حلقة كاوتش ورا الفتحة" {
+  material "EPDM sponge" (density: 250 kg/m3)
+  color "#1f2224"
+  bought
+  designation "EPDM sponge ring, 148 / 134 mm, 6 mm thick"
+
+  param port_d = 130 mm "قطر الفتحة"
+
+  // القرص بيمسح عليها وهو بيقفل، فالفاصل بيبقى نص ملي بدل 6
+  sketch ring_plan on xz(-5.5 mm) { ring = circle(d: port_d + 18 mm) - circle(d: port_d + 4 mm) }
+  ring = extrude(ring_plan, 5.5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

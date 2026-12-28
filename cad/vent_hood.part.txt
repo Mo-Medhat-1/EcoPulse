@@ -1,0 +1,25 @@
+partdown 3
+part "D3 غطا فتحات التهوية" {
+  material "Galvanized steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 240 MPa)
+  color "#b9c2c8"
+  made by shear then drill then bend
+  or made by laser then bend, material "304 stainless"
+
+  param width = 300 mm "العرض"
+  param out = 45 mm "البروز"
+  param gauge = 0.5 mm "تخانة الصاج"
+
+  // مفتوح من تحت بس: الهوا يدخل، والمطر لأ
+  sketch profile on yz(-width / 2) { skin = stroke([[gauge / 2, 63 mm], [gauge / 2, 45 mm], [out, 25 mm], [out, -28 mm]], width: gauge) }
+  skin = extrude(profile, width)
+  sketch cheek_plan on yz(-width / 2) { cheek = polygon([[0, 45 mm], [out, 25 mm], [out, -28 mm], [0, -28 mm]]) }
+  cheek_l = extrude(cheek_plan, gauge)
+  sketch cheek_plan_r on yz(width / 2 - gauge) { cheek = polygon([[0, 45 mm], [out, 25 mm], [out, -28 mm], [0, -28 mm]]) }
+  cheek_r = extrude(cheek_plan_r, gauge)
+  // ودان التثبيت على الجناب
+  sketch tab_plan on xz(-gauge) { tabs = rect(13 mm, 73 mm, center: [-width / 2 - 6 mm, 8.5 mm]) + rect(13 mm, 73 mm, center: [width / 2 + 6 mm, 8.5 mm]) }
+  tabs = extrude(tab_plan, gauge)
+  tab_holes = hole(tabs.back, at: [[-width / 2 - 7 mm, -15 mm], [-width / 2 - 7 mm, 30 mm], [width / 2 + 7 mm, -15 mm], [width / 2 + 7 mm, 30 mm]], d: 4.5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

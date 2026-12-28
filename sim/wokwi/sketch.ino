@@ -1,0 +1,491 @@
+/*
+  EcoPulse - main controller logic, Wokwi simulation build.
+  Pins follow docs/spec.md v3.1 (28 Dec 2026). Never run on real hardware.
+  Every value marked ASSUMED must be measured or confirmed on the machine.
+
+  Real machine -> simulation:
+    DRV8825 -> A4988 (both are 1/8 step with pins 1,1,0 = high,high,low)
+    ESP32-S3-CAM -> "camera" chip; cam, belt, switches -> "mechanism" chip
+    PC817, MOSFET, 1k/2k ECHO dividers -> left out of the diagram
+
+  Serial commands (115200): s = status, r = reset after a fault
+*/
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+// ---------- Pins (docs/spec.md) ----------
+const int PIN_SHUT_STEP = 25, PIN_SHUT_DIR = 26;
+const int PIN_TILT_STEP = 27, PIN_TILT_DIR = 14;  // two drivers in parallel
+const int PIN_EN = 13;                            // all drivers, active LOW
+const int PIN_SW_CLOSED = 32, PIN_SW_OPEN = 33;   // NO to GND: LOW = reached
+const int PIN_SW_HOME = 4;                        // NO to GND: LOW = centred
+const int PIN_SW_ENDS = 16;   // two NC in series: HIGH = at an end OR wire cut
+const int PIN_DOORS = 17;     // three in series: LOW = all closed
+const int PIN_TRIG_BINS = 18, PIN_TRIG_ITEM = 19; // 18 also fires the user sensor
+const int PIN_ECHO_PLASTIC = 34, PIN_ECHO_METAL = 35;
+const int PIN_ECHO_ITEM = 36, PIN_ECHO_USER = 39;
+const int PIN_METAL = 23;                         // via PC817: LOW = metal
+const int PIN_CAM_TX = 5, PIN_CAM_RX = 15;
+const int PIN_LED = 2;
+const int PIN_SDA = 21, PIN_SCL = 22;
+
+// ---------- Motion ----------
+const long MICROSTEPS = 8;                        // ASSUMED: not in the spec
+const long STEPS_REV = 200 * MICROSTEPS;
+const long SHUT_90 = STEPS_REV / 4;               // direct drive, 90 deg
+const long TILT_75 = STEPS_REV * 3 * 75 / 360;    // 20T:60T belt, 75 deg
+const long TILT_10 = STEPS_REV * 3 * 10 / 360;
+const int DIR_LEFT = LOW, DIR_RIGHT = HIGH;       // ASSUMED: check on the machine
+const int DIR_OPEN = HIGH, DIR_CLOSE = LOW;       // ASSUMED: check on the machine
+const unsigned SHUT_SLOW_US = 3000, SHUT_FAST_US = 1500;
+const unsigned TILT_SLOW_US = 2500, TILT_FAST_US = 1100;
+const long RAMP_STEPS = 120;
+
+// ---------- Thresholds, all ASSUMED ----------
+const int USER_CM = 60;            // someone is standing in front
+const int ITEM_CM = 25;            // below this an item is in the cradle
+const int BIN_FULL_CM = 12;        // sensor to top of the pile
+const float CAM_MIN_CONF = 0.70;
+const unsigned long ITEM_WAIT_MS = 15000;
+const unsigned long ITEM_STABLE_MS = 1000;
+const unsigned long ITEM_GONE_MS = 15000;  // long, so you can move the slider
+const unsigned long TAKE_BACK_MS = 30000;
+const unsigned long CAM_TIMEOUT_MS = 3000;
+const unsigned long DUMP_HOLD_MS = 800;
+const int CLOSE_TRIES = 3;
+const int POINTS_PLASTIC = 10, POINTS_METAL = 15;
+
+enum State { ST_BOOT, ST_IDLE, ST_OPEN, ST_WAIT_ITEM, ST_CLOSE, ST_IDENTIFY,
+             ST_DUMP, ST_CENTRE, ST_RETURN_ITEM, ST_DOOR, ST_FAULT };
+const char *STATE_NAME[] = {"BOOT", "IDLE", "OPEN", "WAIT_ITEM", "CLOSE", "IDENTIFY",
+                            "DUMP", "CENTRE", "RETURN_ITEM", "DOOR_OPEN", "FAULT"};
+enum Move { MV_OK, MV_NOT_REACHED, MV_DOOR };
+enum Item { IT_UNKNOWN, IT_PLASTIC, IT_METAL };
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+State state = ST_BOOT;
+String faultText;
+bool fullPlastic = false, fullMetal = false;
+bool waitUserLeaves = false;
+unsigned long lastBinCheck = 0;
+long countPlastic = 0, countMetal = 0, countReturned = 0;
+
+// ---------- Small helpers ----------
+bool isLow(int pin) {              // 3 equal reads: ignores contact bounce spikes
+  for (int i = 0; i < 3; i++) {
+    if (digitalRead(pin) != LOW) return false;
+    delayMicroseconds(20);
+  }
+  return true;
+}
+bool isHigh(int pin) {
+  for (int i = 0; i < 3; i++) {
+    if (digitalRead(pin) != HIGH) return false;
+    delayMicroseconds(20);
+  }
+  return true;
+}
+bool doorsClosed() { return !isHigh(PIN_DOORS); }
+void motorsOn()  { digitalWrite(PIN_EN, LOW); delay(5); }
+void motorsOff() { digitalWrite(PIN_EN, HIGH); }
+
+void show(const char *a, const char *b) {
+  char line[17];
+  snprintf(line, sizeof line, "%-16s", a); lcd.setCursor(0, 0); lcd.print(line);
+  snprintf(line, sizeof line, "%-16s", b); lcd.setCursor(0, 1); lcd.print(line);
+}
+
+void go(State next) {
+  if (next == state) return;
+  Serial.printf("[%lu] %s -> %s\n", millis(), STATE_NAME[state], STATE_NAME[next]);
+  state = next;
+}
+
+void fault(const String &why) {
+  motorsOff();                     // the shutter falls closed on its own
+  digitalWrite(PIN_LED, LOW);
+  faultText = why;
+  Serial.println("FAULT: " + why + "  (fix it, then send r)");
+  show("Out of service", why.c_str());
+  go(ST_FAULT);
+}
+
+void doorStop() {
+  motorsOff();
+  digitalWrite(PIN_LED, LOW);
+  Serial.println("Service door open: motors off");
+  show("Door open", "Motors stopped");
+  go(ST_DOOR);
+}
+
+// ---------- Ultrasonic: median of 3, -1 = no echo ----------
+int pingCm(int trig, int echo) {
+  int v[3];
+  for (int i = 0; i < 3; i++) {
+    digitalWrite(trig, HIGH); delayMicroseconds(10); digitalWrite(trig, LOW);
+    unsigned long us = pulseIn(echo, HIGH, 30000);
+    v[i] = us ? (int)(us / 58) : -1;
+    delay(60);                     // let the shared TRIG echoes die out
+  }
+  if (v[0] > v[1]) std::swap(v[0], v[1]);
+  if (v[1] > v[2]) std::swap(v[1], v[2]);
+  if (v[0] > v[1]) std::swap(v[0], v[1]);
+  return v[1];
+}
+bool userPresent() { int d = pingCm(PIN_TRIG_BINS, PIN_ECHO_USER); return d >= 0 && d < USER_CM; }
+bool itemPresent() { int d = pingCm(PIN_TRIG_ITEM, PIN_ECHO_ITEM); return d >= 0 && d < ITEM_CM; }
+
+void checkBins() {                 // a silent bin sensor counts as a full bin
+  int p = pingCm(PIN_TRIG_BINS, PIN_ECHO_PLASTIC);
+  int m = pingCm(PIN_TRIG_BINS, PIN_ECHO_METAL);
+  bool fp = p < BIN_FULL_CM, fm = m < BIN_FULL_CM;
+  if (fp != fullPlastic || fm != fullMetal)
+    Serial.printf("Bins: plastic %d cm%s, metal %d cm%s\n", p, fp ? " FULL" : "", m, fm ? " FULL" : "");
+  fullPlastic = fp; fullMetal = fm;
+  lastBinCheck = millis();
+}
+
+// ---------- Motion ----------
+// Steps until stopNow() is true. A door opening stops it at once.
+Move moveUntil(int stepPin, int dirPin, int dir, long maxSteps, unsigned slowUs,
+               unsigned fastUs, bool (*stopNow)(), long *done = nullptr) {
+  digitalWrite(dirPin, dir);
+  delayMicroseconds(5);
+  long n = 0;
+  Move result = MV_NOT_REACHED;
+  for (;;) {
+    if (!doorsClosed()) { motorsOff(); result = MV_DOOR; break; }
+    if (stopNow && stopNow()) { result = MV_OK; break; }
+    if (n >= maxSteps) break;
+    long edge = min(n, maxSteps - n);
+    unsigned us = edge >= RAMP_STEPS ? fastUs
+                : slowUs - (unsigned long)(slowUs - fastUs) * edge / RAMP_STEPS;
+    digitalWrite(stepPin, HIGH); delayMicroseconds(5); digitalWrite(stepPin, LOW);
+    delayMicroseconds(us);
+    n++;
+    if (n % 200 == 0) yield();
+  }
+  if (done) *done = n;
+  return result;
+}
+bool atClosed() { return isLow(PIN_SW_CLOSED); }
+bool atOpen()   { return isLow(PIN_SW_OPEN); }
+bool atHome()   { return isLow(PIN_SW_HOME); }
+bool notHome()  { return isHigh(PIN_SW_HOME); }
+bool atEnd()    { return isHigh(PIN_SW_ENDS); }
+bool notEnd()   { return isLow(PIN_SW_ENDS); }
+bool homeOrEnd() { return atHome() || atEnd(); }
+
+Move tilt(int dir, long steps, bool (*stop)(), long *done = nullptr, bool slow = false) {
+  return moveUntil(PIN_TILT_STEP, PIN_TILT_DIR, dir, steps, TILT_SLOW_US,
+                   slow ? TILT_SLOW_US : TILT_FAST_US, stop, done);
+}
+Move shutter(int dir, bool (*stop)()) {
+  return moveUntil(PIN_SHUT_STEP, PIN_SHUT_DIR, dir, SHUT_90 * 115 / 100,
+                   SHUT_SLOW_US, SHUT_FAST_US, stop);
+}
+
+// Returns true when the cradle is centred. Otherwise it has set fault/door state.
+bool homeCradle() {
+  Serial.println("Homing the cradle");
+  motorsOn();
+  Move m;
+  if (atEnd()) {                   // at an end, or a cut wire: find out slowly
+    m = tilt(DIR_LEFT, TILT_10, notEnd, nullptr, true);
+    if (m == MV_NOT_REACHED) m = tilt(DIR_RIGHT, TILT_10 * 2, notEnd, nullptr, true);
+    if (m == MV_DOOR) { doorStop(); return false; }
+    if (m != MV_OK) { fault("End switch wire"); return false; }
+  }
+  int dir = DIR_LEFT;
+  if (!atHome()) {
+    m = tilt(dir, TILT_75 * 2, homeOrEnd, nullptr, true);
+    if (m == MV_OK && !atHome()) { // hit the left end: home is to the right
+      dir = DIR_RIGHT;
+      m = tilt(dir, TILT_10, notEnd, nullptr, true);
+      if (m == MV_OK) m = tilt(dir, TILT_75 * 2, homeOrEnd, nullptr, true);
+    }
+    if (m == MV_DOOR) { doorStop(); return false; }
+    if (m != MV_OK || !atHome()) { fault("Home not found"); return false; }
+  } else {                         // already inside: go to one edge first
+    m = tilt(DIR_RIGHT, TILT_10 * 2, notHome, nullptr, true);
+    if (m == MV_OK) m = tilt(DIR_LEFT, TILT_10, atHome, nullptr, true);
+    if (m == MV_DOOR) { doorStop(); return false; }
+    if (m != MV_OK) { fault("Home sw stuck"); return false; }
+  }
+  long width = 0;                  // cross the switch window, return to its middle
+  m = tilt(dir, TILT_10 * 2, notHome, &width, true);
+  if (m == MV_OK) {
+    m = tilt(!dir, width / 2, nullptr, nullptr, true);
+    if (m == MV_NOT_REACHED) m = MV_OK;  // a fixed distance is meant to run out
+  }
+  if (m == MV_DOOR) { doorStop(); return false; }
+  if (m != MV_OK || !atHome()) { fault("Home sw stuck"); return false; }
+  Serial.printf("Cradle centred, home window %ld steps\n", width);
+  return true;
+}
+
+bool openShutter() {
+  motorsOn();
+  if (!atHome() && !homeCradle()) return false;  // never open over a tilted cradle
+  Move m = shutter(DIR_OPEN, atOpen);
+  if (m == MV_DOOR) { doorStop(); return false; }
+  if (m != MV_OK) { fault("Shutter stuck"); return false; }
+  return true;
+}
+bool closeShutter() {
+  for (int i = 1; i <= CLOSE_TRIES; i++) {
+    Move m = shutter(DIR_CLOSE, atClosed);
+    if (m == MV_OK) return true;
+    if (m == MV_DOOR) { doorStop(); return false; }
+    Serial.printf("Shutter blocked, try %d/%d: opening again\n", i, CLOSE_TRIES);
+    show("Clear the port", "please");
+    if (i < CLOSE_TRIES) {
+      m = shutter(DIR_OPEN, atOpen);
+      if (m == MV_DOOR) { doorStop(); return false; }
+      delay(1500);
+    }
+  }
+  fault("Shutter blocked");
+  return false;
+}
+
+// ---------- Camera ----------
+// ASSUMED protocol, 115200: send "SNAP\n", get "PLASTIC,0.93" / "METAL,0.88" / "NONE,0.00"
+Item askCamera(float &conf) {
+  while (Serial2.available()) Serial2.read();
+  Serial2.print("SNAP\n");
+  String line;
+  conf = 0;
+  unsigned long t0 = millis();
+  while (millis() - t0 < CAM_TIMEOUT_MS) {
+    while (Serial2.available()) {
+      char c = Serial2.read();
+      if (c != '\n') { if (line.length() < 40) line += c; continue; }
+      line.trim();
+      int comma = line.indexOf(',');
+      if (comma < 0) { line = ""; continue; }
+      conf = line.substring(comma + 1).toFloat();
+      Serial.println("Camera: " + line);
+      if (line.startsWith("PLASTIC")) return IT_PLASTIC;
+      if (line.startsWith("METAL")) return IT_METAL;
+      return IT_UNKNOWN;
+    }
+    delay(5);
+  }
+  Serial.println("Camera: no answer");
+  return IT_UNKNOWN;
+}
+
+// The metal sensor misses about half the cans, so "no metal" proves nothing.
+// "Metal" together with a plastic verdict is a conflict: give the item back.
+Item identify() {
+  float conf;
+  Item cam = askCamera(conf);
+  bool metal = isLow(PIN_METAL);
+  Serial.printf("Metal sensor: %s\n", metal ? "METAL" : "nothing");
+  if (cam == IT_UNKNOWN || conf < CAM_MIN_CONF) return IT_UNKNOWN;
+  if (cam == IT_PLASTIC && metal) return IT_UNKNOWN;
+  return cam;
+}
+
+// ---------- One full tip into a bin ----------
+bool dump(Item item) {
+  if (!atClosed()) { fault("Shutter not shut"); return false; }
+  long done = 0;
+  Move m = tilt(item == IT_PLASTIC ? DIR_LEFT : DIR_RIGHT, TILT_75 * 110 / 100, atEnd, &done);
+  if (m == MV_DOOR) { doorStop(); return false; }
+  if (m != MV_OK) { fault("Cradle stuck"); return false; }
+  if (done < TILT_75 * 85 / 100) { fault("End switch wire"); return false; }
+  Serial.printf("Tipped %s in %ld steps\n", item == IT_PLASTIC ? "LEFT" : "RIGHT", done);
+  delay(DUMP_HOLD_MS);
+  return true;
+}
+
+void printStatus() {
+  Serial.printf("STATUS state=%s plastic=%ld metal=%ld returned=%ld | closed=%d open=%d home=%d ends=%d doors=%d metal=%d\n",
+    STATE_NAME[state], countPlastic, countMetal, countReturned,
+    digitalRead(PIN_SW_CLOSED), digitalRead(PIN_SW_OPEN), digitalRead(PIN_SW_HOME),
+    digitalRead(PIN_SW_ENDS), digitalRead(PIN_DOORS), digitalRead(PIN_METAL));
+}
+
+// ---------- Main sequence ----------
+Item current = IT_UNKNOWN;
+unsigned long stateStart = 0;
+
+void setup() {
+  digitalWrite(PIN_EN, HIGH);      // before pinMode, so the motors never twitch
+  pinMode(PIN_EN, OUTPUT);
+  digitalWrite(PIN_EN, HIGH);
+  for (int p : {PIN_SHUT_STEP, PIN_SHUT_DIR, PIN_TILT_STEP, PIN_TILT_DIR,
+                PIN_TRIG_BINS, PIN_TRIG_ITEM, PIN_LED}) {
+    pinMode(p, OUTPUT); digitalWrite(p, LOW);
+  }
+  for (int p : {PIN_SW_CLOSED, PIN_SW_OPEN, PIN_SW_HOME, PIN_SW_ENDS, PIN_DOORS, PIN_METAL})
+    pinMode(p, INPUT_PULLUP);
+  for (int p : {PIN_ECHO_PLASTIC, PIN_ECHO_METAL, PIN_ECHO_ITEM, PIN_ECHO_USER})
+    pinMode(p, INPUT);
+  Serial.begin(115200);
+  Serial2.begin(115200, SERIAL_8N1, PIN_CAM_RX, PIN_CAM_TX);
+  Wire.begin(PIN_SDA, PIN_SCL);
+  lcd.init();
+  lcd.backlight();
+  Serial.println("\nEcoPulse simulation build. Commands: s = status, r = reset");
+  show("EcoPulse", "Starting...");
+}
+
+void loop() {
+  while (Serial.available()) {
+    char c = Serial.read();
+    if (c == 's') printStatus();
+    if (c == 'r' && state == ST_FAULT) go(ST_BOOT);
+  }
+  if (state != ST_FAULT && state != ST_DOOR && !doorsClosed()) { doorStop(); return; }
+
+  switch (state) {
+    case ST_BOOT:
+      motorsOff();
+      delay(1000);                 // let the shutter fall closed
+      if (!atClosed()) { fault("Shutter not shut"); break; }
+      if (!homeCradle()) break;
+      if (itemPresent()) {         // left over from a door stop or power cut
+        Serial.println("Item already in the cradle: giving it back");
+        go(ST_RETURN_ITEM);
+        break;
+      }
+      motorsOff();
+      checkBins();
+      go(ST_IDLE);
+      show("EcoPulse ready", "Come closer");
+      break;
+
+    case ST_IDLE: {
+      if (millis() - lastBinCheck > 2000) {
+        bool before = fullPlastic && fullMetal;
+        checkBins();
+        bool now = fullPlastic && fullMetal;
+        if (now && !before) show("Bins are full", "Sorry");
+        if (!now && before) show("EcoPulse ready", "Come closer");
+      }
+      if (fullPlastic && fullMetal) break;
+      bool user = userPresent();
+      if (waitUserLeaves && !user) waitUserLeaves = false;
+      if (user && !waitUserLeaves) go(ST_OPEN);
+      break;
+    }
+
+    case ST_OPEN:
+      show("Welcome", "Opening...");
+      if (!openShutter()) break;
+      show("Put ONE item in", "then move hand");
+      stateStart = millis();
+      go(ST_WAIT_ITEM);
+      break;
+
+    case ST_WAIT_ITEM: {
+      static unsigned long seenSince = 0;
+      if (itemPresent()) {
+        if (!seenSince) seenSince = millis();
+        if (millis() - seenSince >= ITEM_STABLE_MS) { seenSince = 0; go(ST_CLOSE); }
+        break;
+      }
+      seenSince = 0;
+      if (millis() - stateStart > ITEM_WAIT_MS) {
+        Serial.println("No item: closing");
+        if (!closeShutter()) break;
+        motorsOff();
+        waitUserLeaves = true;     // do not flap while the same person stands there
+        show("EcoPulse ready", "Come closer");
+        go(ST_IDLE);
+      }
+      break;
+    }
+
+    case ST_CLOSE:
+      show("Closing", "Keep hands off");
+      if (closeShutter()) go(ST_IDENTIFY);
+      break;
+
+    case ST_IDENTIFY:
+      show("Checking item", "...");
+      digitalWrite(PIN_LED, HIGH);
+      delay(300);
+      current = identify();
+      digitalWrite(PIN_LED, LOW);
+      checkBins();
+      if (current == IT_UNKNOWN) {
+        Serial.println("Decision: UNKNOWN, giving it back");
+        go(ST_RETURN_ITEM);
+      } else if (current == IT_PLASTIC ? fullPlastic : fullMetal) {
+        Serial.println("Decision: that bin is full, giving it back");
+        go(ST_RETURN_ITEM);
+      } else {
+        Serial.printf("Decision: %s\n", current == IT_PLASTIC ? "PLASTIC" : "METAL");
+        go(ST_DUMP);
+      }
+      break;
+
+    case ST_DUMP:
+      show(current == IT_PLASTIC ? "Plastic" : "Metal", "Sorting...");
+      if (dump(current)) go(ST_CENTRE);
+      break;
+
+    case ST_CENTRE: {
+      Move m = tilt(current == IT_PLASTIC ? DIR_RIGHT : DIR_LEFT, TILT_75 * 110 / 100, atHome);
+      if (m == MV_DOOR) { doorStop(); break; }
+      if (!homeCradle()) break;    // re-centres every cycle, so errors never add up
+      motorsOff();
+      show("Thank you", "Checking...");
+      unsigned long t0 = millis();
+      bool gone = false;
+      while (!(gone = !itemPresent()) && millis() - t0 < ITEM_GONE_MS) {
+        if (!doorsClosed()) break;
+      }
+      if (!doorsClosed()) { doorStop(); break; }
+      if (!gone) { fault("Item stuck"); break; }
+      int pts = current == IT_PLASTIC ? POINTS_PLASTIC : POINTS_METAL;
+      if (current == IT_PLASTIC) countPlastic++; else countMetal++;
+      // The app link does not exist yet: this line is where it would be sent.
+      Serial.printf("EVENT {\"item\":\"%s\",\"points\":%d}\n",
+                    current == IT_PLASTIC ? "plastic" : "metal", pts);
+      char line[17];
+      snprintf(line, sizeof line, "+%d points", pts);
+      show("Thank you!", line);
+      delay(2000);
+      checkBins();
+      waitUserLeaves = false;      // the same person may add another item
+      go(ST_IDLE);
+      break;
+    }
+
+    case ST_RETURN_ITEM: {
+      show("Not accepted", "Take it back");
+      if (!openShutter()) break;
+      unsigned long t0 = millis();
+      bool gone = false;
+      while (!(gone = !itemPresent()) && millis() - t0 < TAKE_BACK_MS) {
+        if (!doorsClosed()) break;
+      }
+      if (!doorsClosed()) { doorStop(); break; }
+      if (!gone) { fault("Item left inside"); break; }
+      delay(1000);                 // time to pull the hand out
+      if (!closeShutter()) break;
+      motorsOff();
+      countReturned++;
+      waitUserLeaves = true;
+      show("EcoPulse ready", "Come closer");
+      go(ST_IDLE);
+      break;
+    }
+
+    case ST_DOOR:
+      if (doorsClosed()) {
+        delay(500);                // must stay closed, not bounce
+        if (doorsClosed()) { Serial.println("Doors closed: starting again"); go(ST_BOOT); }
+      }
+      break;
+
+    case ST_FAULT:
+      delay(50);
+      break;
+  }
+}

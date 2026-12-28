@@ -1,0 +1,5288 @@
+{
+ "title": "Build it",
+ "about": "التقطيع والشراء وخطوات التركيب",
+ "show": "build",
+ "format": "4.160",
+ "inputs": [
+  "17 mm <= main.ply <= 18.5 mm",
+  "5.5 mm <= main.skin <= 6.5 mm",
+  "400 mm <= main.bin_w <= 452 mm",
+  "500 mm <= main.bin_d <= 542 mm",
+  "600 mm <= main.bin_h <= 672 mm",
+  "280 mm <= main.hole_x <= 340 mm",
+  "315 mm <= main.hole_y <= 326 mm",
+  "10 deg <= main.tilt <= 20 deg",
+  "150 mm <= main.bat_l <= 330 mm",
+  "100 mm <= main.bat_w <= 185 mm",
+  "80 mm <= main.bat_h <= 250 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material}، لوح 2440×1220، تخانة {main.ply as length}",
+   "size": [
+    "2440 mm",
+    "1220 mm",
+    "{main.ply}"
+   ],
+   "turn": true,
+   "kerf": "3 mm",
+   "color": "#cfa56c",
+   "holdable": [
+    "300 mm",
+    "60 mm"
+   ],
+   "pieces": [
+    "side_l.part",
+    "side_r.part",
+    "front_panel.part",
+    "mid_cover.part",
+    "door_l.part",
+    "door_r.part",
+    "deck.part",
+    "ch_rear.part",
+    "ceil_l.part",
+    "ceil_r.part",
+    "rear_floor.part",
+    "divider.part",
+    "cham_rear.part",
+    "ch_main.part",
+    "ch_right.part",
+    "bear_rail.part",
+    "shut_bridge.part",
+    "mot_shelf.part",
+    "rib.part",
+    "rib_mid.part"
+   ],
+   "inputs": [
+    "material = Water-resistant plywood or Birch plywood"
+   ],
+   "step": {
+    "mark": {
+     "title": "علّم القطع على ألواح {main.ply as length}",
+     "note": "ابدأ من حرف المصنع.\nاكتب كود القطعة على كل مستطيل قبل ما تقص.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "قص ألواح {main.ply as length}",
+    "note": "سند اللوح من تحت على الناحيتين.\nثبّت مسطرة بكلامبتين وامشي عليها.\nنضارة وسدادة ودن وكمامة.",
+    "do": {
+     "tool": "circular_saw",
+     "in": "sawhorses",
+     "using": [
+      "straightedge"
+     ]
+    }
+   }
+  },
+  {
+   "name": "{material}، لوح 2440×1220، تخانة {main.skin as length}",
+   "size": [
+    "2440 mm",
+    "1220 mm",
+    "{main.skin}"
+   ],
+   "turn": true,
+   "kerf": "3 mm",
+   "color": "#dcbb88",
+   "holdable": [
+    "250 mm",
+    "60 mm"
+   ],
+   "pieces": [
+    "roof.part",
+    "rear_up.part",
+    "rear_lo.part",
+    "partition.part",
+    "cham_side.part",
+    "cham_top.part",
+    "cham_strip.part",
+    "el_plate.part",
+    "ch_left.part",
+    "ch_defl.part",
+    "vee_l.part",
+    "vee_r.part",
+    "flap.part",
+    "sw_plate.part"
+   ],
+   "inputs": [
+    "material = Water-resistant plywood or Birch plywood"
+   ],
+   "step": {
+    "mark": {
+     "title": "علّم القطع على ألواح {main.skin as length}",
+     "note": "نفس الطريقة، والكود على كل قطعة.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "قص ألواح {main.skin as length}",
+    "note": "حط لوح قديم تحت الرفيع عشان ميهتزش ولا يتشظّى.\nسلاح ناعم، والوش الحلو لتحت.",
+    "do": {
+     "tool": "circular_saw",
+     "in": "sawhorses",
+     "using": [
+      "straightedge"
+     ]
+    }
+   }
+  },
+  {
+   "name": "{material}، مرينة 20×40 مم، 3 متر",
+   "size": [
+    "3000 mm",
+    "40 mm",
+    "20 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#bf9054",
+   "holdable": [
+    "200 mm",
+    "40 mm"
+   ],
+   "spare": 1,
+   "pieces": [
+    "cleat.part"
+   ],
+   "inputs": [
+    "material = Pine or Beech"
+   ],
+   "note": "اختارها ناشفة ومستقيمة. لو الطول عند التاجر مختلف، غيّره هنا قبل الشرا.",
+   "step": {
+    "mark": {
+     "title": "علّم أطوال المراين",
+     "note": "اكتب اسم المكان على كل واحدة.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "قص المراين",
+    "note": "امسك المرينة على ضهر المنشار، وإيدك بعيد عن السلاح.",
+    "do": {
+     "tool": "miter_saw",
+     "using": [
+      "no stop_block"
+     ]
+    }
+   }
+  },
+  {
+   "name": "{material}، عرق 50×50 مم، 3 متر",
+   "size": [
+    "3000 mm",
+    "50 mm",
+    "50 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#bf9054",
+   "holdable": [
+    "250 mm",
+    "50 mm"
+   ],
+   "pieces": [
+    "post.part",
+    "beam.part"
+   ],
+   "inputs": [
+    "material = Pine or Beech"
+   ],
+   "step": {
+    "mark": {
+     "title": "علّم القوائم والعوارض",
+     "note": "القايم اللي قدام أقصر من اللي ورا.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "قص القوائم والعوارض",
+    "note": "قص عدل الأول. الشطفة في الخطوة بتاعتها.",
+    "do": {
+     "tool": "miter_saw",
+     "using": [
+      "no stop_block"
+     ]
+    }
+   }
+  },
+  {
+   "name": "{material}، عرق 50×30 مم، 2 متر",
+   "size": [
+    "2000 mm",
+    "50 mm",
+    "30 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#bf9054",
+   "holdable": [
+    "250 mm",
+    "50 mm"
+   ],
+   "pieces": [
+    "rail.part",
+    "joist.part"
+   ],
+   "inputs": [
+    "material = Pine or Beech"
+   ],
+   "step": {
+    "mark": {
+     "title": "علّم المدادتين ومراين السقف",
+     "note": "مدادتين، و3 مراين سقف. اكتب الاسم على كل واحدة.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "قص المدادتين ومراين السقف",
+    "note": "قص الاتنين والتلاتة مع بعض عشان يطلعوا متساويين.",
+    "do": {
+     "tool": "miter_saw",
+     "using": [
+      "no stop_block"
+     ]
+    }
+   }
+  },
+  {
+   "name": "{material}، عرق 100×100 مم، 600 مم",
+   "size": [
+    "600 mm",
+    "100 mm",
+    "100 mm"
+   ],
+   "kerf": "3 mm",
+   "color": "#bf9054",
+   "holdable": [
+    "125 mm",
+    "100 mm"
+   ],
+   "pieces": [
+    "wall_spacer.part"
+   ],
+   "inputs": [
+    "material = Pine or Beech"
+   ],
+   "step": {
+    "mark": {
+     "title": "علّم مباعدين الحيطة",
+     "note": "",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "قص مباعدين الحيطة",
+    "note": "ثبّت العرق بكلامبة، والوشين لازم يبقوا متوازيين.",
+    "do": {
+     "tool": "handsaw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "فينيل خارجي للاستيكرات",
+   "parts": [
+    "label_plastic.part",
+    "label_metal.part",
+    "port_ring.part",
+    "wordmark.part",
+    "pulse.part"
+   ],
+   "note": "أي محل دعاية بيقصه من الملفات. عليه طبقة حماية من الشمس.",
+   "count": 1
+  },
+  {
+   "name": "غرا خشب مقاوم للمية D3 أو D4، كيلو",
+   "count": 2
+  },
+  {
+   "name": "مسمار خشب 4×50 مم، ضد الصدا",
+   "note": "علبة 200. لربط لوح في حرف لوح",
+   "count": 1
+  },
+  {
+   "name": "مسمار خشب 4×35 مم، ضد الصدا",
+   "note": "علبة 200. للمراين",
+   "count": 1
+  },
+  {
+   "name": "مسمار خشب 4×30 مم، ضد الصدا",
+   "note": "كيس 20. لعارضة الرولمان في ضهر الواجهة",
+   "count": 1
+  },
+  {
+   "name": "مسمار خشب 3.5×16 مم، ضد الصدا",
+   "note": "علبة 200. للرفيع وللكهربا",
+   "count": 1
+  },
+  {
+   "name": "زاوية معدن 40×40 مم، عرض 20 مم",
+   "note": "للغرفة ولوح الشمال والمصد ولوحة الإلكترونيات",
+   "count": 30
+  },
+  {
+   "name": "خوصة ربط معدن 100 مم",
+   "note": "لحام حاجز السلتين من قدام",
+   "count": 2
+  },
+  {
+   "name": "مسمار M4×16 بصامولة ووردة",
+   "note": "للزوايا على الأبلكاش الرفيع",
+   "count": 60
+  },
+  {
+   "name": "مسمار M4×30 راس غاطس بصامولة ووردة",
+   "note": "4 للرولمان و6 لحوامل المواتير و2 زيادة",
+   "count": 12
+  },
+  {
+   "name": "مسمار M3×8",
+   "note": "4 لكل موتور",
+   "count": 12
+  },
+  {
+   "name": "مسمار M3×30 بصامولة",
+   "note": "فلانشتين المهد",
+   "count": 8
+  },
+  {
+   "name": "مسمار M3×16 بصامولة",
+   "note": "فلانشة البوابة",
+   "count": 4
+  },
+  {
+   "name": "أسمنت كيميائي أو فيشر M10",
+   "note": "للخرسانة. الطوب المصمت محتاج جاويط أطول، والمفرّغ محتاج مهندس",
+   "count": 2
+  },
+  {
+   "name": "سيلر خشب خارجي، لتر",
+   "count": 2
+  },
+  {
+   "name": "ورنيش بحري أو دهان خارجي، لتر",
+   "note": "وشين على كل حاجة، وتلاتة على الحروف",
+   "count": 4
+  },
+  {
+   "name": "دهان خارجي رمادي غامق، لتر",
+   "note": "واجهة التحكم",
+   "count": 1
+  },
+  {
+   "name": "دهان أخضر، علبة صغيرة",
+   "note": "بوابة المدخل",
+   "count": 1
+  },
+  {
+   "name": "سليكون خارجي، أنبوبة",
+   "note": "حوالين السقف والقوائم والجوايط",
+   "count": 2
+  },
+  {
+   "name": "شريط فوم لاصق 10×3 مم، 10 متر",
+   "note": "للضلف وحروف الغرفة",
+   "count": 1
+  },
+  {
+   "name": "ورق صنفرة 120 و180",
+   "count": 10
+  },
+  {
+   "name": "سلك نحاس مرن 6 مم²، أحمر وأسود، متر ونص من كل لون",
+   "count": 1,
+   "note": "مبدئي. للبطارية والمفتاح والمنظم"
+  },
+  {
+   "name": "سلك شمسي 4 مم²، أحمر وأسود، 4 متر من كل لون",
+   "count": 1,
+   "note": "مبدئي. من اللوح للمنظم. يستحمل شمس"
+  },
+  {
+   "name": "سلك مرن 2.5 مم²، أحمر وأسود، 2 متر من كل لون",
+   "count": 1,
+   "note": "مبدئي. من LOAD للفيوزات والروزتة"
+  },
+  {
+   "name": "سلك مرن 1 مم²، أحمر وأسود، 4 متر من كل لون",
+   "count": 1,
+   "note": "مبدئي. للدرايفرات والمحول وزرار الطوارئ"
+  },
+  {
+   "name": "سلك مرن 0.5 مم²، أحمر وأسود وبرتقاني، 4 متر من كل لون",
+   "count": 1,
+   "note": "للكاميرا والإضاءة والبريد بورد"
+  },
+  {
+   "name": "سلك إشارة 0.25 مم²، 6 ألوان، 7 متر من كل لون",
+   "count": 1,
+   "note": "للسويتشات والحساسات"
+  },
+  {
+   "name": "فيوز MIDI 30 أمبير",
+   "count": 2,
+   "note": "مبدئي. واحد للبطارية وواحد زيادة. راجع إن فولته وتيار القطع يناسبوا البطارية"
+  },
+  {
+   "name": "فيوز سيارة 5 أمبير",
+   "count": 5,
+   "note": "مبدئي. F2 وF3 وF4، واتنين زيادة"
+  },
+  {
+   "name": "حامل فيوز على السلك بفيوز 15 أمبير، 32 فولت أو أكتر",
+   "count": 1,
+   "note": "مبدئي. لموجب اللوح"
+  },
+  {
+   "name": "جوز فيش MC4",
+   "count": 1,
+   "note": "عشان تفصل اللوح بسرعة"
+  },
+  {
+   "name": "عازل ضوئي PC817",
+   "count": 2,
+   "note": "لحساس المعادن. واحد زيادة"
+  },
+  {
+   "name": "مقاومة 1k، ربع وات",
+   "count": 10,
+   "note": "4 للـ ECHO، و2 للكاميرا، وواحدة لحساس المعادن. راجع المقاومات اللي عندك"
+  },
+  {
+   "name": "مقاومة 2k، ربع وات",
+   "count": 6,
+   "note": "4 للـ ECHO"
+  },
+  {
+   "name": "مقاومة 10k، ربع وات",
+   "count": 10,
+   "note": "EN، و5 خطوط سويتشات، وحساس المعادن"
+  },
+  {
+   "name": "محول مستوى I2C من 5 لـ 3.3 فولت",
+   "count": 1,
+   "note": "للشاشة بس"
+  },
+  {
+   "name": "كوس وجلب نهايات أسلاك مشكّل",
+   "count": 1,
+   "note": "علبة. كوس M8 للبطارية"
+  },
+  {
+   "name": "كوبري روزتة، أو سلك 1 مم² قصير",
+   "count": 1,
+   "note": "للأطراف 1-2 و3-4 و5-6 و7 لـ 12"
+  },
+  {
+   "name": "جلاند كابل PG9",
+   "count": 1,
+   "note": "لدخول سلك اللوح"
+  },
+  {
+   "name": "شرنك وأفيز ولزق ترقيم",
+   "count": 1,
+   "note": "علّم كل سلك من الطرفين"
+  }
+ ],
+ "tools": [
+  "منشار صينية ومسطرة تقطيع",
+  "منشار ميتر",
+  "منشار أركت كهربا",
+  "منشار يدوي",
+  "شنيور ومفك شحن",
+  "بنط 3 و3.5 و4.5 و5 و7 و8 و9 و11 مم",
+  "بنط ريشة 10 و12 و14 و17 و20 و22 و24 و26 و30 مم",
+  "شنيور هيلتي للحيطة والأرض، وبنط طويلة 8 و12 مم",
+  "صنفرة كهربا ومبرد خشب",
+  "6 كلامبات",
+  "متر وزاوية نجار وميزان مية",
+  "مفاتيح 7 و10 و13 و17",
+  "مفاتيح ألن",
+  "فرشة ورولة",
+  "لقمة 13 مم بوصلة",
+  "كاشف أسلاك ومواسير",
+  "سلمين مزدوجين",
+  "أفوميتر",
+  "قشارة سلك ومكبس كوس وجلب",
+  "كاوية لحام وقصدير",
+  "مصدر 12 فولت خارجي بحد تيار للاختبار"
+ ],
+ "before": [
+  {
+   "title": "قيس السلة والغطا مشيول",
+   "note": "المكان متفصّل على {main.bin_w as length} عرض، {main.bin_d as length} عمق، {main.bin_h as length} ارتفاع.\nلو سلتك أكبر، متقصش أي حاجة. عدّل المقاس في الموديل الأول."
+  },
+  {
+   "title": "قيس خروم برواز اللوح",
+   "note": "المسافات دي مفترضة: {2 * main.hole_x as length} بالطول و{2 * main.hole_y as length} بالعرض.\nلو طلعت غير كده، عدّلها قبل ما تخرم المدادات والعوارض."
+  },
+  {
+   "title": "قيس تخانة الأبلكاش بالقدمة",
+   "note": "المطلوب {main.ply as length} و{main.skin as length}.\nالتاجر ساعات بيسلّم أرفع. اكتب الرقم الحقيقي في الموديل قبل التقطيع."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "side_l.part",
+    "side_r.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "علّم ثقوب الجنبين",
+     "note": "الجنبين مراية لبعض. حطهم ضهر لضهر وانت بتعلّم.",
+     "do": {
+      "tool": "square",
+      "on": "post_holes + foot_hole"
+     }
+    },
+    {
+     "title": "اخرم ثقوب القوائم والأرض 9 مم",
+     "note": "خمس ثقوب في كل جنب. حتة خشب تحت اللوح عشان الخرم يطلع نضيف.",
+     "do": {
+      "tool": "drill",
+      "on": "post_holes + foot_hole",
+      "in": "sawhorses"
+     }
+    },
+    {
+     "title": "اخرم ثقبين الحيطة 11 مم",
+     "note": "في الجنب الأيسر بس، ناحية الحيطة.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "side_l.part.wall_holes"
+      },
+      {
+       "tool": "drill",
+       "on": "side_l.part.wall_holes",
+       "in": "sawhorses"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ceil_l.part",
+    "ceil_r.part",
+    "deck.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "علّم فتحات النزول",
+     "note": "علّم من الحرف القدامي ومن الجنب.",
+     "do": {
+      "tool": "square",
+      "on": "opening"
+     }
+    },
+    {
+     "title": "فرّغ الفتحات بالأركت",
+     "note": "اخرم 12 مم في كل ركن وابدأ منه.\nامشي جوه الخط، ونعّم بالمبرد.",
+     "do": [
+      {
+       "tool": "jigsaw",
+       "on": "opening",
+       "in": "sawhorses"
+      }
+     ]
+    },
+    {
+     "title": "اخرم مكان القفل والسلك",
+     "note": "القفل 10 مم من تحت بعمق 12 مم. السلك 12 مم نافذ.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "lock_bore + wire_hole"
+      },
+      {
+       "tool": "drill",
+       "on": "lock_bore",
+       "from": "-z",
+       "in": "clamps"
+      },
+      {
+       "tool": "drill",
+       "on": "wire_hole",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "اخرم ثقب مسمار الشد",
+     "note": "7 مم نافذ في أرضية الميكانيزم بس.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "deck.part.draw_hole"
+      },
+      {
+       "tool": "drill",
+       "on": "deck.part.draw_hole",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front_panel.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "علّم فتحات الواجهة",
+     "note": "راجع كل مقاس مرتين. دي أكتر قطعة باينة.",
+     "do": {
+      "tool": "square",
+      "on": "port + lcd_window + eyes + stop_hole + screw_holes"
+     }
+    },
+    {
+     "title": "فرّغ فتحة الإدخال والشباك",
+     "note": "فتحة الإدخال قطرها {front_panel.port_d as length}. ابدأ من خرم جوه الدايرة.",
+     "do": [
+      {
+       "tool": "jigsaw",
+       "on": "port",
+       "in": "sawhorses"
+      },
+      {
+       "tool": "jigsaw",
+       "on": "lcd_window",
+       "in": "sawhorses"
+      }
+     ]
+    },
+    {
+     "title": "اخرم العينين والزرار والمسامير",
+     "note": "17 مم للعينين، 22 مم لزرار الطوارئ، 5 مم للمسامير.",
+     "do": {
+      "tool": "drill",
+      "on": "eyes + stop_hole + screw_holes",
+      "in": "sawhorses"
+     }
+    },
+    {
+     "title": "اخرم دليل العارضة من ورا",
+     "note": "3 مم بعمق 12 مم بس. لف شريط على البنطة عشان متعدّيش.",
+     "do": {
+      "tool": "drill",
+      "on": "rail_holes",
+      "from": "+y",
+      "in": "sawhorses"
+     }
+    },
+    {
+     "title": "دوّر حرف فتحة الإدخال",
+     "note": "نص قطر 5 مم من برة، ومرّر إيدك: ميبقاش فيه شظية.",
+     "do": {
+      "tool": "edge_router",
+      "on": "port_soft",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "صنفر وادهن الواجهة",
+     "note": "سيلر، وبعده وشين رمادي غامق خارجي.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "mid_cover.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اخرم ثقوب الغطا 5 مم",
+     "note": "الغطا ده بيتفك عشان تسليك المجاري، فمن غير غرا.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "screw_holes"
+      },
+      {
+       "tool": "drill",
+       "on": "screw_holes",
+       "in": "sawhorses"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "door_l.part",
+    "door_r.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اخرم القفل والمقبض",
+     "note": "20 مم للقفل، 5 مم للمقبض. الضلفتين مراية لبعض.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "lock_hole + handle_holes"
+      },
+      {
+       "tool": "drill",
+       "on": "lock_hole + handle_holes",
+       "in": "sawhorses"
+      }
+     ]
+    },
+    {
+     "title": "اكسر حروف الضلف",
+     "note": "حوالي 2 مم من قدام.",
+     "do": {
+      "tool": "sanding_block",
+      "on": "soft",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rear_floor.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اخرم فتحتين الأرض 26 مم",
+     "note": "هتخرم الأرض وتربط صامولة الجاويط من خلالهم.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "access_holes"
+      },
+      {
+       "tool": "drill",
+       "on": "access_holes",
+       "in": "sawhorses"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "divider.part",
+    "ch_rear.part",
+    "ch_main.part",
+    "ch_right.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cham_rear.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "علّم واخرم ضهر الغرفة",
+     "note": "24 مم للعمود، 5 مم للرولمان، 4.5 مم للمباعدات.\nخرم العمود هو المرجع: علّم الباقي منه.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "shaft_hole + bearing_holes + spacer_holes"
+      },
+      {
+       "tool": "drill",
+       "on": "shaft_hole + bearing_holes + spacer_holes",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "افتح شقين الرف",
+     "note": "شق 9 مم بطول 19 مم. تلات خروم جنب بعض، ونعّمهم بمبرد.\nلازم الرف يزحلق فيهم 5 مم لفوق ولتحت.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "shelf_slots"
+      },
+      {
+       "tool": "drill",
+       "on": "shelf_slots",
+       "in": "clamps"
+      },
+      {
+       "tool": "file",
+       "on": "shelf_slots",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bear_rail.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اخرم عارضة الرولمان",
+     "note": "12 مم للعمود، 5 مم للباقي.\nغطّس راس مسامير الرولمان في الوش القدامي.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "shaft_hole + bearing_holes + rail_holes"
+      },
+      {
+       "tool": "drill",
+       "on": "shaft_hole + bearing_holes + rail_holes",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "shut_bridge.part",
+    "mot_shelf.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اخرم أماكن حوامل المواتير",
+     "note": "حط الحامل نفسه على الخشب وعلّم من شقوقه. مقاس الحامل في الموديل مفترض.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "bracket_holes"
+      },
+      {
+       "tool": "drill",
+       "on": "bracket_holes",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "اخرم رف الموتورين",
+     "note": "9 مم لزاويتين الصلب، و7 مم لمسمار الشد.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "mot_shelf.part.angle_holes + mot_shelf.part.draw_hole"
+      },
+      {
+       "tool": "drill",
+       "on": "mot_shelf.part.angle_holes + mot_shelf.part.draw_hole",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rib.part",
+    "rib_mid.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اشف شكل ضلوع المهد",
+     "note": "اطبع القالب بمقاسه الحقيقي والصقه على الخشب.",
+     "do": {
+      "tool": "glued_template",
+      "on": "rib.front"
+     }
+    },
+    {
+     "title": "قص الضلوع بالأركت",
+     "note": "التلاتة لازم يطلعوا زي بعض. امسكهم مع بعض وساويهم بالمبرد.",
+     "do": [
+      {
+       "tool": "jigsaw",
+       "on": "outline",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "اخرم خرم العمود في الضلوع",
+     "note": "التلاتة فوق بعض في كلامبة، بنطة 8 مم ووسّعها سنّة.",
+     "do": {
+      "tool": "drill",
+      "on": "shaft_hole",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "اخرم ثقوب الفلانشة 3 مم",
+     "note": "في الضلعين القدامي والخلفي بس. علّم من الفلانشة نفسها.",
+     "do": {
+      "tool": "drill",
+      "on": "rib.part.hub_holes",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "roof.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "قص أركان السقف",
+     "note": "{main.skin as length} بيتكسر بسهولة، فامشي بالأركت على مهلك.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "notches"
+      },
+      {
+       "tool": "jigsaw",
+       "on": "notches",
+       "in": "sawhorses"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rear_lo.part",
+    "rear_up.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اخرم فتحات التهوية 30 مم",
+     "note": "حتة خشب من ورا. بعد الدهان، الزق سلك ناعم من جوه ضد الحشرات.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "vents"
+      },
+      {
+       "tool": "drill",
+       "on": "vents",
+       "in": "sawhorses",
+       "using": [
+        "hole_saw"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "اخرم مسامير الغطا السفلي",
+     "note": "5 مم.",
+     "do": {
+      "tool": "drill",
+      "on": "rear_lo.part.screw_holes",
+      "in": "sawhorses"
+     }
+    },
+    {
+     "title": "اخرم أقفال ومقبض الباب",
+     "note": "20 مم للقفلين، 5 مم للمقبض.",
+     "do": {
+      "tool": "drill",
+      "on": "rear_up.part.lock_holes + rear_up.part.handle_holes",
+      "in": "sawhorses"
+     }
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cham_top.part",
+    "cham_strip.part",
+    "el_plate.part",
+    "sw_plate.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اخرم القطع الرفيعة",
+     "note": "سلك السقف 10 مم، سلك الشريحة 20 مم.\nلوحة الإلكترونيات 4 مم.",
+     "do": [
+      {
+       "tool": "drill",
+       "on": "wire_hole",
+       "in": "clamps"
+      },
+      {
+       "tool": "drill",
+       "on": "el_plate.part.screw_holes",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "اخرم لوحة السويتشات",
+     "note": "4.5 مم للمباعدات، و14 مم لطرف العمود.",
+     "do": {
+      "tool": "drill",
+      "on": "sw_plate.part.spacer_holes + sw_plate.part.shaft_gap",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "افتح شقوق السويتشات",
+     "note": "6 شقوق 3.5 مم بطول 7.5 مم. منهم بتقرّب السويتش أو تبعّده عن الكامة.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "sw_plate.part.adjust_slots"
+      },
+      {
+       "tool": "drill",
+       "on": "sw_plate.part.adjust_slots",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "partition.part",
+    "cham_side.part",
+    "ch_left.part",
+    "ch_defl.part",
+    "vee_l.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "vee_r.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اخرم مكان حساس المعادن",
+     "note": "12 مم ووسّعها سنّة لحد ما الحساس يدخل.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "sensor_hole"
+      },
+      {
+       "tool": "drill",
+       "on": "sensor_hole",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "flap.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "قص بوابة المدخل",
+     "note": "اطبع القالب والصقه، وقص على الخط.",
+     "do": [
+      {
+       "tool": "glued_template",
+       "on": "flap.front"
+      },
+      {
+       "tool": "jigsaw",
+       "on": "outline",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "اخرم البوابة",
+     "note": "5 مم للعمود، 3 مم للفلانشة.",
+     "do": {
+      "tool": "drill",
+      "on": "shaft_hole + hub_holes",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "صنفر وادهن البوابة أخضر",
+     "note": "وش سيلر ووشين أخضر.",
+     "do": [
+      {
+       "tool": "sandpaper",
+       "on": "all"
+      },
+      {
+       "tool": "brush",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cam.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "قص كامة السويتشات",
+     "note": "من بواقي الأبلكاش الرفيع.\nاخرم 8 مم الأول وانت ماسك حتة كبيرة، وبعدين قص حواليها.",
+     "do": [
+      {
+       "tool": "glued_template",
+       "on": "cam.front"
+      },
+      {
+       "tool": "drill",
+       "on": "bore",
+       "in": "clamps"
+      },
+      {
+       "tool": "coping_saw",
+       "on": "outline",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "نعّم الكامة وادهنها",
+     "note": "اللسان لازم يبقى ناعم عشان بكرة السويتش.",
+     "do": [
+      {
+       "tool": "sandpaper",
+       "on": "all"
+      },
+      {
+       "tool": "brush",
+       "on": "all"
+      }
+     ]
+    }
+   ],
+   "blank": [
+    "150 mm",
+    "80 mm",
+    "7 mm"
+   ]
+  },
+  {
+   "parts": [
+    "cleat.part",
+    "joist.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "صنفر وادهن المراين",
+     "note": "وش سيلر ووشين. الوش اللي هيتغرّى يفضل خام.",
+     "do": [
+      {
+       "tool": "sanding_block",
+       "on": "all"
+      },
+      {
+       "tool": "brush",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "post.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اشطف راس القوائم",
+     "note": "زاوية {post.tilt as angle}. الأربعة نفس الاتجاه: العالي ناحية ضهر الكشك.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "post.top"
+      },
+      {
+       "tool": "handsaw",
+       "on": "post.top",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "اخرم القوائم 9 مم",
+     "note": "تلات ثقوب في كل قايم، على الزاوية بالظبط.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "side_bolts + bracket_bolt"
+      },
+      {
+       "tool": "drill",
+       "on": "side_bolts + bracket_bolt",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "beam.part",
+    "wall_spacer.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اخرم العوارض 9 مم",
+     "note": "اتأكد إن خروم المدادات على مقاس اللوح اللي قسته.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "beam.part.rail_bolts + beam.part.bracket_bolts"
+      },
+      {
+       "tool": "drill",
+       "on": "beam.part.rail_bolts + beam.part.bracket_bolts",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "اخرم المباعدين 11 مم",
+     "note": "من النص. لو البنطة قصيرة، اخرم من الناحيتين.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "wall_spacer.part.rod_hole"
+      },
+      {
+       "tool": "drill",
+       "on": "wall_spacer.part.rod_hole",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rail.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "اخرم المدادتين",
+     "note": "9 مم للعوارض.\nالشق: خرمين 7 مم جنب بعض ونعّمهم بمبرد.",
+     "do": [
+      {
+       "tool": "square",
+       "on": "beam_bolts + panel_slots"
+      },
+      {
+       "tool": "drill",
+       "on": "beam_bolts",
+       "in": "clamps"
+      },
+      {
+       "tool": "drill",
+       "on": "panel_slots",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "صنفر وادهن",
+     "note": "صنفرة 120 وبعدها 180، وامسح التراب.\nوش سيلر ووشين خارجي، ووش زيادة على الحروف.\nسيب مكان الغرا من غير دهان.",
+     "do": [
+      {
+       "tool": "sander",
+       "on": "all"
+      },
+      {
+       "tool": "roller",
+       "on": "all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "label_plastic.part",
+    "label_metal.part",
+    "port_ring.part",
+    "wordmark.part",
+    "pulse.part"
+   ],
+   "inputs": [
+    "method = Vinyl cutting"
+   ],
+   "steps": [
+    {
+     "title": "قص الاستيكرات",
+     "note": "ابعت الملفات لمحل الدعاية، ومعاها طبقة نقل.",
+     "do": {
+      "tool": "craft_cutter",
+      "does": "vinyl cutting",
+      "on": "all"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "ركّب مراين الجنب الأيسر وزاوية الأرض",
+   "note": "الجنب نايم، والوش الجواني فوق.\nغرا، واخرم دليل 3 مم، ومسمار 4×35 كل 200 مم.\nزاوية الأرض بمسمار M8، والراس بره.",
+   "moves": [
+    {
+     "on": "side_l",
+     "up": "+x"
+    },
+    {
+     "add": [
+      "cl_deck_l",
+      "cl_top_l",
+      "cl_floor_l",
+      "cl_part_l",
+      "cl_rear_l"
+     ],
+     "on": "side_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "foot_angle_l",
+     "on": "side_l",
+     "from": "+x"
+    },
+    {
+     "add": "foot_bolt_l",
+     "on": "side_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ],
+   "do": {
+    "tool": "drill",
+    "on": "joints"
+   },
+   "mark": {
+    "parts": [
+     "cl_deck_l",
+     "cl_top_l",
+     "cl_floor_l",
+     "cl_part_l",
+     "cl_rear_l"
+    ],
+    "on": "side_l",
+    "from": "+x"
+   }
+  },
+  {
+   "title": "ركّب مراين الجنب الأيمن وزاوية الأرض",
+   "note": "مراية للأيسر. حطهم جنب بعض وراجع إن المراين على خط واحد.",
+   "moves": [
+    {
+     "on": "side_r",
+     "up": "-x"
+    },
+    {
+     "add": [
+      "cl_deck_r",
+      "cl_top_r",
+      "cl_floor_r",
+      "cl_part_r",
+      "cl_rear_r"
+     ],
+     "on": "side_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "foot_angle_r",
+     "on": "side_r",
+     "from": "-x"
+    },
+    {
+     "add": "foot_bolt_r",
+     "on": "side_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ],
+   "mark": {
+    "parts": [
+     "cl_deck_r",
+     "cl_top_r",
+     "cl_floor_r",
+     "cl_part_r",
+     "cl_rear_r"
+    ],
+    "on": "side_r",
+    "from": "-x"
+   }
+  },
+  {
+   "title": "وقّف الجنبين وركّب أرضية البطارية",
+   "note": "محتاج شخصين، وأرض مستوية.\nمسامير 4×35 في المراين، و4×50 من بره الجنب.",
+   "moves": [
+    {
+     "on": "side_l",
+     "up": "+z"
+    },
+    {
+     "add": "rear_floor",
+     "on": "side_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "side_r",
+     "on": "rear_floor",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "اربط الضهر بعارضتين",
+   "note": "لحد هنا الجنبين بيتهزوا، فخلّي حد ماسكهم.\nقيس القطرين: لازم يبقوا متساويين قبل المسامير.",
+   "moves": [
+    {
+     "add": [
+      "cl_mid",
+      "cl_rtop"
+     ],
+     "on": "cl_rear_l",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ],
+   "do": {
+    "tool": "tape_measure",
+    "on": "diagonals",
+    "does": "nothing"
+   }
+  },
+  {
+   "title": "ركّب الحاجز الخلفي",
+   "note": "دخّله من قدام لحد ما يلزق في المراين.\nمسامير 3.5×16 كل 150 مم.",
+   "moves": [
+    {
+     "add": "partition",
+     "on": "cl_part_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ركّب مراين السقف والمصدات",
+   "note": "مرينة السقف تحت خط {main.bay_z as length} من الأرض.\nالمصدات بتاخد خبطة السلة بدل الحاجز الرفيع.\n4×35 في الجنب.",
+   "moves": [
+    {
+     "add": "cl_ceil_l",
+     "on": "side_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "cl_ceil_r",
+     "on": "side_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "stop_side_l",
+     "on": "side_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "stop_side_r",
+     "on": "side_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "جمّع حاجز السلتين على الأرض",
+   "note": "غرا بين النصين.\nالمصدتين بيربطوا اللحام من ورا، وخوصتين معدن بيربطوه من قدام.",
+   "moves": [
+    {
+     "add": "div_hi",
+     "on": "div_lo",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "stop_mid_l",
+     "on": "div_lo",
+     "from": "-x",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "stop_mid_r",
+     "on": "div_lo",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "دخّل الحاجز في مكانه",
+   "note": "في نص العرض بالظبط.\nمن ورا: 3.5×16 في المصدتين، و4×50 في حرف الحاجز.",
+   "moves": [
+    {
+     "add": "div_lo",
+     "on": "partition",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ركّب سقف السلتين",
+   "note": "سحّبهم على المراين.\n4×35 في المراين، و4×50 في حرف الحاجز.",
+   "moves": [
+    {
+     "add": "ceil_l",
+     "on": "div_hi",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "ceil_r",
+     "on": "div_hi",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ابدأ وحدة الميكانيزم على البنك",
+   "note": "أرضية الميكانيزم فوق ضهر المجاري.\n4×50 من فوق، كل 150 مم.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": "ch_rear",
+     "on": "deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ركّب ألواح المجاري المايلة",
+   "note": "الساند الأول تحت أرضية الميكانيزم بـ 4×35.\n4×50 من ضهر المجاري في حرف كل لوح، كل 100 مم.\nلوح اليمين كمان بـ 4×35 في الساند. الوش الناعم لفوق.",
+   "moves": [
+    {
+     "add": "ch_rest_top",
+     "on": "deck",
+     "from": "-z",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": [
+      "ch_main",
+      "ch_right"
+     ],
+     "on": "ch_rear",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ركّب المرينة القدامية",
+   "note": "في حرف أرضية الميكانيزم: 4×50 كل 150 مم.\nوتلات مسامير زيادة من قدام في حروف ألواح المجاري: اتنين في لوح التقسيم وواحد في لوح اليمين.",
+   "moves": [
+    {
+     "add": "cl_front",
+     "on": "deck",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ركّب لوح الشمال والمصد",
+   "note": "رفيعين، فاربطهم بزوايا معدن ومسامير M4×16.",
+   "moves": [
+    {
+     "add": "ch_left",
+     "on": "ch_rear",
+     "from": "-x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "ch_defl",
+     "on": "ch_rear",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "وقّف ضهر غرفة التصوير",
+   "note": "على خط فتحة النزول بالظبط.\n4 زوايا معدن من ورا.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": "cham_rear",
+     "on": "deck",
+     "from": "+z",
+     "glue": true,
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "ركّب جدران الغرفة",
+   "note": "زاويتين في الأرضية من بره، وزاويتين في الضهر من جوه لكل جدار.\nالوش الجواني أبيض مطفي عشان الكاميرا.",
+   "moves": [
+    {
+     "add": "cham_l",
+     "on": "cham_rear",
+     "from": "-x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "cham_r",
+     "on": "cham_rear",
+     "from": "+x",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "cham_strip",
+     "on": "cham_rear",
+     "from": "+z",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "ركّب كوبري موتور البوابة",
+   "note": "مسمارين 4×50 بوردة من كل جدار في حرف الكوبري.",
+   "moves": [
+    {
+     "add": "shut_bridge",
+     "on": "cham_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ركّب الرولمان الخلفي",
+   "note": "M4×30 من جوه الغرفة، والصامولة ناحية الرولمان.\nسيب المسامير مرخية لحد ما العمود يتظبط.",
+   "moves": [
+    {
+     "add": "bear_r",
+     "on": "cham_rear",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "جمّع المهد",
+   "note": "غرا، و3.5×16 من جوه الحرف V في الضلوع. الراس غاطسة.\nاستعمل العمود دليل عشان التلاتة على خط واحد.",
+   "moves": [
+    {
+     "on": "cradle.rib_m",
+     "up": "+z"
+    },
+    {
+     "add": "cradle.vee_l",
+     "on": "cradle.rib_m",
+     "from": "+z",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "cradle.vee_r",
+     "on": "cradle.vee_l",
+     "from": "+z",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "cradle.rib_f",
+     "on": "cradle.vee_l",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "cradle.rib_r",
+     "on": "cradle.vee_l",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ركّب الفلانشات والحساس",
+   "note": "الفلانشتين اللي خرمهم 8 مم. M3×30 بصامولة في كل خرم.\nوش الحساس يبقى مساوي للجناح من جوه، مش بارز.",
+   "moves": [
+    {
+     "add": "cradle.hub_f",
+     "on": "cradle.rib_f",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "cradle.hub_r",
+     "on": "cradle.rib_r",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "cradle.sensor",
+     "on": "cradle.vee_r",
+     "from": [
+      1,
+      0,
+      -1
+     ],
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "دخّل المهد والعمود",
+   "note": "المهد جوه الغرفة، والعمود من قدام لحد الرولمان الخلفي.\nالعمود يبرز {cradle.shaft.ymax - bear_r.ymax as length} ورا الرولمان. شد مسامير الفلانشات.",
+   "moves": [
+    {
+     "add": "cradle.rib_m",
+     "on": "cham_rear",
+     "from": "-y"
+    },
+    {
+     "add": "cradle.shaft",
+     "on": "cradle.rib_m",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    }
+   ],
+   "do": {
+    "tool": "hex_key",
+    "on": "cradle.hub_f + cradle.hub_r",
+    "does": "fasten"
+   }
+  },
+  {
+   "title": "ركّب البكرة الكبيرة والسير",
+   "note": "البكرة على العمود، والسير عليها سايب.",
+   "moves": [
+    {
+     "add": "cradle.pulley",
+     "on": "cradle.shaft",
+     "from": "+y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "belt",
+     "on": "cradle.pulley",
+     "from": "+y",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "ركّب الموتورين على الرف",
+   "note": "M3×8 في الموتور، وM4×30 في الرف.\nزاويتين الصلب على جناب الرف بـ M8.\nالبكرتين الصغيرين على خط السير.",
+   "moves": [
+    {
+     "on": "mot_shelf",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "brk_tilt_a",
+      "brk_tilt_b"
+     ],
+     "on": "mot_shelf",
+     "from": "+z",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "mot_tilt_a",
+     "on": "brk_tilt_a",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "mot_tilt_b",
+     "on": "brk_tilt_b",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "pul_a",
+     "on": "mot_tilt_a",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "pul_b",
+     "on": "mot_tilt_b",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "shelf_angle_l",
+      "shelf_angle_r"
+     ],
+     "on": "mot_shelf",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "shelf_bolt_l",
+      "shelf_bolt_r"
+     ],
+     "on": "mot_shelf",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "ركّب الرف وشد السير",
+   "note": "لبّس السير على البكرتين، ومسامير الشقوق M8 نص شدّة، والراس جوه الغرفة.\nلف صامولة مسمار الشد M6 من تحت الأرضية: الرف بينزل والسير بيشد.\nلما السير يرد خفيف تحت صباعك، شد مسامير الشقوق. من غير غرا.",
+   "moves": [
+    {
+     "add": "mot_shelf",
+     "on": "cham_rear",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "15 mm"
+     ]
+    },
+    {
+     "add": [
+      "slide_bolt_l",
+      "slide_bolt_r"
+     ],
+     "on": "cham_rear",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "draw_bolt",
+     "on": "mot_shelf",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ],
+   "do": {
+    "tool": "wrench",
+    "on": "draw_bolt",
+    "does": "fasten"
+   }
+  },
+  {
+   "title": "ركّب الكامة والسويتشات",
+   "note": "اللسان لفوق والمهد عدل.\nلف المهد بإيدك 75° شمال ويمين: كل سويتش لازم يتك من غير ما الكامة تزنق.\nقرّب أو بعّد السويتش في الشق، وبعدين شد مساميره.\nقبل ما تقفل: وصّل ديل سلك 70 سم لكل طرف، وعلّمه باسمه.",
+   "moves": [
+    {
+     "add": "cradle.cam",
+     "on": "cradle.shaft",
+     "from": "+y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "sw_spacer1",
+      "sw_spacer2",
+      "sw_spacer3",
+      "sw_spacer4"
+     ],
+     "on": "cham_rear",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": [
+      "sw_home",
+      "sw_l",
+      "sw_r"
+     ],
+     "on": "sw_plate",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "sw_plate",
+     "on": "sw_spacer1",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "ركّب موتور البوابة",
+   "note": "M3×8 في الموتور، وM4×30 في الكوبري.\nالفلانشة اللي خرمها 5 مم، وM3×16 في البوابة.\nالبوابة لازم تقع لوحدها وتقفل لما تسيبها.\nقبل ما تقفل: وصّل ديل سلك 120 سم لكل طرف، وعلّمه باسمه.",
+   "moves": [
+    {
+     "add": "brk_shut",
+     "on": "shut_bridge",
+     "from": "+z",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "mot_shut",
+     "on": "brk_shut",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "shutter.hub_s",
+     "on": "shutter.flap",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "shutter.flap",
+     "on": "mot_shut",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "جهّز سقف الغرفة وركّبه",
+   "note": "الكاميرا في النص، والليد على الجنبين.\n4 زوايا صغيرة، من غير غرا عشان يتفك.\nقبل ما تقفل: وصّل ديل سلك 120 سم لكل طرف، وعلّمه باسمه.",
+   "moves": [
+    {
+     "add": [
+      "cam_1",
+      "led_1",
+      "led_2",
+      "us_3"
+     ],
+     "on": "cham_top",
+     "from": "-z",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "cham_top",
+     "on": "cham_l",
+     "from": "+z",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "جهّز لوحة الإلكترونيات",
+   "note": "المرينتين من ورا.\nكل بورد على مباعد 5 مم. سيب مكان كمبيوتر الرؤية فاضي.",
+   "moves": [
+    {
+     "on": "el_plate",
+     "up": "+y"
+    },
+    {
+     "add": [
+      "cl_plate_l",
+      "cl_plate_r"
+     ],
+     "on": "el_plate",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": [
+      "board_main",
+      "drv_1",
+      "drv_2",
+      "drv_3",
+      "buck",
+      "fuse_box",
+      "term",
+      "mosfet",
+      "vision"
+     ],
+     "on": "el_plate",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "ركّب لوحة الإلكترونيات",
+   "note": "لسه على البنك.\nزاوية معدن تحت كل مرينة.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": "el_plate",
+     "on": "deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "دخّل الوحدة في الكشك",
+   "note": "شخصين، من قدام على المراين.\n4×35 في المراين، و4×50 من بره الجنب، ومن تحت سقف السلة في ضهر المجاري.\nوبعدها زق ساند تحت لوح التقسيم وساند جنب آخر لوح اليمين: غرا، و3 مسامير 4×35 في كل واحد.",
+   "moves": [
+    {
+     "add": "deck",
+     "on": "cl_deck_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": [
+      "ch_rest_main",
+      "ch_rest_low"
+     ],
+     "on": "ceil_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ركّب مراين الواجهة والغطا",
+   "note": "بعد الوحدة، لأنها متعدّيش من بينهم.\n18 مم من حرف الجنب القدامي. 4×35 في الجنب.",
+   "moves": [
+    {
+     "add": "cl_panel_l",
+     "on": "side_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "cl_panel_r",
+     "on": "side_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "cl_cover_l",
+     "on": "side_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "cl_cover_r",
+     "on": "side_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ركّب قوائم المظلة",
+   "note": "مسمارين M8 لكل قايم، والراس بره.\nالقصيرين قدام، والشطفة نازلة لقدام.",
+   "moves": [
+    {
+     "add": [
+      "post_fl",
+      "post_bl"
+     ],
+     "on": "side_l",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "post_fr",
+      "post_br"
+     ],
+     "on": "side_r",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "side_bolt_l1",
+      "side_bolt_l2",
+      "side_bolt_l3",
+      "side_bolt_l4"
+     ],
+     "on": "side_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "side_bolt_r1",
+      "side_bolt_r2",
+      "side_bolt_r3",
+      "side_bolt_r4"
+     ],
+     "on": "side_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "ركّب السقف",
+   "note": "3 مراين 30×50 تحت السقف الأول بغرا و3.5×16 من فوق، وبعدين نزّله على القوائم.\n4×50 من العارضة الورا في راس كل مرينة.\nسليكون حوالين القوائم وعلى الحروف كلها.",
+   "moves": [
+    {
+     "add": [
+      "joist_a",
+      "joist_b",
+      "joist_c"
+     ],
+     "on": "roof",
+     "from": "-z",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "roof",
+     "on": "cl_top_l",
+     "from": "+z",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    }
+   ],
+   "do": {
+    "tool": "caulk_gun",
+    "on": "joints(roof, post_fl) + joints(roof, post_fr) + joints(roof, post_bl) + joints(roof, post_br)"
+   }
+  },
+  {
+   "title": "جهّز ضهر الواجهة",
+   "note": "الرولمان على العارضة، والعارضة في الواجهة بمسمارين 4×30 وغرا.\nمتستعملش أطول من 30 مم، هيطلع من قدام.\nقبل ما تقفل: وصّل ديل سلك 120 سم لكل طرف، وعلّمه باسمه.",
+   "moves": [
+    {
+     "on": "front_panel",
+     "up": "+y"
+    },
+    {
+     "add": "bear_f",
+     "on": "bear_rail",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "bear_rail",
+     "on": "front_panel",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": [
+      "lcd",
+      "us_4",
+      "sw_closed",
+      "sw_open"
+     ],
+     "on": "front_panel",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "estop",
+     "on": "front_panel",
+     "from": "-y",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "ركّب الواجهة",
+   "note": "طرف العمود يدخل في الرولمان القدامي.\nلف المهد بإيدك: لازم يلف ناعم. بعدها شد مسامير الرولمان الخلفي.\n4×50 من الواجهة في راس كل مرينة سقف.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": "front_panel",
+     "on": "cl_panel_l",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "screw4",
+      "screw5",
+      "screw6",
+      "screw14",
+      "screw15",
+      "screw16"
+     ],
+     "on": "front_panel",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "ركّب غطا المجاري",
+   "note": "6 مسامير من غير غرا، عشان يتفك وقت التسليك.",
+   "moves": [
+    {
+     "add": "mid_cover",
+     "on": "cl_cover_l",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "screw1",
+      "screw2",
+      "screw3",
+      "screw11",
+      "screw12",
+      "screw13"
+     ],
+     "on": "mid_cover",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "ركّب أجزاء سقف السلتين",
+   "note": "حساس الامتلاء ورا الفتحة، وخوصة القفل وسويتش الضلفة قدام.\nقبل ما تقفل: وصّل ديل سلك 180 سم لكل طرف، وعلّمه باسمه.",
+   "moves": [
+    {
+     "add": [
+      "us_1",
+      "strike_l",
+      "sw_door_l"
+     ],
+     "on": "ceil_l",
+     "from": "-z",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": [
+      "us_2",
+      "strike_r",
+      "sw_door_r"
+     ],
+     "on": "ceil_r",
+     "from": "-z",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "جرّب السلتين في مكانهم",
+   "note": "من غير غطا، وعلى الأرض. لازم يدخلوا ويطلعوا بسهولة قبل ما تعلّق الضلف.",
+   "moves": [
+    {
+     "add": "bin_p",
+     "on": "partition",
+     "from": "-y"
+    },
+    {
+     "add": "bin_m",
+     "on": "partition",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "جهّز الضلفتين",
+   "note": "المقبض والقفل في كل ضلفة، وورقة المفصلة على الحرف.",
+   "moves": [
+    {
+     "add": [
+      "leaf_l",
+      "handle_l"
+     ],
+     "on": "door_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "lock_l",
+     "on": "door_l",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": [
+      "leaf_r",
+      "handle_r"
+     ],
+     "on": "door_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "lock_r",
+     "on": "door_r",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "علّق الضلفتين",
+   "note": "مسمار كل 50 مم في مفصلة البيانو، بالتبادل.\nفرق 2 مم من فوق ومن الجنب. جرّب القفل مع الخوصة.",
+   "moves": [
+    {
+     "add": "hinge_l",
+     "on": "side_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "door_l",
+     "on": "hinge_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "hinge_r",
+     "on": "side_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "door_r",
+     "on": "hinge_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "جمّع إطار المظلة",
+   "note": "المدادتين فوق العارضتين بـ M8، والزوايا الصلب تحت.\nسيب الصواميل نص شدّة.",
+   "moves": [
+    {
+     "on": "canopy.beam_f",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "canopy.rail_l",
+      "canopy.rail_r"
+     ],
+     "on": "canopy.beam_f",
+     "from": "+z"
+    },
+    {
+     "add": "canopy.beam_b",
+     "on": "canopy.rail_l",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "canopy.rail_bolt1",
+      "canopy.rail_bolt2",
+      "canopy.rail_bolt3",
+      "canopy.rail_bolt4"
+     ],
+     "on": "canopy.rail_l",
+     "from": [
+      0,
+      -0.2588,
+      0.9659
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "canopy.angle1",
+      "canopy.angle2"
+     ],
+     "on": "canopy.beam_f",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "canopy.angle3",
+      "canopy.angle4"
+     ],
+     "on": "canopy.beam_b",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "canopy.beam_bolt1",
+      "canopy.beam_bolt2"
+     ],
+     "on": "canopy.beam_f",
+     "from": [
+      0,
+      -0.2588,
+      0.9659
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "canopy.beam_bolt3",
+      "canopy.beam_bolt4"
+     ],
+     "on": "canopy.beam_b",
+     "from": [
+      0,
+      -0.2588,
+      0.9659
+     ],
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "اربط الكشك في الحيطة والأرض",
+   "note": "قبل إطار المظلة واللوح: من غير الحيطة والأرض الكشك ممكن يقع.\nاكشف على أسلاك ومواسير قبل أي خرم.\nعلّم مكان جاويطين M10 من ثقوب الجنب، وابعد الكشك، واخرم 12 مم في الحيطة. الارتفاع {main.body_h - 100 mm as length}، وبينهم 420 مم.\nالعمق 80 مم في خرسانة، من غير حساب البياض. الطوب المصمت محتاج جاويط أطول، والمفرّغ محتاج مهندس: متكمّلش قبل ما تراجعه.\nوجاويطين M8 من فتحات أرضية البطارية، في أرض خرسانة مش بلاط على رمل.",
+   "moves": [
+    {
+     "add": [
+      "wall_spacer1",
+      "wall_spacer2"
+     ],
+     "on": "side_l",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "wall_tie1",
+      "wall_tie2"
+     ],
+     "on": "wall_spacer1",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "floor_anchor_l",
+      "floor_anchor_r"
+     ],
+     "on": "foot_angle_l",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "ركّب الإطار على القوائم",
+   "note": "بعد ربط الحيطة والأرض بس.\nشخصين، كل واحد على سلم مزدوج واقف لوحده. متسندش سلم على الكشك.\nM8 من بره القايم لجوه، وبعدها شد كل الصواميل.",
+   "moves": [
+    {
+     "add": "canopy.beam_f",
+     "on": "post_fl",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "canopy.post_bolt1",
+      "canopy.post_bolt3"
+     ],
+     "on": "post_fl",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "canopy.post_bolt2",
+      "canopy.post_bolt4"
+     ],
+     "on": "post_fr",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "ركّب اللوح الشمسي",
+   "note": "غطّي اللوح ببطانية، لأنه بيطلع كهربا في النور.\nشخصين، والواطي قدام. اللوح قطعة واحدة: M6 بتدخل بإيدك من ضهره، والصامولة تحت المدادة.\nمتخرمش البرواز.",
+   "moves": [
+    {
+     "add": "canopy.panel_frame",
+     "on": "canopy.rail_l",
+     "from": [
+      0,
+      -0.2588,
+      0.9659
+     ]
+    },
+    {
+     "add": [
+      "canopy.panel_bolt1",
+      "canopy.panel_bolt2",
+      "canopy.panel_bolt3",
+      "canopy.panel_bolt4"
+     ],
+     "on": "canopy.panel_frame",
+     "from": [
+      0,
+      -0.2588,
+      0.9659
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "canopy.panel_glass",
+     "on": "canopy.panel_frame",
+     "from": [
+      0,
+      -0.2588,
+      0.9659
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ركّب أجزاء الحجرة الخلفية",
+   "note": "المنظم والمفتاح والفيوزات على الحاجز.\nمجرى الكابلات من تحت لحد أرضية الميكانيزم.",
+   "moves": [
+    {
+     "add": [
+      "charger",
+      "isolator",
+      "fuse_main"
+     ],
+     "on": "partition",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "trunk",
+     "on": "side_r",
+     "from": "+z",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "نزّل البطارية واربطها",
+   "note": "متركّبش بطارية من غير داتا شيت ودايرة حماية BMS. البطارية الحالية سعتها مشكوك فيها، فمتستعملهاش قبل ما تتأكد.\nالبطارية على الأرضية، والحزام بمسمارين في كل رجل.\nغطّي الأقطاب بغطا عازل.",
+   "moves": [
+    {
+     "add": "battery",
+     "on": "rear_floor",
+     "from": "+z"
+    },
+    {
+     "add": "bat_strap",
+     "on": "battery",
+     "from": "+z",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "افهم المخطط قبل ما تمسك سلك",
+   "note": "البطارية واللوح مفصولين لحد آخر خطوتين.\nاللوح يشحن البطارية عن طريق المنظم، والمنظم يغذي كل حاجة من LOAD.\n12 فولت للمواتير والإضاءة، ومحول ينزّلها 5 فولت للبوردات.\nESP32 هو المخ: يقرا الحساسات ويأمر الدرايفرات.\nأحمر +12، برتقاني +5، أصفر 3.3، أسود سالب. علّم كل سلك من الطرفين.\nالمقاسات مبدئية، ولازم كهربائي يراجعها.",
+   "show": [
+    "charger",
+    "fuse_box",
+    "term",
+    "buck",
+    "board_main",
+    "drv_1",
+    "drv_2",
+    "drv_3"
+   ]
+  },
+  {
+   "title": "وزّع 12 فولت من المنظم",
+   "note": "LOAD+ لمدخل علبة الفيوزات، وLOAD- للطرف 7. سلك 2.5 مم².\nF2 للمواتير، وF3 لمحول 5 فولت، وF4 للإضاءة والحساس. كل فيوز 5 أمبير مبدئيًا.\nوصّل الأطراف 7 لـ 12 ببعض بكوبري: دي نقطة السالب الوحيدة.\nأرقام الأطراف من 1 لـ 12، وانت واقف ورا الكشك من الشمال لليمين. كوبري كمان بين 3 و4.",
+   "wires": [
+    {
+     "color": "#d62828",
+     "d": "3.4 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "charger",
+      "52 mm",
+      "35.4 mm",
+      "8 mm"
+     ],
+     "to": [
+      "fuse_box",
+      "100 mm",
+      "18.4 mm",
+      "2 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "3.4 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "charger",
+      "30 mm",
+      "35.4 mm",
+      "8 mm"
+     ],
+     "to": [
+      "term",
+      "52.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ]
+    },
+    {
+     "color": "#d62828",
+     "d": "2.4 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "fuse_box",
+      "25 mm",
+      "18.4 mm",
+      "2 mm"
+     ],
+     "to": [
+      "term",
+      "92.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "عدّي كهربة المواتير على الطوارئ",
+   "note": "F2 لتلامس NC في زرار الطوارئ، ومنه للطرف 1. كوبري بين 1 و2.\nNC يعني موصّل وهو سايب، ويفصل لما تدوس.\nكده الزرار مصمم يفصل كهربة المواتير نفسها، حتى لو البرنامج معلّق.\nالزرار مبيفصلش البطارية ولا باقي الدايرة.",
+   "wires": [
+    {
+     "color": "#d62828",
+     "d": "2.4 mm",
+     "ends": [
+      "screw",
+      "attached"
+     ],
+     "from": [
+      "fuse_box",
+      "75 mm",
+      "18.4 mm",
+      "2 mm"
+     ],
+     "to": [
+      "estop",
+      "-7 mm",
+      "50.4 mm",
+      0
+     ]
+    },
+    {
+     "color": "#d62828",
+     "d": "2.4 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      "estop",
+      "7 mm",
+      "50.4 mm",
+      0
+     ],
+     "to": [
+      "term",
+      "112.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "اظبط محول الـ 5 فولت لوحده",
+   "note": "F3 لـ IN+، والطرف 7 لـ IN-. OUT+ للطرف 5، وOUT- للطرف 10. كوبري بين 5 و6.\nقبل ما توصّل أي بورد: غذّيه من مصدر 12 فولت خارجي، ولف المسمار لحد 5.1 فولت بالأفوميتر.\nالمحول بييجي مظبوط على فولت عالي، ولو وصّلته كده يحرق الـ ESP32.",
+   "wires": [
+    {
+     "color": "#d62828",
+     "d": "2.4 mm",
+     "ends": [
+      "screw",
+      "solder"
+     ],
+     "from": [
+      "fuse_box",
+      "50 mm",
+      "18.4 mm",
+      "2 mm"
+     ],
+     "to": [
+      "buck",
+      "3 mm",
+      "8 mm",
+      "31 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "2.4 mm",
+     "ends": [
+      "screw",
+      "solder"
+     ],
+     "from": [
+      "term",
+      "52.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "buck",
+      "3 mm",
+      "8 mm",
+      "7 mm"
+     ]
+    },
+    {
+     "color": "#f07b1a",
+     "d": "2.4 mm",
+     "ends": [
+      "solder",
+      "screw"
+     ],
+     "from": [
+      "buck",
+      "63 mm",
+      "8 mm",
+      "31 mm"
+     ],
+     "to": [
+      "term",
+      "72.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "2.4 mm",
+     "ends": [
+      "solder",
+      "screw"
+     ],
+     "from": [
+      "buck",
+      "63 mm",
+      "8 mm",
+      "7 mm"
+     ],
+     "to": [
+      "term",
+      "22.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "غذّي الـ ESP32 والبريد بورد",
+   "note": "الطرف 5 لخط + فوق، والطرف 11 لخط -. ومنهم لرجل 5V ورجل GND.\nرجل 3V3 لخط الـ 3.3 تحت: ده للإشارات والمقاومات بس.\nوصّل خطين السالب اللي فوق وتحت ببعض.\nمتوصّلش USB والـ 5 فولت مع بعض: شيل سلك 5V وانت بترفع الكود.\nالبريد بورد للتجربة. قبل الشغل بره، انقله على بورد لحام.",
+   "wires": [
+    {
+     "color": "#f07b1a",
+     "d": "1.8 mm",
+     "ends": [
+      "screw",
+      "plug"
+     ],
+     "from": [
+      "term",
+      "72.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "board_main",
+      "120 mm",
+      "9.6 mm",
+      "52.5 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "1.8 mm",
+     "ends": [
+      "screw",
+      "plug"
+     ],
+     "from": [
+      "term",
+      "12.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "board_main",
+      "124 mm",
+      "9.6 mm",
+      "49.5 mm"
+     ]
+    },
+    {
+     "color": "#f07b1a",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "64 mm",
+      "9.6 mm",
+      "52.5 mm"
+     ],
+     "to": [
+      "board_main",
+      "56.82 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "48 mm",
+      "9.6 mm",
+      "49.5 mm"
+     ],
+     "to": [
+      "board_main",
+      "44.12 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ]
+    },
+    {
+     "color": "#f2c21b",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "11.1 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ],
+     "to": [
+      "board_main",
+      "6 mm",
+      "9.6 mm",
+      "2.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "وصّل كهربة الدرايفرات",
+   "note": "VMOT من الطرفين 1 و2، وGND من 8 و9. متعديش كهربة المواتير على البريد بورد.\nرجل اللوجيك في بورد التوسعة على 3.3 فولت، مش 5: عشان ميرجعش 5 فولت للـ ESP32. لو جنبها GND منفصل، وصّله لخط السالب.\nركّب الدرايفر في اتجاهه: رجل EN على علامة EN. المقلوب بيتحرق.\nأماكن الأطراف هنا تقديرية: امشي ورا المكتوب على البورد.",
+   "wires": [
+    {
+     "color": "#d62828",
+     "d": "2.4 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "term",
+      "112.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "drv_1",
+      "51 mm",
+      "12.4 mm",
+      "8 mm"
+     ]
+    },
+    {
+     "color": "#d62828",
+     "d": "2.4 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "term",
+      "102.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "drv_2",
+      "51 mm",
+      "12.4 mm",
+      "8 mm"
+     ]
+    },
+    {
+     "color": "#d62828",
+     "d": "2.4 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "term",
+      "106.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "drv_3",
+      "51 mm",
+      "12.4 mm",
+      "8 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "2.4 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "term",
+      "42.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "drv_1",
+      "51 mm",
+      "12.4 mm",
+      "12.8 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "2.4 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "term",
+      "46.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "drv_2",
+      "51 mm",
+      "12.4 mm",
+      "12.8 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "2.4 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "term",
+      "32.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "drv_3",
+      "51 mm",
+      "12.4 mm",
+      "12.8 mm"
+     ]
+    },
+    {
+     "color": "#f2c21b",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "140 mm",
+      "9.6 mm",
+      "2.5 mm"
+     ],
+     "to": [
+      "drv_1",
+      "5 mm",
+      "12.4 mm",
+      "10 mm"
+     ]
+    },
+    {
+     "color": "#f2c21b",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "drv_1",
+      "5 mm",
+      "12.4 mm",
+      "10 mm"
+     ],
+     "to": [
+      "drv_2",
+      "5 mm",
+      "12.4 mm",
+      "10 mm"
+     ]
+    },
+    {
+     "color": "#f2c21b",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "drv_2",
+      "5 mm",
+      "12.4 mm",
+      "10 mm"
+     ],
+     "to": [
+      "drv_3",
+      "5 mm",
+      "12.4 mm",
+      "10 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "وصّل أوامر الدرايفرات",
+   "note": "البوابة (درايفر 1): STEP على 25، وDIR على 26.\nالقلاب (درايفر 2 و3 مع بعض): STEP على 27، وDIR على 14.\nEN للتلاتة على 13، ومعاه مقاومة 10k لـ 3.3 فولت: كده المواتير تفضل فاصلة والـ ESP32 لسه بيقوم.\nSTEP نبضة = خطوة، وDIR = الاتجاه.",
+   "wires": [
+    {
+     "color": "#2a9d4a",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "31.42 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ],
+     "to": [
+      "drv_1",
+      "5 mm",
+      "12.4 mm",
+      "25 mm"
+     ]
+    },
+    {
+     "color": "#2f6fd0",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "33.96 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ],
+     "to": [
+      "drv_1",
+      "5 mm",
+      "12.4 mm",
+      "30 mm"
+     ]
+    },
+    {
+     "color": "#2a9d4a",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "36.5 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ],
+     "to": [
+      "drv_2",
+      "5 mm",
+      "12.4 mm",
+      "25 mm"
+     ]
+    },
+    {
+     "color": "#2a9d4a",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "drv_2",
+      "5 mm",
+      "12.4 mm",
+      "25 mm"
+     ],
+     "to": [
+      "drv_3",
+      "5 mm",
+      "12.4 mm",
+      "25 mm"
+     ]
+    },
+    {
+     "color": "#2f6fd0",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "39.04 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ],
+     "to": [
+      "drv_2",
+      "5 mm",
+      "12.4 mm",
+      "30 mm"
+     ]
+    },
+    {
+     "color": "#2f6fd0",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "drv_2",
+      "5 mm",
+      "12.4 mm",
+      "30 mm"
+     ],
+     "to": [
+      "drv_3",
+      "5 mm",
+      "12.4 mm",
+      "30 mm"
+     ]
+    },
+    {
+     "color": "#8a4fbf",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "46.66 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ],
+     "to": [
+      "drv_1",
+      "5 mm",
+      "12.4 mm",
+      "20 mm"
+     ]
+    },
+    {
+     "color": "#8a4fbf",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "drv_1",
+      "5 mm",
+      "12.4 mm",
+      "20 mm"
+     ],
+     "to": [
+      "drv_2",
+      "5 mm",
+      "12.4 mm",
+      "20 mm"
+     ]
+    },
+    {
+     "color": "#8a4fbf",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "drv_2",
+      "5 mm",
+      "12.4 mm",
+      "20 mm"
+     ],
+     "to": [
+      "drv_3",
+      "5 mm",
+      "12.4 mm",
+      "20 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "وصّل المواتير التلاتة",
+   "note": "كل ملف له سلكين: قيس بالأفوميتر، والسلكين اللي بينهم مقاومة صغيرة ملف واحد.\nملف على 1A و1B، والتاني على 2A و2B.\nمتفكش ولا تركّب موتور والكهربا واصلة: الدرايفر بيتحرق.\nموتورين القلاب بنفس الترتيب بالظبط. لو لفّوا عكس بعض، اعكس ملف واحد في موتور واحد.\nسلك المواتير بعيد عن سلك الحساسات.",
+   "wires": [
+    {
+     "color": [
+      "#222222",
+      "#2a9d4a",
+      "#d62828",
+      "#2f6fd0"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      [
+       "mot_shut",
+       "-4 mm",
+       "31.4 mm",
+       "23 mm"
+      ],
+      [
+       "mot_shut",
+       "4 mm",
+       "31.4 mm",
+       "23 mm"
+      ]
+     ],
+     "to": [
+      [
+       "drv_1",
+       "51 mm",
+       "12.4 mm",
+       "32 mm"
+      ],
+      [
+       "drv_1",
+       "51 mm",
+       "12.4 mm",
+       "17.6 mm"
+      ]
+     ],
+     "via": [
+      [
+       "51 mm",
+       "405 mm",
+       "1605 mm"
+      ],
+      [
+       "51 mm",
+       "452 mm",
+       "1605 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#222222",
+      "#2a9d4a",
+      "#d62828",
+      "#2f6fd0"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      [
+       "mot_tilt_a",
+       "-4 mm",
+       "51.4 mm",
+       "23 mm"
+      ],
+      [
+       "mot_tilt_a",
+       "4 mm",
+       "51.4 mm",
+       "23 mm"
+      ]
+     ],
+     "to": [
+      [
+       "drv_2",
+       "51 mm",
+       "12.4 mm",
+       "32 mm"
+      ],
+      [
+       "drv_2",
+       "51 mm",
+       "12.4 mm",
+       "17.6 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#222222",
+      "#2a9d4a",
+      "#d62828",
+      "#2f6fd0"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      [
+       "mot_tilt_b",
+       "-4 mm",
+       "51.4 mm",
+       "23 mm"
+      ],
+      [
+       "mot_tilt_b",
+       "4 mm",
+       "51.4 mm",
+       "23 mm"
+      ]
+     ],
+     "to": [
+      [
+       "drv_3",
+       "51 mm",
+       "12.4 mm",
+       "32 mm"
+      ],
+      [
+       "drv_3",
+       "51 mm",
+       "12.4 mm",
+       "17.6 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "وصّل سويتشات المهد والبوابة",
+   "note": "COM كله على السالب.\nالبوابة: NO بتاع \"مقفولة\" على 32، و\"مفتوحة\" على 33.\nالقلاب: NO بتاع \"النص\" على 4.\nالنهايتين NC ورا بعض على 16: دوسة أو سلك مقطوع يدّوا نفس الإشارة، والبرنامج يقف.\nمقاومة 10k من كل رجل لـ 3.3 فولت.",
+   "wires": [
+    {
+     "color": "#222222",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "board_main",
+      "90 mm",
+      "9.6 mm",
+      "49.5 mm"
+     ],
+     "to": [
+      "sw_closed",
+      "-11 mm",
+      "5 mm",
+      "-12.3 mm"
+     ],
+     "via": [
+      [
+       "51 mm",
+       "452 mm",
+       "1605 mm"
+      ],
+      [
+       "51 mm",
+       "405 mm",
+       "1605 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "sw_closed",
+      "-11 mm",
+      "5 mm",
+      "-12.3 mm"
+     ],
+     "to": [
+      "sw_open",
+      "-11 mm",
+      "5 mm",
+      "-12.3 mm"
+     ]
+    },
+    {
+     "color": "#e8e8e8",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "sw_closed",
+      "9 mm",
+      "5 mm",
+      "-12.3 mm"
+     ],
+     "to": [
+      "board_main",
+      "26.34 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ],
+     "via": [
+      [
+       "51 mm",
+       "405 mm",
+       "1605 mm"
+      ],
+      [
+       "51 mm",
+       "452 mm",
+       "1605 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#8a5a34",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "sw_open",
+      "9 mm",
+      "5 mm",
+      "-12.3 mm"
+     ],
+     "to": [
+      "board_main",
+      "28.88 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ],
+     "via": [
+      [
+       "51 mm",
+       "405 mm",
+       "1605 mm"
+      ],
+      [
+       "51 mm",
+       "452 mm",
+       "1605 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "board_main",
+      "70 mm",
+      "9.6 mm",
+      "49.5 mm"
+     ],
+     "to": [
+      "sw_home",
+      "-11 mm",
+      "5 mm",
+      "-12.3 mm"
+     ]
+    },
+    {
+     "color": "#e8e8e8",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "sw_home",
+      "9 mm",
+      "5 mm",
+      "-12.3 mm"
+     ],
+     "to": [
+      "board_main",
+      "41.58 mm",
+      "20.2 mm",
+      "15.5 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "sw_home",
+      "-11 mm",
+      "5 mm",
+      "-12.3 mm"
+     ],
+     "to": [
+      "sw_l",
+      "-11 mm",
+      "5 mm",
+      "-12.3 mm"
+     ]
+    },
+    {
+     "color": "#8a4fbf",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "sw_l",
+      "-1 mm",
+      "5 mm",
+      "-12.3 mm"
+     ],
+     "to": [
+      "sw_r",
+      "-11 mm",
+      "5 mm",
+      "-12.3 mm"
+     ]
+    },
+    {
+     "color": "#8a4fbf",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "sw_r",
+      "-1 mm",
+      "5 mm",
+      "-12.3 mm"
+     ],
+     "to": [
+      "board_main",
+      "39.04 mm",
+      "20.2 mm",
+      "15.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "وصّل سويتشات الأبواب التلاتة",
+   "note": "ركّب سويتش باب الضهر الأول.\nالتلاتة ورا بعض، COM وNO: سالب، شمال، يمين، ضهر، وبعدين رجل 17 ومعاها 10k لـ 3.3 فولت.\nالباب المقفول بيوصّل. أي باب مفتوح يفصل الخط، والبرنامج يوقّف المواتير.\nده إيقاف بالبرنامج، مش فصل كهربا. قبل ما تمد إيدك: زرار الطوارئ.",
+   "moves": [
+    {
+     "add": "sw_door_b",
+     "on": "cl_rear_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ],
+   "wires": [
+    {
+     "color": "#222222",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "board_main",
+      "86 mm",
+      "9.6 mm",
+      "49.5 mm"
+     ],
+     "to": [
+      "sw_door_l",
+      "-11 mm",
+      "5 mm",
+      "-12.3 mm"
+     ]
+    },
+    {
+     "color": "#8a5a34",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "sw_door_l",
+      "9 mm",
+      "5 mm",
+      "-12.3 mm"
+     ],
+     "to": [
+      "sw_door_r",
+      "-11 mm",
+      "5 mm",
+      "-12.3 mm"
+     ]
+    },
+    {
+     "color": "#8a5a34",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "sw_door_r",
+      "9 mm",
+      "5 mm",
+      "-12.3 mm"
+     ],
+     "to": [
+      "sw_door_b",
+      "-11 mm",
+      "5 mm",
+      "-12.3 mm"
+     ]
+    },
+    {
+     "color": "#8a4fbf",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "sw_door_b",
+      "9 mm",
+      "5 mm",
+      "-12.3 mm"
+     ],
+     "to": [
+      "board_main",
+      "36.5 mm",
+      "20.2 mm",
+      "15.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "وصّل حساسات المسافة الأربعة",
+   "note": "الحساس يبعت صوت ويحسب وقت رجوعه. فاضل من السلة قد إيه؟ فيه قطعة؟ فيه حد قدام؟\nVCC على 5 فولت. TRIG بتاع السلتين والمستخدم على 18، وبتاع القطعة على 19.\nECHO: بلاستيك 34، ميتال 35، قطعة 36 (VP)، مستخدم 39 (VN).\nECHO بيطلع 5 فولت والرجل تستحمل 3.3: مقاومة 1k على السلك، و2k من بعدها للسالب.",
+   "wires": [
+    {
+     "color": [
+      "#f07b1a",
+      "#2f6fd0",
+      "#e8e8e8",
+      "#222222"
+     ],
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "via": [
+      [
+       "-200 mm",
+       "510 mm",
+       "734 mm"
+      ],
+      [
+       "-200 mm",
+       "510 mm",
+       "764 mm"
+      ]
+     ],
+     "from": [
+      [
+       "us_1",
+       "-3.8 mm",
+       "0.5 mm",
+       "-10.6 mm"
+      ],
+      [
+       "us_1",
+       "3.8 mm",
+       "0.5 mm",
+       "-10.6 mm"
+      ]
+     ],
+     "to": [
+      [
+       "board_main",
+       "70 mm",
+       "9.6 mm",
+       "52.5 mm"
+      ],
+      [
+       "board_main",
+       "69 mm",
+       "9.6 mm",
+       "22 mm"
+      ],
+      [
+       "board_main",
+       "92 mm",
+       "9.6 mm",
+       "22 mm"
+      ],
+      [
+       "board_main",
+       "70 mm",
+       "9.6 mm",
+       "49.5 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#e8e8e8",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "92 mm",
+      "9.6 mm",
+      "18 mm"
+     ],
+     "to": [
+      "board_main",
+      "21.26 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ]
+    },
+    {
+     "color": [
+      "#f07b1a",
+      "#2f6fd0",
+      "#e8e8e8",
+      "#222222"
+     ],
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "via": [
+      [
+       "200 mm",
+       "510 mm",
+       "734 mm"
+      ],
+      [
+       "200 mm",
+       "510 mm",
+       "764 mm"
+      ]
+     ],
+     "from": [
+      [
+       "us_2",
+       "-3.8 mm",
+       "0.5 mm",
+       "-10.6 mm"
+      ],
+      [
+       "us_2",
+       "3.8 mm",
+       "0.5 mm",
+       "-10.6 mm"
+      ]
+     ],
+     "to": [
+      [
+       "board_main",
+       "74 mm",
+       "9.6 mm",
+       "52.5 mm"
+      ],
+      [
+       "board_main",
+       "69 mm",
+       "9.6 mm",
+       "22 mm"
+      ],
+      [
+       "board_main",
+       "102 mm",
+       "9.6 mm",
+       "22 mm"
+      ],
+      [
+       "board_main",
+       "74 mm",
+       "9.6 mm",
+       "49.5 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#e8e8e8",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "102 mm",
+      "9.6 mm",
+      "18 mm"
+     ],
+     "to": [
+      "board_main",
+      "23.8 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ]
+    },
+    {
+     "color": [
+      "#f07b1a",
+      "#2a9d4a",
+      "#e8e8e8",
+      "#222222"
+     ],
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "via": [
+      [
+       "51 mm",
+       "405 mm",
+       "1605 mm"
+      ],
+      [
+       "51 mm",
+       "452 mm",
+       "1605 mm"
+      ]
+     ],
+     "from": [
+      [
+       "us_3",
+       "-3.8 mm",
+       "0.5 mm",
+       "-10.6 mm"
+      ],
+      [
+       "us_3",
+       "3.8 mm",
+       "0.5 mm",
+       "-10.6 mm"
+      ]
+     ],
+     "to": [
+      [
+       "board_main",
+       "78 mm",
+       "9.6 mm",
+       "52.5 mm"
+      ],
+      [
+       "board_main",
+       "28.88 mm",
+       "20.2 mm",
+       "15.5 mm"
+      ],
+      [
+       "board_main",
+       "112 mm",
+       "9.6 mm",
+       "22 mm"
+      ],
+      [
+       "board_main",
+       "78 mm",
+       "9.6 mm",
+       "49.5 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#e8e8e8",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "112 mm",
+      "9.6 mm",
+      "18 mm"
+     ],
+     "to": [
+      "board_main",
+      "16.18 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ]
+    },
+    {
+     "color": [
+      "#f07b1a",
+      "#2f6fd0",
+      "#e8e8e8",
+      "#222222"
+     ],
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      [
+       "us_4",
+       "-3.8 mm",
+       "0.5 mm",
+       "-10.6 mm"
+      ],
+      [
+       "us_4",
+       "3.8 mm",
+       "0.5 mm",
+       "-10.6 mm"
+      ]
+     ],
+     "to": [
+      [
+       "board_main",
+       "82 mm",
+       "9.6 mm",
+       "52.5 mm"
+      ],
+      [
+       "board_main",
+       "69 mm",
+       "9.6 mm",
+       "22 mm"
+      ],
+      [
+       "board_main",
+       "122 mm",
+       "9.6 mm",
+       "22 mm"
+      ],
+      [
+       "board_main",
+       "82 mm",
+       "9.6 mm",
+       "49.5 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#e8e8e8",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "122 mm",
+      "9.6 mm",
+      "18 mm"
+     ],
+     "to": [
+      "board_main",
+      "18.72 mm",
+      "20.2 mm",
+      "38.5 mm"
+     ]
+    },
+    {
+     "color": "#2f6fd0",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "69 mm",
+      "9.6 mm",
+      "18 mm"
+     ],
+     "to": [
+      "board_main",
+      "31.42 mm",
+      "20.2 mm",
+      "15.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "وصّل حساس المعادن",
+   "note": "بني على 12 فولت (الطرف 3)، وأزرق على السالب (الطرف 10).\nالأسود ممكن يطلع 12 فولت، فميروحش للـ ESP32 مباشرة.\nمن الطرف 4 مقاومة 1k لرجل 1 في PC817، والأسود على رجل 2.\nرجل 4 على 23 ومعاها 10k لـ 3.3، ورجل 3 على السالب. معدن = إشارة واطية.\nسيب لفة سلك تكفي 75° كل ناحية، ولف المهد بإيدك: السلك ميتشدش.",
+   "wires": [
+    {
+     "color": "#8a5a34",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      "cradle.sensor",
+      "2 mm",
+      0,
+      "55 mm"
+     ],
+     "to": [
+      "term",
+      "92.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "via": [
+      [
+       "51 mm",
+       "405 mm",
+       "1605 mm"
+      ],
+      [
+       "51 mm",
+       "452 mm",
+       "1605 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#2f6fd0",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      "cradle.sensor",
+      "-2 mm",
+      0,
+      "55 mm"
+     ],
+     "to": [
+      "term",
+      "26.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "via": [
+      [
+       "51 mm",
+       "405 mm",
+       "1605 mm"
+      ],
+      [
+       "51 mm",
+       "452 mm",
+       "1605 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "cradle.sensor",
+      0,
+      "2 mm",
+      "55 mm"
+     ],
+     "to": [
+      "board_main",
+      "80 mm",
+      "9.6 mm",
+      "22 mm"
+     ],
+     "via": [
+      [
+       "51 mm",
+       "405 mm",
+       "1605 mm"
+      ],
+      [
+       "51 mm",
+       "452 mm",
+       "1605 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#d62828",
+     "d": "1.4 mm",
+     "ends": [
+      "screw",
+      "plug"
+     ],
+     "from": [
+      "term",
+      "86.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "board_main",
+      "77 mm",
+      "9.6 mm",
+      "22 mm"
+     ]
+    },
+    {
+     "color": "#2a9d4a",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "80 mm",
+      "9.6 mm",
+      "33 mm"
+     ],
+     "to": [
+      "board_main",
+      "13.64 mm",
+      "20.2 mm",
+      "15.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "وصّل الكاميرا والإضاءة",
+   "note": "الكاميرا بورد لوحده: 5 فولت من الطرف 6، وسالب من الطرف 11.\nرجل 5 في الـ ESP32 لـ RX الكاميرا (47)، ورجل 15 من TX الكاميرا (21). مقاومة 1k على كل سلك.\nأرقام 21 و47 راجعها على البورد بتاعك.\nالموسفت مفتاح: رجل 2 تأمره، وهو يوصّل 12 فولت للشريطين.\nاختار موديول بيفتح على 3.3 فولت.",
+   "wires": [
+    {
+     "color": "#f07b1a",
+     "d": "1.8 mm",
+     "ends": [
+      "screw",
+      "attached"
+     ],
+     "from": [
+      "term",
+      "62.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "cam_1",
+      "-20.3 mm",
+      "-9 mm",
+      "-2.5 mm"
+     ],
+     "via": [
+      [
+       "-201 mm",
+       "237 mm",
+       "1695 mm"
+      ],
+      [
+       "-201 mm",
+       "237 mm",
+       "1615 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "1.8 mm",
+     "ends": [
+      "screw",
+      "attached"
+     ],
+     "from": [
+      "term",
+      "16.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "cam_1",
+      "-20.3 mm",
+      "-3 mm",
+      "-2.5 mm"
+     ],
+     "via": [
+      [
+       "-199 mm",
+       "237 mm",
+       "1695 mm"
+      ],
+      [
+       "-199 mm",
+       "237 mm",
+       "1615 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#2a9d4a",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "board_main",
+      "33.96 mm",
+      "20.2 mm",
+      "15.5 mm"
+     ],
+     "to": [
+      "cam_1",
+      "-20.3 mm",
+      "3 mm",
+      "-2.5 mm"
+     ],
+     "via": [
+      [
+       "-201 mm",
+       "239 mm",
+       "1695 mm"
+      ],
+      [
+       "-201 mm",
+       "239 mm",
+       "1615 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#e8e8e8",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "attached"
+     ],
+     "from": [
+      "board_main",
+      "49.2 mm",
+      "20.2 mm",
+      "15.5 mm"
+     ],
+     "to": [
+      "cam_1",
+      "-20.3 mm",
+      "9 mm",
+      "-2.5 mm"
+     ],
+     "via": [
+      [
+       "-199 mm",
+       "239 mm",
+       "1695 mm"
+      ],
+      [
+       "-199 mm",
+       "239 mm",
+       "1615 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#d62828",
+     "d": "1.8 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "term",
+      "82.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "mosfet",
+      "6 mm",
+      "12.4 mm",
+      "18 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "1.8 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "term",
+      "36.5 mm",
+      "16.4 mm",
+      "6 mm"
+     ],
+     "to": [
+      "mosfet",
+      "6 mm",
+      "12.4 mm",
+      "6 mm"
+     ]
+    },
+    {
+     "color": "#f2c21b",
+     "d": "1.4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board_main",
+      "46.66 mm",
+      "20.2 mm",
+      "15.5 mm"
+     ],
+     "to": [
+      "mosfet",
+      "31 mm",
+      "2.6 mm",
+      "18 mm"
+     ]
+    },
+    {
+     "color": "#d62828",
+     "d": "1.8 mm",
+     "ends": [
+      "screw",
+      "attached"
+     ],
+     "from": [
+      "mosfet",
+      "6 mm",
+      "12.4 mm",
+      "14 mm"
+     ],
+     "to": [
+      "led_1",
+      "3 mm",
+      "300.4 mm",
+      "-1.5 mm"
+     ],
+     "via": [
+      [
+       "50 mm",
+       "452 mm",
+       "1602 mm"
+      ],
+      [
+       "50 mm",
+       "436 mm",
+       "1602 mm"
+      ],
+      [
+       "50 mm",
+       "425 mm",
+       "1602 mm"
+      ],
+      [
+       "50 mm",
+       "412 mm",
+       "1602 mm"
+      ],
+      [
+       "50 mm",
+       "396 mm",
+       "1602 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "1.8 mm",
+     "ends": [
+      "screw",
+      "attached"
+     ],
+     "from": [
+      "mosfet",
+      "6 mm",
+      "12.4 mm",
+      "10 mm"
+     ],
+     "to": [
+      "led_1",
+      "7 mm",
+      "300.4 mm",
+      "-1.5 mm"
+     ],
+     "via": [
+      [
+       "52 mm",
+       "452 mm",
+       "1602 mm"
+      ],
+      [
+       "52 mm",
+       "436 mm",
+       "1602 mm"
+      ],
+      [
+       "52 mm",
+       "425 mm",
+       "1602 mm"
+      ],
+      [
+       "52 mm",
+       "412 mm",
+       "1602 mm"
+      ],
+      [
+       "52 mm",
+       "396 mm",
+       "1602 mm"
+      ]
+     ]
+    },
+    {
+     "color": "#d62828",
+     "d": "1.8 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "led_1",
+      "3 mm",
+      "300.4 mm",
+      "-1.5 mm"
+     ],
+     "to": [
+      "led_2",
+      "3 mm",
+      "300.4 mm",
+      "-1.5 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "1.8 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "led_1",
+      "7 mm",
+      "300.4 mm",
+      "-1.5 mm"
+     ],
+     "to": [
+      "led_2",
+      "7 mm",
+      "300.4 mm",
+      "-1.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "وصّل الشاشة لو هتركّبها",
+   "note": "الشاشة على 5 فولت، والـ ESP32 على 3.3. حط محول مستوى I2C بينهم.\nSDA على 21، وSCL على 22 من ناحية الـ 3.3.\nمن غير شاشة: سيب 21 و22 فاضيين.",
+   "show": [
+    "lcd"
+   ]
+  },
+  {
+   "title": "راجع كل سلك والكهربا مفصولة",
+   "note": "بالأفوميتر، والبطارية واللوح مفصولين.\nبين + و- في 12 فولت وفي 5 فولت: ميصفّرش.\nكل سالب مع الطرف 7: يصفّر. زرار الطوارئ: مضغوط يفصل بين F2 والطرف 1.\nشد كل سلك بإيدك. وخلّي كهربائي يراجع المخطط قبل أي فولت.",
+   "show": [
+    "term",
+    "fuse_box",
+    "estop"
+   ]
+  },
+  {
+   "title": "وصّل البطارية بالمنظم",
+   "note": "شغل كهربائي. متعملش الخطوة دي بالبطارية الحالية قبل ما تتأكد منها.\nالمفتاح مفصول. الموجب: بطارية، فيوز 30 أمبير، مفتاح، BAT+. السالب: على BAT-. سلك 6 مم².\nلازم الفيوز على أقل من 100 مم من القطب. مكانه المرسوم أبعد من كده: قرّبه قبل التوصيل.\nركّب الفيوز آخر حاجة. وصّل المفتاح، واظبط المنظم على فولت الشحن في داتا شيت البطارية.\nقيس قطبية LOAD قبل ما تركّب فيوزات الفروع.",
+   "wires": [
+    {
+     "color": "#d62828",
+     "d": "5 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "battery",
+      "{battery.length - 28 mm}",
+      "{battery.width - 28 mm}",
+      "{battery.height + 14.4 mm}"
+     ],
+     "to": [
+      "fuse_main",
+      "10 mm",
+      "20.4 mm",
+      "38 mm"
+     ]
+    },
+    {
+     "color": "#d62828",
+     "d": "5 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "fuse_main",
+      "36 mm",
+      "20.4 mm",
+      "38 mm"
+     ],
+     "to": [
+      "isolator",
+      "22 mm",
+      "30 mm",
+      "-32.5 mm"
+     ]
+    },
+    {
+     "color": "#d62828",
+     "d": "5 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "isolator",
+      "-22 mm",
+      "30 mm",
+      "-32.5 mm"
+     ],
+     "to": [
+      "charger",
+      "96 mm",
+      "35.4 mm",
+      "8 mm"
+     ]
+    },
+    {
+     "color": "#222222",
+     "d": "5 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "battery",
+      "28 mm",
+      "{battery.width - 28 mm}",
+      "{battery.height + 14.4 mm}"
+     ],
+     "to": [
+      "charger",
+      "74 mm",
+      "35.4 mm",
+      "8 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "وصّل اللوح الشمسي في الآخر",
+   "note": "اللوح متغطي. موجب اللوح على فيوز 15 أمبير في حامل على السلك، وبعده PV+. السالب على PV-. سلك 4 مم².\nحامل MIDI مينفعش للـ 15: أصغر MIDI حوالي 30 أمبير.\nدخول السلك محتاج خرم وجلاند في الجنب اليمين من ورا، تحت السقف. الخرم ده مش مرسوم في الموديل، والحركة بتوري السلك داخل من الضهر.\nالسلك ينزل تحت الجلاند وبعدين يطلع، عشان المية متدخلش.\nوقت الفصل اعكس: اللوح الأول، وبعده مفتاح البطارية.",
+   "wires": [
+    {
+     "color": [
+      "#d62828",
+      "#222222"
+     ],
+     "d": "4.4 mm",
+     "ends": [
+      "attached",
+      "screw"
+     ],
+     "from": [
+      "canopy.panel_glass",
+      "450 mm",
+      0,
+      "-0.5 mm"
+     ],
+     "to": [
+      [
+       "charger",
+       "140 mm",
+       "35.4 mm",
+       "8 mm"
+      ],
+      [
+       "charger",
+       "118 mm",
+       "35.4 mm",
+       "8 mm"
+      ]
+     ],
+     "via": [
+      [
+       "400 mm",
+       "880 mm",
+       "1970 mm"
+      ],
+      [
+       "400 mm",
+       "880 mm",
+       "1820 mm"
+      ],
+      [
+       "400 mm",
+       "760 mm",
+       "1790 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "اظبط الدرايفرات وجرّب بالترتيب",
+   "note": "اقرا التيار المكتوب على كل موتور. Vref = التيار ÷ 2، وابدأ من 0.5 فولت (1 أمبير).\nفوق حوالي 1.5 أمبير محتاج تبريد أكتر. والقلاب محتاج أغلب عزمه مع الإزازة المليانة.\nجرّب والسير مفكوك: كل موتور لوحده، وبعدها الاتنين مع بعض في نفس الاتجاه.\nوبعدها: سويتشات، حساسات، إضاءة، كاميرا. واحدة واحدة.",
+   "show": [
+    "drv_1",
+    "drv_2",
+    "drv_3"
+   ]
+  },
+  {
+   "title": "قفّل الضهر من تحت",
+   "note": "المرينتين من جوه الأول.\n8 مسامير من غير غرا.",
+   "moves": [
+    {
+     "add": [
+      "cl_back_l",
+      "cl_back_r"
+     ],
+     "on": "rear_lo",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": "rear_lo",
+     "on": "cl_rear_l",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "screw7",
+      "screw8",
+      "screw9",
+      "screw10",
+      "screw17",
+      "screw18",
+      "screw19",
+      "screw20"
+     ],
+     "on": "rear_lo",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "جهّز باب الصيانة",
+   "note": "المرينتين بيمنعوا الباب الرفيع يتني.\nالمفصلات بمسامير M4×16 وصامولة، مش مسمار خشب.\nأسطوانة القفل من بره، والكامة بتتربط من جوه.",
+   "moves": [
+    {
+     "add": [
+      "stiff_a",
+      "stiff_b"
+     ],
+     "on": "rear_up",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless",
+     "glue": true
+    },
+    {
+     "add": [
+      "handle_b",
+      "rear_leaf_a",
+      "rear_leaf_b",
+      "rear_leaf_c"
+     ],
+     "on": "rear_up",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": [
+      "cam_lock_a",
+      "cam_lock_b"
+     ],
+     "on": "rear_up",
+     "from": "-y",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "علّق باب الصيانة",
+   "note": "المفصلات في حرف الجنب.\nاتأكد إن كامة القفل بتمسك ورا المرينة، والسويتش بيتك.",
+   "moves": [
+    {
+     "add": [
+      "rear_hinge_a",
+      "rear_hinge_b",
+      "rear_hinge_c"
+     ],
+     "on": "side_l",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    },
+    {
+     "add": "rear_up",
+     "on": "rear_hinge_a",
+     "from": "+y",
+     "by": "screw",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "title": "الزق الاستيكرات",
+   "note": "السطح ناشف ونضيف. ابدأ من النص لبره.\nالبلاستيك شمال والميتال يمين.",
+   "moves": [
+    {
+     "add": "label_l",
+     "on": "door_l",
+     "from": "-y"
+    },
+    {
+     "add": "label_r",
+     "on": "door_r",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "port_ring",
+      "wordmark",
+      "pulse"
+     ],
+     "on": "front_panel",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "جرّبه قبل ما حد يستعمله",
+   "note": "هز الكشك بإيدك: ميتحركش من الحيطة.\nزرار الطوارئ لازم يوقّف المواتير.\n20 قزازة و20 علبة، واحدة واحدة، وراجع كل واحدة نزلت فين.\nبعد شهر، راجع شد مسامير اللوح والمظلة: الخشب بينكمش."
+  }
+ ],
+ "flexible": [
+  "canopy.panel_bolt1",
+  "canopy.panel_bolt2",
+  "canopy.panel_bolt3",
+  "canopy.panel_bolt4"
+ ]
+}

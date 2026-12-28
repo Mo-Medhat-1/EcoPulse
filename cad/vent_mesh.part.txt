@@ -1,0 +1,14 @@
+partdown 3
+part "سلك ناموس ستانلس لفتحات التهوية" {
+  // rough: عيون السلك الحقيقية أضيق بكتير: 1.5 مم أو أقل
+  material "304 stainless"
+  color "#8f979d"
+  bought
+  designation "Stainless insect mesh, 270 x 46 mm"
+
+
+  sketch plan on xz { outline = rect(270 mm, 46 mm) - repeat(rect(4.6 mm, 4.6 mm), at: grid(center: [-120 mm, 0], count: [5, 5], step: [5.6 mm, 5.6 mm])) - repeat(rect(4.6 mm, 4.6 mm), at: grid(center: [-60 mm, 0], count: [5, 5], step: [5.6 mm, 5.6 mm])) - repeat(rect(4.6 mm, 4.6 mm), at: grid(center: [0, 0], count: [5, 5], step: [5.6 mm, 5.6 mm])) - repeat(rect(4.6 mm, 4.6 mm), at: grid(center: [60 mm, 0], count: [5, 5], step: [5.6 mm, 5.6 mm])) - repeat(rect(4.6 mm, 4.6 mm), at: grid(center: [120 mm, 0], count: [5, 5], step: [5.6 mm, 5.6 mm])) }
+  mesh = extrude(plan, 0.8 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

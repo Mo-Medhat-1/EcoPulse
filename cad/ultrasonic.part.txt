@@ -1,0 +1,19 @@
+partdown 3
+part "حساس موجات صوتية HC-SR04" {
+  mass 9 g
+  color "#2a78c2"
+  bought
+  designation "HC-SR04"
+
+
+  sketch board_plan on xz(-1.6 mm) { outline = rect(45 mm, 20 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch eyes_plan on board.front { eyes = repeat(circle(d: 16 mm), at: [[-13 mm, 0], [13 mm, 0]]) }
+  eyes = extrude(eyes_plan, 12 mm)
+  color eyes "#c5ccd2"
+  sketch mesh_plan on eyes.end { mesh = repeat(circle(d: 12.5 mm), at: [[-13 mm, 0], [13 mm, 0]]) }
+  mesh = cut(mesh_plan, depth: 1 mm)
+  color mesh.floor "#3a3f44"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

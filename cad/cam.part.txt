@@ -1,0 +1,16 @@
+partdown 3
+part "كامة السويتشات" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#d9a33c"
+  made by saw then drill then coat
+  or made by laser then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param lobe = 28.4 mm "نصف قطر اللسان"
+
+  // طرف اللسان على دايرة مركزها العمود، فبيعدّي على البكرة من غير ما يزنق
+  sketch cam_plan on xz(-7 mm) { outline = circle(d: 16 mm) + (rect(8 mm, lobe + 4 mm, center: [0, lobe / 2]) & circle(r: lobe)) }
+  cam = extrude(cam_plan, 7 mm)
+  bore = hole(cam.front, at: [0, 0], d: 8 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

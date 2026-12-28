@@ -1,0 +1,9 @@
+{
+  "name": "ESP32-S3-CAM (fake)",
+  "author": "EcoPulse",
+  "pins": ["VCC", "GND", "RX", "TX"],
+  "controls": [
+    { "id": "sees", "label": "Sees: 0 unknown, 1 plastic, 2 metal, 3 no answer", "type": "range", "min": 0, "max": 3, "step": 1 },
+    { "id": "confidence", "label": "Confidence %", "type": "range", "min": 0, "max": 100, "step": 1 }
+  ]
+}

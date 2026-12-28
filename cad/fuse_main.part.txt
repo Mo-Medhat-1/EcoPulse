@@ -1,0 +1,16 @@
+partdown 3
+part "فيوزات رئيسية" {
+  mass 90 g
+  color "#2a2d30"
+  bought
+  designation "MIDI fuse holder with cover, 30 A fuse"
+
+
+  sketch base_plan on xz { outline = rect(80 mm, 40 mm, center: [40 mm, 20 mm], corner: 3 mm) }
+  base = extrude(base_plan, 10 mm, down: true)
+  sketch covers_plan on base.back { covers = rect(56 mm, 34 mm, center: [-40 mm, 20 mm], corner: 3 mm) }
+  covers = extrude(covers_plan, 20 mm)
+  color covers.sides "#c94a2e"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

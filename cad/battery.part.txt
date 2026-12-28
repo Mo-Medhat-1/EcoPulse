@@ -1,0 +1,22 @@
+partdown 3
+part "بطارية 12.8 فولت" {
+  // rough: الوزن والسعة الحقيقية محتاجين يتقاسوا، وشكل الأقطاب تقريبي
+  mass 2 kg
+  color "#27406f"
+  bought
+  designation "12.8 V LiFePO4, 190 x 150 x 100 mm"
+
+  param length = 190 mm "الطول"
+  param width = 150 mm "العمق"
+  param height = 100 mm "الارتفاع"
+
+  sketch case_plan on xy { outline = rect(length, width, center: [length / 2, width / 2], corner: 6 mm) }
+  case = extrude(case_plan, height)
+  soft = fillet(edges(case.top, case.sides), 3 mm)
+  sketch posts_plan on case.top { posts = repeat(circle(d: 14 mm), at: [[28 mm, width - 28 mm], [length - 28 mm, width - 28 mm]]) }
+  posts = extrude(posts_plan, 14 mm)
+  color posts.sides "#c9a24a"
+  studs = hole(posts.top, at: [[28 mm, width - 28 mm], [length - 28 mm, width - 28 mm]], thread: "M8", depth: 12 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

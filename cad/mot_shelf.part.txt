@@ -1,0 +1,23 @@
+partdown 3
+part "A21 رف موتورين القلاب" {
+  // why: الرف مش متغرّي: لازم يتحرك 5 مم فوق وتحت عشان السير يتشد
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 220 mm "العرض"
+  param depth = 105 mm "العمق"
+  param thick = 18 mm "التخانة"
+
+  sketch plan on xy { outline = rect(width, depth, center: [width / 2, depth / 2]) }
+  board = extrude(plan, thick)
+  // مسامير حاملين الموتورين
+  bracket_holes = hole(board.top, at: [[width / 2 - 50.5 mm, 64 mm], [width / 2 - 19.5 mm, 64 mm], [width / 2 + 19.5 mm, 64 mm], [width / 2 + 50.5 mm, 64 mm]], d: 4.5 mm)
+  // زاويتين الصلب اللي شايلين الرف
+  angle_holes = hole(board.top, at: [[width / 2 - 90 mm, 25 mm], [width / 2 + 90 mm, 25 mm]], d: 9 mm)
+  // مسمار شد السير: بيسحب الرف لتحت ناحية أرضية الميكانيزم
+  draw_hole = hole(board.top, at: [width / 2, 60 mm], d: 7 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

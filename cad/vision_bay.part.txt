@@ -1,0 +1,16 @@
+partdown 3
+part "مكان محجوز لكمبيوتر الرؤية" {
+  // rough: لسه مفيش كمبيوتر رؤية متأكد: ده حيّز محجوز بس
+  material "Acrylic" (density: 1190 kg/m3)
+  color "#9fd3e6"
+  bought
+  designation "Vision computer bay, 100 x 80 x 35 mm"
+
+
+  sketch tray_plan on xz { outline = rect(100 mm, 80 mm, center: [50 mm, 40 mm], corner: 4 mm) }
+  tray = extrude(tray_plan, 35 mm, down: true)
+  sketch pocket_plan on tray.back { pocket = rect(92 mm, 72 mm, center: [-50 mm, 40 mm], corner: 2 mm) }
+  pocket = cut(pocket_plan, depth: 31 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

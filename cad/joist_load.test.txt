@@ -1,0 +1,55 @@
+{
+ "title": "مرينة السقف",
+ "format": "5.160",
+ "target": 1.5,
+ "maxDeflection": "10 mm",
+ "body": "joist_b",
+ "inputs": [
+  "joist_b.ysize"
+ ],
+ "partMaterial": "Pine",
+ "madeFor": {
+  "loads": "source=d1oen58w2166136261;axis=z;parts=067zc,2,0 08ohh,26,0 0j2k0,1,0 22u82,1,0 2exv5,3,0 2fvqe,1,0 2oasv,5,0 2zv4u,1,0 3m2r3,4,0 3q873,1,0 3r31i,2,0 3tmh2,2,0 4oqnp,1,0 4pku6,2,0 4wbxa,4,0 4xqu2,8,0 59yiy,1,0 5dx7x,1,0 5osmp,1,0 5r2ta,1,0 5vu6k,1,0 5yxzv,2,0 640zf,1,0 68bev,1,0 725yo,1,0 7ermj,1,0 7hjmv,1,0 7w25x,1,0 8uunu,3,0 9wv89,2,0 9yp0n,1,0 aitkd,2,0 akmux,1,0 an0cl,1,0 axpw0,1,0 b0qug,1,1 b4b8w,1,0 bd1yz,1,0 bowgw,5,0 bygb9,2,0 c78d5,1,0 cah0x,1,0 cuslx,20,0 d6kw1,1,0 dfs3t,1,0 e4c2i,3,0 e54q0,1,0 e5l7j,3,0 ejkir,1,0 eyp0d,3,0 ez4kk,1,0 feow3,1,0 fh292,4,0 fhec9,2,0 fnzsq,3,0 glvxh,1,0 h805m,1,0 h9kco,1,0 i766h,1,0 iqyht,2,0 j85w3,1,0 j9du6,1,1 k0cau,2,0 liowm,1,0 mzuct,1,0 ncrn1,1,0 nkvge,1,0 o8f17,32,1 oflc1,1,0 p3z5l,1,0 pdnpq,2,0 pq9vo,1,0 rbbg4,1,0 rs0rc,1,0 sk743,1,0 stak5,1,0 t2ppw,1,0 t3b50,2,0 tp2r7,1,0 v3r3h,2,0 w3ryk,1,0 wj1p6,1,0 wrbm8,2,0 x6xov,1,0 xl76m,3,0 xxdix,1,0 y8171,2,0 yn7b3,3,0 ynpl1,1,0 ynqqh,1,0 z6w76,1,0 zbe9s,1,0 zibfs,1,0 zkyw9,2,0;b0qug:contact=0,776,0,0 0,50,0,50 0,30,0,30;j9du6:contact=0,776,0,776 0,50,50,50 0,30,0,30;o8f17:contact=0,776,776,776 0,50,10,50 0,30,0,30;b0qug:material=Water-resistant plywood;o8f17:material=Pine;joist_b.ysize @ joist_b.ysize:mm1:776 @ joist_b.ysize=776;j9du6:layout=790000,0,392,53,15,776,50,30;#=1wlivd9",
+  "touches": "0=1;0:b0qug=1;1=0.87;1:o8f17=0.87;2=1;2:j9du6=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=2972853586;yield=30",
+  "answer": "source=d1oen58w2166136261;axis=z;solid=3782754023;strength=2648134751;up=[0,1,0];asked=2206740858;seconds=1",
+  "edges": "tykuj3=x 388~388 0~776 middle min:0 max:776,y 50~50 50~50 near min:50 min:50,z 15~15 0~30 middle min:0 max:30"
+ },
+ "partBox": [
+  [0,0,0],
+  [776,50,30]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "allowances": [
+  {
+   "name": "عقد الخشب",
+   "strength": 0.7,
+   "stiffness": 0.85
+  }
+ ],
+ "clamps": [
+  {
+   "name": "مسامير الواجهة",
+   "faces": [
+    "board flat [-1,0,0] from [0,0,0] to [0,50,30] 0t7z-lpm3-100-@zjmc"
+   ]
+  },
+  {
+   "name": "مرينة ورا",
+   "faces": [
+    "board flat [1,0,0] from [776,0,0] to [776,50,30] 0t7z-lpm3-100-@uqsl"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "ضغط الركبة",
+   "faces": [
+    "board flat [0,1,0] from [0,50,0] to [776,50,30] 0t7z-lpm3-100-@wwhm"
+   ],
+   "spot": ["388 mm","50 mm","15 mm"],
+   "force": [0,"-1000 N",0]
+  }
+ ]
+}

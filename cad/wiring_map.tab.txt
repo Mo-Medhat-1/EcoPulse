@@ -1,0 +1,164 @@
+{
+ "title": "خريطة التوصيل",
+ "about": "كل قطعة على أنهي رجل",
+ "show": "model",
+ "format": "4.160",
+ "headline": "كل قطعة على أنهي رجل",
+ "note": "الأرقام هي GPIO. الأسلاك نفسها مرسومة في Build it.",
+ "look": "back",
+ "faint": "rest",
+ "hide": [
+  "rear_up",
+  "rear_lo",
+  "canopy.panel_frame",
+  "canopy.panel_glass"
+ ],
+ "rows": [
+  {
+   "name": "المخ ESP32",
+   "parts": [
+    "board_main"
+   ],
+   "color": "blue",
+   "value": "38 رجل",
+   "note": "بيقرا الحساسات ويأمر الدرايفرات. إشاراته 3.3 فولت بس.",
+   "zoom": true
+  },
+  {
+   "name": "القلاب",
+   "parts": [
+    "mot_tilt_a",
+    "mot_tilt_b",
+    "drv_2",
+    "drv_3"
+   ],
+   "color": "orange",
+   "value": "STEP 27، DIR 14",
+   "note": "الموتورين بياخدوا نفس الأمر من نفس الرجلين.",
+   "zoom": true
+  },
+  {
+   "name": "البوابة",
+   "parts": [
+    "mot_shut",
+    "drv_1"
+   ],
+   "color": "red",
+   "value": "STEP 25، DIR 26",
+   "note": "رجل 13 هي EN للتلات درايفرات، ومعاها 10k لـ 3.3 فولت.",
+   "zoom": true
+  },
+  {
+   "name": "سويتشات البوابة",
+   "parts": [
+    "sw_closed",
+    "sw_open"
+   ],
+   "color": "yellow",
+   "value": "32 و33",
+   "note": "32 مقفولة و33 مفتوحة. تلامس NO على السالب.",
+   "zoom": true
+  },
+  {
+   "name": "سويتشات القلاب",
+   "parts": [
+    "sw_home",
+    "sw_l",
+    "sw_r"
+   ],
+   "color": "purple",
+   "value": "4 و16",
+   "note": "4 للنص. 16 للنهايتين NC ورا بعض: سلك مقطوع يوقّف.",
+   "zoom": true
+  },
+  {
+   "name": "الأبواب",
+   "parts": [
+    "sw_door_l",
+    "sw_door_r",
+    "sw_door_b"
+   ],
+   "color": "gray",
+   "value": "17",
+   "note": "التلاتة ورا بعض. أي باب مفتوح يوقّف المواتير بالبرنامج.",
+   "zoom": true
+  },
+  {
+   "name": "المسافة",
+   "parts": [
+    "us_1",
+    "us_2",
+    "us_3",
+    "us_4"
+   ],
+   "color": "green",
+   "value": "34 35 36 39",
+   "note": "TRIG على 18، وللقطعة على 19. كل ECHO على 1k و2k.",
+   "zoom": true
+  },
+  {
+   "name": "حساس المعادن",
+   "parts": [
+    "cradle.sensor"
+   ],
+   "color": "#d0337a",
+   "value": "23",
+   "note": "شغال 12 فولت، وإشارته بتعدي على PC817.",
+   "zoom": true
+  },
+  {
+   "name": "الكاميرا",
+   "parts": [
+    "cam_1"
+   ],
+   "color": "#17a2b8",
+   "value": "TX 5، RX 15",
+   "note": "بورد ESP32-S3-CAM لوحده. رجله 47 و21 لازم تتراجع على البورد.",
+   "zoom": true
+  },
+  {
+   "name": "الإضاءة",
+   "parts": [
+    "led_1",
+    "led_2",
+    "mosfet"
+   ],
+   "color": "#e0a800",
+   "value": "2",
+   "note": "الموسفت بيفتح 12 فولت للشريطين.",
+   "zoom": true
+  },
+  {
+   "name": "الشاشة، اختياري",
+   "parts": [
+    "lcd"
+   ],
+   "color": "#8d6e63",
+   "value": "21 و22",
+   "note": "محتاجة محول مستوى من 5 لـ 3.3 فولت.",
+   "zoom": true
+  },
+  {
+   "name": "خط 12 فولت",
+   "parts": [
+    "charger",
+    "fuse_box",
+    "term"
+   ],
+   "color": "#6c757d",
+   "value": "LOAD",
+   "note": "من LOAD لعلبة الفيوزات للروزتة. السالب كله على الأطراف 7 لـ 12.",
+   "zoom": true
+  },
+  {
+   "name": "الطوارئ",
+   "parts": [
+    "estop"
+   ],
+   "color": "#b71c1c",
+   "value": "فرع F2",
+   "note": "بيفصل كهربة المواتير نفسها. البطارية بتفضل واصلة.",
+   "zoom": true
+  }
+ ]
+}

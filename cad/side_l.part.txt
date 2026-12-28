@@ -1,0 +1,23 @@
+partdown 3
+part "A1 جنب أيسر (ناحية الحيطة)" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param height = 1880 mm "الارتفاع"
+  param depth = 820 mm "العمق"
+  param thick = 18 mm "التخانة"
+  param foot = 650 mm "زاوية الأرض: Y"
+
+  sketch plan on yz { outline = rect(depth, height, center: [depth / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // ثقوب مسامير M8 لقوائم المظلة
+  post_holes = hole(board.right, at: [[60 mm, height - 280 mm], [60 mm, height - 80 mm], [depth - 60 mm, height - 280 mm], [depth - 60 mm, height - 80 mm]], d: 9 mm)
+  // مسمار زاوية الأرض
+  foot_hole = hole(board.right, at: [foot, 20 mm], d: 9 mm)
+  // ثقوب جوايط الحيطة M10 على ارتفاع 1.8 متر
+  wall_holes = hole(board.right, at: [[200 mm, height - 100 mm], [620 mm, height - 100 mm]], d: 13 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

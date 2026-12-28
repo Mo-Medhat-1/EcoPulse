@@ -1,0 +1,17 @@
+partdown 3
+part "جاويط أرض M8" {
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#b4bbc1"
+  bought
+  designation "M8 x 120 stud anchor, zinc"
+
+
+  sketch rod_plan on xy(-100 mm) { rod = circle(d: 8 mm) }
+  rod = extrude(rod_plan, 120 mm)
+  sketch washer_plan on xy(5 mm) { washer = circle(d: 20 mm) }
+  washer = extrude(washer_plan, 2 mm)
+  sketch nut_plan on xy(7 mm) { nut = ngon(6, across: 13 mm) }
+  nut = extrude(nut_plan, 6.5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

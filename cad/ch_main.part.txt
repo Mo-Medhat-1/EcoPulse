@@ -1,0 +1,16 @@
+partdown 3
+part "A15 لوح التقسيم الرئيسي" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param length = 503.2385 mm "الطول"
+  param width = 384 mm "العرض"
+  param thick = 18 mm "التخانة"
+
+  sketch plan on xy { outline = rect(length, width, center: [length / 2, width / 2]) }
+  board = extrude(plan, thick)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

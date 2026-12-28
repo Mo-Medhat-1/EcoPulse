@@ -1,0 +1,29 @@
+partdown 3
+part "برواز اللوح الشمسي 160 وات" {
+  // rough: أماكن خروم التثبيت وشكل القطاع مفترضين، محتاجين قياس
+  mass 3 kg
+  color "#c5ccd2"
+  bought
+  designation "160 W solar panel, 1220 x 680 x 30 mm"
+
+  param length = 1220 mm "الطول"
+  param width = 680 mm "العرض"
+  param height = 30 mm "التخانة"
+  param hole_x = 305 mm "خرم التثبيت: X"
+  param hole_y = 322 mm "خرم التثبيت: Y"
+
+  sketch frame_plan on xy { outline = rect(length, width) }
+  frame_bar = extrude(frame_plan, height)
+  sketch inner_plan on xy { opening = rect(length - 50 mm, width - 50 mm) }
+  opening = cut(inner_plan)
+  // حيّز اللوح الزجاج من فوق، والبرواز مفرّغ من جوه
+  sketch seat_plan on frame_bar.top { recess = rect(length - 24 mm, width - 24 mm) }
+  recess = cut(seat_plan, depth: 3 mm)
+  sketch web_plan on xy(height - 10 mm) { web = rect(length - 3 mm, width - 3 mm) }
+  web = cut(web_plan, depth: height - 12 mm)
+  // خروم التثبيت الأربعة
+  mount_holes = hole(frame_bar.bottom, at: grid(center: [0, 0], count: [2, 2], step: [2 * hole_x, 2 * hole_y]), d: 7 mm, depth: 3 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame centre = place(origin: [0, 0, -55 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "B14 بوابة المدخل" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#2f8f5b"
+  made by saw then drill then coat
+  or made by laser then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param arm = 125 mm "طول الدراع"
+  param thick = 6 mm "التخانة"
+
+  // قرص بيقفل الفتحة ودراع لحد عمود الموتور
+  sketch plan on xz(-thick) {
+    disc = circle(d: 150 mm, center: [0, -arm])
+    stem = rect(40 mm, arm, center: [0, -arm / 2])
+    head = circle(d: 40 mm)
+    outline = disc + stem + head
+  }
+  flap = extrude(plan, thick)
+  shaft_hole = hole(flap.front, at: [0, 0], d: 5.2 mm)
+  hub_holes = hole(flap.front, at: ring(center: [0, 0], d: 24 mm, count: 4, start: 45 deg), d: 3 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

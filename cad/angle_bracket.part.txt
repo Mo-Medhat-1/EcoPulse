@@ -1,0 +1,16 @@
+partdown 3
+part "زاوية صلب 55×55×5" {
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#a2abb2"
+  bought
+  designation "Steel angle 55 x 55 x 5 mm, 36 mm wide"
+
+
+  // بتربط العارضة بالقايم ضد رفع الهوا
+  sketch profile on xz(-18 mm) { outline = path([0, 0], line([55 mm, 0]), line([55 mm, -5 mm]), line([9 mm, -5 mm]), arc([5 mm, -9 mm], radius: 4 mm, way: ccw), line([5 mm, -55 mm]), line([0, -55 mm])) }
+  angle = extrude(profile, 36 mm)
+  beam_hole = hole(angle.top, at: [25 mm, 0], d: 9 mm)
+  post_hole = hole(angle.left, at: [0, -20 mm], d: 9 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

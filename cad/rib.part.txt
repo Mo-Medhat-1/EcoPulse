@@ -1,0 +1,21 @@
+partdown 3
+part "A19 ضلع المهد" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param thick = 18 mm "التخانة"
+  param reach = 72 mm "وصول الدراع تحت الجناح"
+  param seat_z = 19.515 mm "قاع الحرف V فوق المحور"
+
+  // الضلع بيشيل الحرف V ويربطه بالعمود
+  sketch plan on xz(-thick) { outline = polygon([[0, seat_z], [reach, seat_z + reach], [reach + 14 mm, seat_z + reach - 14 mm], [26 mm, -22 mm], [-26 mm, -22 mm], [-reach - 14 mm, seat_z + reach - 14 mm], [-reach, seat_z + reach]]) }
+  rib = extrude(plan, thick)
+  // العمود 8 مم
+  shaft_hole = hole(rib.front, at: [0, 0], d: 8.2 mm)
+  // مسامير الفلانشة
+  hub_holes = hole(rib.front, at: ring(center: [0, 0], d: 24 mm, count: 4, start: 45 deg), d: 3 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

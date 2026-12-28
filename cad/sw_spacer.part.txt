@@ -1,0 +1,19 @@
+partdown 3
+part "مباعد 44 مم بمسمار M4" {
+  material "6061-T6"
+  color "#c5ccd2"
+  bought
+  designation "M4 x 75 screw with 44 mm spacer"
+
+
+  sketch tube_plan on xz(-44 mm) { sleeve = circle(d: 8 mm) }
+  sleeve = extrude(tube_plan, 44 mm)
+  sketch rod_plan on xz(-55 mm) { rod = circle(d: 4 mm) }
+  rod = extrude(rod_plan, 75 mm)
+  sketch head_plan on xz(18 mm) { head = circle(d: 7 mm) }
+  head = extrude(head_plan, 2 mm)
+  sketch nut_plan on xz(-53.2 mm) { nut = ngon(6, across: 7 mm) }
+  nut = extrude(nut_plan, 3.2 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
