@@ -1,0 +1,14 @@
+partdown 3
+part "مجرى كابلات 25×25" {
+  material "PVC" (density: 1380 kg/m3)
+  color "#c9ced1"
+  bought
+  designation "Cable trunking 25 x 25 mm"
+
+  param length = 1080 mm "الطول"
+
+  sketch profile on xy { outline = rect(25 mm, 25 mm, center: [12.5 mm, 12.5 mm]) - rect(22 mm, 22 mm, center: [12.5 mm, 12.5 mm]) }
+  duct = extrude(profile, length)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

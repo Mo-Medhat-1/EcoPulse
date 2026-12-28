@@ -1,0 +1,53 @@
+partdown 3
+assembly "المهد القلّاب" {
+  param ply = 18 mm in 17..18.5 mm "تخانة الأبلكاش الإنشائي"
+  param skin = 6 mm in 5..6 mm "تخانة الأبلكاش الرفيع"
+  param wall_y = 422 mm in 415..440 mm "وش ظهر غرفة التصوير"
+  param vee_leg = 115 mm in 100..118 mm "طول جناح المهد"
+  param vee_rise = 28 mm in 26..32 mm "ارتفاع قاع المهد فوق المحور"
+  param vee_y0 = 62 mm in 58..66 mm "بداية المهد من قدام"
+  param vee_y1 = 412 mm in 405..415 mm "نهاية المهد من ورا"
+
+
+  use shaft = part("shaft.part")
+  use rib_f = part("rib.part", thick: ply, seat_z: vee_rise - 8.485 mm)
+  use rib_m = part("rib_mid.part", thick: ply, seat_z: vee_rise - 8.485 mm)
+  use rib_r = part("rib.part", thick: ply, seat_z: vee_rise - 8.485 mm)
+  use vee_r = part("vee_r.part", length: vee_leg, depth: vee_y1 - vee_y0, thick: skin)
+  use vee_l = part("vee_l.part", length: vee_leg + skin, depth: vee_y1 - vee_y0, thick: skin)
+  use hub_f = part("hub.part")
+  use hub_r = part("hub.part")
+  use pulley = part("pulley60.part")
+  use cam = part("cam.part")
+  use sensor = part("metal_sensor.part")
+  use sensor_f = part("metal_sensor.part")
+  use sensor_r = part("metal_sensor.part")
+
+  frame shaft_at = place(origin: [0, 38 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint shaft_fix = fixed(shaft_at, shaft.seat, same_way: true)
+  frame rib_f_at = place(origin: [0, 70 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint rib_f_fix = fixed(rib_f_at, rib_f.seat, same_way: true)
+  frame rib_m_at = place(origin: [0, 228 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint rib_m_fix = fixed(rib_m_at, rib_m.seat, same_way: true)
+  frame rib_r_at = place(origin: [0, 386 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint rib_r_fix = fixed(rib_r_at, rib_r.seat, same_way: true)
+  frame vee_r_at = place(origin: [4.2426 mm, vee_y0, vee_rise - 4.2426 mm], z: [-0.70710678, 0, 0.70710678], x: [0.70710678, 0, 0.70710678])
+  joint vee_r_fix = fixed(vee_r_at, vee_r.seat, same_way: true)
+  frame vee_l_at = place(origin: [0, vee_y1, vee_rise - 8.4853 mm], z: [0.70710678, 0, 0.70710678], x: [-0.70710678, 0, 0.70710678])
+  joint vee_l_fix = fixed(vee_l_at, vee_l.seat, same_way: true)
+  frame hub_f_at = place(origin: [0, 70 mm, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  joint hub_f_fix = fixed(hub_f_at, hub_f.seat, same_way: true)
+  frame hub_r_at = place(origin: [0, 386 mm + ply, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint hub_r_fix = fixed(hub_r_at, hub_r.seat, same_way: true)
+  frame pulley_at = place(origin: [0, wall_y + ply + 15 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint pulley_fix = fixed(pulley_at, pulley.seat, same_way: true)
+  frame cam_at = place(origin: [0, wall_y + ply + 34.5 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint cam_fix = fixed(cam_at, cam.seat, same_way: true)
+  // تلات حساسات معادن على سطح الجناح من جوه
+  frame sensor_at = place(origin: [24.7487 mm, 260 mm, vee_rise + 24.7487 mm], z: [0.70710678, 0, -0.70710678], x: [0, 1, 0])
+  joint sensor_fix = fixed(sensor_at, sensor.seat, same_way: true)
+  frame sensor_f_at = place(origin: [24.7487 mm, 158 mm, vee_rise + 24.7487 mm], z: [0.70710678, 0, -0.70710678], x: [0, 1, 0])
+  joint sensor_f_fix = fixed(sensor_f_at, sensor_f.seat, same_way: true)
+  frame sensor_r_at = place(origin: [24.7487 mm, 352 mm, vee_rise + 24.7487 mm], z: [0.70710678, 0, -0.70710678], x: [0, 1, 0])
+  joint sensor_r_fix = fixed(sensor_r_at, sensor_r.seat, same_way: true)
+}

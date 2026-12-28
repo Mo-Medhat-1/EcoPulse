@@ -1,0 +1,213 @@
+{
+ "title": "Simulate wind",
+ "about": "هبّة هوا على اللوح والجسم",
+ "show": "model",
+ "format": "4.160",
+ "headline": "شد كل جاويط {pull as force (N)}",
+ "note": "من حل هوا رقمي مبسّط لكشك جنب حيطة. الأرقام تقديرية، وما بتثبتش إن التثبيت كفاية.",
+ "look": [
+  0.7,
+  0.75,
+  0.6
+ ],
+ "let": {
+  "q": "(wind / 100 km/h)^2",
+  "weight": "all.mass * gravity",
+  "net_f": "max(0, TipF(dir) * q - weight * (all.y - side_l.ymin), TipR(dir) * q - weight * (side_l.ymax - all.y))",
+  "net_s": "max(0, TipS(dir) * q - weight * (side_r.xmax - all.x))",
+  "tie_z": "wall_tie1.z",
+  "pull": "net_f / tie_z * (wall_spacer1.xmin * -1) / abs(wall_tie2.y - wall_tie1.y) + net_s / tie_z / 2",
+  "shear": "net_f / tie_z / 2",
+  "ratio_f": "max(TipF(dir) / (weight * (all.y - side_l.ymin)), TipR(dir) / (weight * (side_l.ymax - all.y)))",
+  "tipv": "100 km/h / sqrt(ratio_f)",
+  "ux": "if(dir < 1.5, 0, if(dir < 3.5, -0.7071, 0))",
+  "uy": "if(dir < 1.5, 1, if(dir < 2.5, 0.7071, if(dir < 3.5, -0.7071, -1)))"
+ },
+ "rows": [
+  {
+   "name": "سرعة الهبّة",
+   "slider": "wind",
+   "range": [
+    "20 km/h",
+    "140 km/h"
+   ],
+   "start": "100 km/h",
+   "step": "5 km/h",
+   "shownAs": "speed (km/h)"
+  },
+  {
+   "name": "الاتجاه (1 لـ 4)",
+   "slider": "dir",
+   "range": [
+    1,
+    4
+   ],
+   "start": 4,
+   "step": 1,
+   "shownAs": "count",
+   "note": "1 من قدام، 2 مايل من قدام، 3 مايل من ورا، 4 من ورا. الاتجاهين المايلين (2 و3) أرقامهم أقل دقة، فاعتمد على 1 و4."
+  },
+  {
+   "name": "تحمّل الجاويط",
+   "slider": "hold",
+   "range": [
+    "500 N",
+    "5000 N"
+   ],
+   "start": "1400 N",
+   "step": "100 N",
+   "shownAs": "force (N)",
+   "note": "افتراضي: M10 بعمق 80 مم في طوب مصمت. حط الرقم المسموح من كتالوج الجاويط بتاعك."
+  },
+  {
+   "name": "شد كل جاويط",
+   "parts": [
+    "wall_tie1",
+    "wall_tie2"
+   ],
+   "color": "red",
+   "value": "{pull as force (N)}",
+   "warn": "pull - hold",
+   "label": "{pull as force (N)}",
+   "note": "بيبقى أحمر لو الشد أكبر من التحمّل. من غير حساب مساعدة جوايط الأرض. حل أدق للهوا من ورا طلّع حوالي 1250 نيوتن بدل 1520 عند 100 كم/س، فالنتيجة على الحد."
+  },
+  {
+   "name": "من غير تثبيت يقع عند",
+   "parts": [
+    "foot_angle_l",
+    "foot_angle_r"
+   ],
+   "color": "orange",
+   "value": "{tipv as speed (km/h)}",
+   "warn": "wind - tipv",
+   "note": "وزن السلال والبطارية تقديري، ولو الكشك أخف يقع أبدر."
+  },
+  {
+   "name": "زقة الهوا كلها",
+   "value": "{Push(dir) * q as force (N)}"
+  },
+  {
+   "name": "رفع اللوح",
+   "parts": [
+    "canopy.panel_frame"
+   ],
+   "color": "blue",
+   "value": "{Lift(dir) * q as force (N)}"
+  },
+  {
+   "name": "شد كل مسمار لوح",
+   "value": "{Bolt(dir) * q as force (N)}"
+  },
+  {
+   "name": "قص كل جاويط",
+   "value": "{shear as force (N)}"
+  }
+ ],
+ "marks": [
+  {
+   "from": [
+    "250 mm - ux * 2600 mm",
+    "410 mm - uy * 2600 mm",
+    "1300 mm"
+   ],
+   "to": [
+    "250 mm - ux * 1500 mm",
+    "410 mm - uy * 1500 mm",
+    "1300 mm"
+   ],
+   "text": "{wind as speed (km/h)}",
+   "arrow": true,
+   "color": "blue"
+  }
+ ],
+ "maps": [
+  {
+   "name": "من فوق",
+   "shownAs": "speed (km/h)",
+   "range": [
+    0,
+    "140 km/h"
+   ],
+   "value": "wind * sqrt(Hx(dir, x, y)^2 + Hy(dir, x, y)^2)",
+   "slice": [
+    [
+     "-600 mm",
+     "-3300 mm",
+     "1300 mm"
+    ],
+    [
+     "2900 mm",
+     "3700 mm",
+     "1300 mm"
+    ]
+   ]
+  },
+  {
+   "name": "من الجنب",
+   "shownAs": "speed (km/h)",
+   "range": [
+    0,
+    "140 km/h"
+   ],
+   "value": "wind * sqrt(Vy(dir, y, z)^2 + Vz(dir, y, z)^2)",
+   "slice": [
+    [
+     0,
+     "-3300 mm",
+     "60 mm"
+    ],
+    [
+     0,
+     "3700 mm",
+     "3500 mm"
+    ]
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "from": [
+    "-550 mm + 3400 mm * u",
+    "if(uy > 0, -3300 mm, 3700 mm)",
+    "1300 mm"
+   ],
+   "velocity": [
+    "wind * Hx(dir, x, y)",
+    "wind * Hy(dir, x, y)",
+    0
+   ],
+   "lines": 26,
+   "box": [
+    [
+     "-600 mm",
+     "-3350 mm",
+     "1290 mm"
+    ],
+    [
+     "2900 mm",
+     "3750 mm",
+     "1310 mm"
+    ]
+   ]
+  }
+ ],
+ "charts": [
+  {
+   "name": "شد الجاويط",
+   "shownAs": "force (N)",
+   "x": "wind",
+   "label": "سرعة الهبّة",
+   "lines": [
+    {
+     "name": "الشد",
+     "y": "pull"
+    },
+    {
+     "name": "التحمّل",
+     "y": "hold",
+     "dashed": true
+    }
+   ]
+  }
+ ]
+}

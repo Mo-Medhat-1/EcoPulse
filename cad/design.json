@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-28T14:50:00Z"
+ },
+ "title": "EcoPulse kiosk v3.1",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "فرز علبة ميتال وقزازة بلاستيك"
+  },
+  {
+   "title": "Build it",
+   "about": "التقطيع والشراء وخطوات التركيب"
+  },
+  {
+   "title": "Simulate wind",
+   "about": "هبّة 100 كم/س على اللوح والجسم"
+  },
+  {
+   "title": "Estimate tipping",
+   "about": "Estimate: ثبات الكشك من غير حيطة"
+  },
+  {
+   "title": "Estimate solar",
+   "about": "Estimate: طاقة لوح واحد في اليوم"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-28T15:13:28.473Z"}
+}

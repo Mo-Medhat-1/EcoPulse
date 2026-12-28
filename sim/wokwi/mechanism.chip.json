@@ -1,0 +1,9 @@
+{
+  "name": "EcoPulse mechanism",
+  "author": "EcoPulse",
+  "pins": ["SHUT_STEP", "SHUT_DIR", "TILT_STEP", "TILT_DIR", "EN", "VMOT", "GND",
+           "SW_CLOSED", "SW_OPEN", "SW_HOME", "SW_ENDS", "", "", ""],
+  "controls": [
+    { "id": "fault", "label": "Fault: 0 none, 1 shutter blocked, 2 end wire cut, 3 belt slipping", "type": "range", "min": 0, "max": 3, "step": 1 }
+  ]
+}

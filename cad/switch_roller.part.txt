@@ -1,0 +1,25 @@
+partdown 3
+part "سويتش نهاية ببكرة" {
+  // rough: البكرة مرسومة عند نقطة التشغيل + 1 مم زيادة. المشوار ده مفترض ومحتاج يتأكد من كتالوج V-156-1C25، والشق في اللوحة بيسمح بضبط 2 مم
+  mass 7 g
+  color "#2a2d30"
+  bought
+  designation "V-156-1C25"
+
+
+  sketch body_plan on xz(-9.5 mm) { outline = rect(28 mm, 15.5 mm, corner: 1 mm) }
+  body = extrude(body_plan, 9.5 mm)
+  mounts = hole(body.front, at: [[-11.1 mm, -5 mm], [11.1 mm, 5 mm]], d: 3 mm)
+  sketch pins_plan on xz(-6.5 mm) { pins = repeat(rect(3.2 mm, 6 mm), at: [[-11 mm, -9 mm], [-1 mm, -9 mm], [9 mm, -9 mm]]) }
+  pins = extrude(pins_plan, 3 mm)
+  color pins.sides "#d8b34a"
+  // الدراع والبكرة مرسومين وهم مضغوطين
+  sketch lever_plan on xz(-6.7 mm) { lever = polygon([[-11 mm, 7.5 mm], [11 mm, 7.5 mm], [11 mm, 8.6 mm], [-10 mm, 8.6 mm]]) }
+  lever = extrude(lever_plan, 4 mm)
+  sketch roller_plan on xz(-7.7 mm) { roller = circle(d: 5 mm, center: [10 mm, 11 mm]) }
+  roller = extrude(roller_plan, 6 mm)
+  color lever.sides "#c9ced2"
+  color roller.sides "#e9ecee"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

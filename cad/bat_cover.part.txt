@@ -1,0 +1,17 @@
+partdown 3
+part "D7 غطا البطارية الشفاف" {
+  material "Polycarbonate" (density: 1200 kg/m3, modulus: 2.3 GPa, yield: 60 MPa)
+  color "#cfe6ee"
+  made by saw then bend then drill
+  or made by print, material "PETG"
+
+  param length = 330 mm "الطول"
+  param reach = 183 mm "العمق"
+  param thick = 3 mm "التخانة"
+
+  // مايل لورا: أي نقطة تنزل من فوق تقع ورا البطارية مش عليها
+  sketch profile on yz { skin = stroke([[thick / 2, 30 mm], [thick / 2, 0], [reach, -26 mm]], width: thick) }
+  skin = extrude(profile, length)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

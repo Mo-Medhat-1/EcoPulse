@@ -1,0 +1,20 @@
+partdown 3
+part "فلانشة تثبيت" {
+  material "6061-T6"
+  color "#c5ccd2"
+  bought
+  designation "Flange coupling, {bore_d:mm} mm bore, 32 mm flange, 4 x M3"
+
+  param bore_d = 8 mm "قطر العمود"
+
+  sketch flange_plan on xz(-4 mm) { outline = circle(d: 32 mm) }
+  flange = extrude(flange_plan, 4 mm)
+  sketch neck_plan on xz(-13 mm) { outline = circle(d: 16 mm) }
+  neck = extrude(neck_plan, 9 mm)
+  bore = hole(flange.front, at: [0, 0], d: bore_d)
+  bolt_holes = hole(flange.front, at: ring(center: [0, 0], d: 24 mm, count: 4, start: 45 deg), d: 3.2 mm)
+  frame set_at = place(origin: [8 mm, 8.5 mm, 0], z: [1, 0, 0])
+  set_screw = hole(set_at, at: [0, 0], thread: "M4", depth: 6 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

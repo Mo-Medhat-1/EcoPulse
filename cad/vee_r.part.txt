@@ -1,0 +1,18 @@
+partdown 3
+part "B13 جدار المهد يمين" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#dcbb88"
+  made by saw then drill then coat
+  or made by laser then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param length = 115 mm "الطول"
+  param depth = 350 mm "العمق"
+  param thick = 6 mm "التخانة"
+
+  sketch plan on xy { outline = rect(length, depth, center: [length / 2, depth / 2]) }
+  board = extrude(plan, thick)
+  // تلات حساسات معادن، عشان العلبة 115 مم تتشاف وهي في أي مكان
+  sensor_holes = hole(board.top, at: [[35 mm, 96 mm], [35 mm, 198 mm], [35 mm, 290 mm]], d: 12.4 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

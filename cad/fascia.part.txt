@@ -1,0 +1,16 @@
+partdown 3
+part "A23 حرف السقف الأمامي" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#23292b"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 1000 mm "العرض"
+  param height = 32.0065 mm "الارتفاع"
+  param thick = 18 mm "التخانة"
+
+  sketch plan on xz(-thick) { outline = rect(width, height, center: [width / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

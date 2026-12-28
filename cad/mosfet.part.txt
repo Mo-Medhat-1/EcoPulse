@@ -1,0 +1,19 @@
+partdown 3
+part "موديول موسفت للإضاءة" {
+  mass 10 g
+  color "#1f7a4d"
+  bought
+  designation "MOSFET module"
+
+
+  sketch board_plan on xz { outline = rect(34 mm, 24 mm, center: [17 mm, 12 mm]) }
+  board = extrude(board_plan, 2 mm, down: true)
+  sketch term_plan on board.back { term = rect(9 mm, 18 mm, center: [-6 mm, 12 mm]) }
+  term = extrude(term_plan, 10 mm)
+  color term "#2f6fd0"
+  sketch fet_plan on board.back { fet = rect(10 mm, 5 mm, center: [-22 mm, 12 mm]) }
+  fet = extrude(fet_plan, 14 mm)
+  color fet "#26282b"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

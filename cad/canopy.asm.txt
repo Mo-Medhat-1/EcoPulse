@@ -1,0 +1,96 @@
+partdown 3
+assembly "المظلة واللوح الشمسي" {
+  param body_w = 1000 mm in 900..1220 mm "عرض الجسم"
+  param ply = 18 mm in 17..18.5 mm "تخانة الأبلكاش الإنشائي"
+  param pan_l = 1220 mm in 1100..1300 mm "طول اللوح الشمسي (متقاس)"
+  param pan_w = 680 mm in 660..684 mm "عرض اللوح الشمسي (متقاس)"
+  param pan_h = 30 mm in 25..40 mm "تخانة برواز اللوح (متقاس)"
+  param hole_x = 305 mm in 250..400 mm "خرم البرواز عن النص: X (مفترض)"
+  param hole_y = 322 mm in 315..326 mm "خرم البرواز عن النص: Y (مفترض)"
+
+  let inner = body_w / 2 - ply
+  let brk_f = -366 mm
+  let brk_r = 354 mm
+
+  use beam_f = part("beam.part", length: 2 * inner, rail_x: hole_x)
+  use beam_b = part("beam.part", length: 2 * inner, rail_x: hole_x)
+  use rail_l = part("rail.part", hole_y: hole_y)
+  use rail_r = part("rail.part", hole_y: hole_y)
+  use panel_frame = part("panel_frame.part", length: pan_l, width: pan_w, height: pan_h, hole_x: hole_x, hole_y: hole_y)
+  use panel_glass = part("panel_glass.part", length: pan_l, width: pan_w)
+  use panel_bolt1 = part("bolt_m6.part", grip: 32 mm)
+  use rail_bolt1 = part("bolt_m8.part", grip: 80 mm)
+  use angle1 = part("angle_bracket.part")
+  use beam_bolt1 = part("bolt_m8.part", grip: 55 mm)
+  use post_bolt1 = part("bolt_m8.part", grip: 55 mm)
+  use panel_bolt2 = part("bolt_m6.part", grip: 32 mm)
+  use rail_bolt2 = part("bolt_m8.part", grip: 80 mm)
+  use angle2 = part("angle_bracket.part")
+  use beam_bolt2 = part("bolt_m8.part", grip: 55 mm)
+  use post_bolt2 = part("bolt_m8.part", grip: 55 mm)
+  use panel_bolt3 = part("bolt_m6.part", grip: 32 mm)
+  use rail_bolt3 = part("bolt_m8.part", grip: 80 mm)
+  use angle3 = part("angle_bracket.part")
+  use beam_bolt3 = part("bolt_m8.part", grip: 55 mm)
+  use post_bolt3 = part("bolt_m8.part", grip: 55 mm)
+  use panel_bolt4 = part("bolt_m6.part", grip: 32 mm)
+  use rail_bolt4 = part("bolt_m8.part", grip: 80 mm)
+  use angle4 = part("angle_bracket.part")
+  use beam_bolt4 = part("bolt_m8.part", grip: 55 mm)
+  use post_bolt4 = part("bolt_m8.part", grip: 55 mm)
+
+  // العارضتين فوق القوائم
+  frame beam_f_at = place(origin: [0, -360 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint beam_f_fix = fixed(beam_f_at, beam_f.seat, same_way: true)
+  frame beam_b_at = place(origin: [0, 360 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint beam_b_fix = fixed(beam_b_at, beam_b.seat, same_way: true)
+  frame rail_l_at = place(origin: [-hole_x, 0, 25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint rail_l_fix = fixed(rail_l_at, rail_l.seat, same_way: true)
+  frame rail_r_at = place(origin: [hole_x, 0, 25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint rail_r_fix = fixed(rail_r_at, rail_r.seat, same_way: true)
+  frame panel_frame_at = place(origin: [0, 0, 55 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint panel_frame_fix = fixed(panel_frame_at, panel_frame.seat, same_way: true)
+  frame panel_glass_at = place(origin: [0, 0, 82 mm + pan_h - 30 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint panel_glass_fix = fixed(panel_glass_at, panel_glass.seat, same_way: true)
+  frame panel_bolt1_at = place(origin: [-hole_x, -hole_y, 57 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint panel_bolt1_fix = fixed(panel_bolt1_at, panel_bolt1.seat, same_way: true)
+  frame rail_bolt1_at = place(origin: [-hole_x, -360 mm, 55 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint rail_bolt1_fix = fixed(rail_bolt1_at, rail_bolt1.seat, same_way: true)
+  // زاوية صلب بين القايم والعارضة
+  frame angle1_at = place(origin: [50 mm - inner, brk_f, -25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint angle1_fix = fixed(angle1_at, angle1.seat, same_way: true)
+  frame beam_bolt1_at = place(origin: [75 mm - inner, brk_f, 25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint beam_bolt1_fix = fixed(beam_bolt1_at, beam_bolt1.seat, same_way: true)
+  frame post_bolt1_at = place(origin: [0 mm - inner, brk_f, -45 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint post_bolt1_fix = fixed(post_bolt1_at, post_bolt1.seat, same_way: true)
+  frame panel_bolt2_at = place(origin: [hole_x, -hole_y, 57 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint panel_bolt2_fix = fixed(panel_bolt2_at, panel_bolt2.seat, same_way: true)
+  frame rail_bolt2_at = place(origin: [hole_x, -360 mm, 55 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint rail_bolt2_fix = fixed(rail_bolt2_at, rail_bolt2.seat, same_way: true)
+  frame angle2_at = place(origin: [inner - 50 mm, brk_f, -25 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  joint angle2_fix = fixed(angle2_at, angle2.seat, same_way: true)
+  frame beam_bolt2_at = place(origin: [inner - 75 mm, brk_f, 25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint beam_bolt2_fix = fixed(beam_bolt2_at, beam_bolt2.seat, same_way: true)
+  frame post_bolt2_at = place(origin: [inner - 0 mm, brk_f, -45 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint post_bolt2_fix = fixed(post_bolt2_at, post_bolt2.seat, same_way: true)
+  frame panel_bolt3_at = place(origin: [-hole_x, hole_y, 57 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint panel_bolt3_fix = fixed(panel_bolt3_at, panel_bolt3.seat, same_way: true)
+  frame rail_bolt3_at = place(origin: [-hole_x, 360 mm, 55 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint rail_bolt3_fix = fixed(rail_bolt3_at, rail_bolt3.seat, same_way: true)
+  frame angle3_at = place(origin: [50 mm - inner, brk_r, -25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint angle3_fix = fixed(angle3_at, angle3.seat, same_way: true)
+  frame beam_bolt3_at = place(origin: [75 mm - inner, brk_r, 25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint beam_bolt3_fix = fixed(beam_bolt3_at, beam_bolt3.seat, same_way: true)
+  frame post_bolt3_at = place(origin: [0 mm - inner, brk_r, -45 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint post_bolt3_fix = fixed(post_bolt3_at, post_bolt3.seat, same_way: true)
+  frame panel_bolt4_at = place(origin: [hole_x, hole_y, 57 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint panel_bolt4_fix = fixed(panel_bolt4_at, panel_bolt4.seat, same_way: true)
+  frame rail_bolt4_at = place(origin: [hole_x, 360 mm, 55 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint rail_bolt4_fix = fixed(rail_bolt4_at, rail_bolt4.seat, same_way: true)
+  frame angle4_at = place(origin: [inner - 50 mm, brk_r, -25 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  joint angle4_fix = fixed(angle4_at, angle4.seat, same_way: true)
+  frame beam_bolt4_at = place(origin: [inner - 75 mm, brk_r, 25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint beam_bolt4_fix = fixed(beam_bolt4_at, beam_bolt4.seat, same_way: true)
+  frame post_bolt4_at = place(origin: [inner - 0 mm, brk_r, -45 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint post_bolt4_fix = fixed(post_bolt4_at, post_bolt4.seat, same_way: true)
+}

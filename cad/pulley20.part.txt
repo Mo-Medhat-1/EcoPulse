@@ -1,0 +1,22 @@
+partdown 3
+part "بكرة GT2 عشرين سنة" {
+  material "6061-T6"
+  color "#c5ccd2"
+  bought
+  designation "GT2, 20T, bore 5 mm, 6 mm belt"
+
+
+  // سنون GT2 مبسطة
+  sketch teeth_plan on xz(-8.5 mm) { outline = circle(d: 12.2 mm) - spin(circle(d: 1.1 mm, center: [6.1 mm, 0]), count: 20) }
+  teeth = extrude(teeth_plan, 8 mm)
+  sketch front_plan on xz(-1.5 mm) { outline = circle(d: 16 mm) }
+  front_flange = extrude(front_plan, 1.5 mm)
+  sketch rear_plan on xz(-9.5 mm) { outline = circle(d: 16 mm) }
+  rear_flange = extrude(rear_plan, 1.5 mm)
+  sketch hub_plan on xz(-16 mm) { outline = circle(d: 16 mm) }
+  hub = extrude(hub_plan, 7 mm)
+  bore = hole(front_flange.front, at: [0, 0], d: 5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

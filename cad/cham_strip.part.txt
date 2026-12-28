@@ -1,0 +1,18 @@
+partdown 3
+part "B11 شريحة ظهر الغرفة" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#dcbb88"
+  made by saw then drill then coat
+  or made by laser then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 502 mm "العرض"
+  param height = 90 mm "الارتفاع"
+  param thick = 6 mm "التخانة"
+
+  sketch plan on xz(-thick) { outline = rect(width, height, center: [width / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // خروج أسلاك الغرفة
+  wire_hole = hole(board.front, at: [width - 60 mm, height / 2], d: 20 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

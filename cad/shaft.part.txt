@@ -1,0 +1,16 @@
+partdown 3
+part "عمود صلب 8 مم" {
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#9aa3ab"
+  bought
+  designation "Hardened steel shaft, 8 x 444 mm"
+
+  param length = 444 mm "الطول"
+
+  sketch rod_plan on xz(-length) { outline = circle(d: 8 mm) }
+  rod = extrude(rod_plan, length)
+  ends = chamfer(edges(rod.sides, rod.start) + edges(rod.sides, rod.end), 0.5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

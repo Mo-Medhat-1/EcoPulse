@@ -1,0 +1,19 @@
+partdown 3
+part "A11 أرضية البطارية" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 964 mm "العرض"
+  param depth = 220 mm "العمق"
+  param thick = 18 mm "التخانة"
+  param foot = 56 mm "زاوية الأرض: Y"
+
+  sketch plan on xy { outline = rect(width, depth, center: [width / 2, depth / 2]) }
+  board = extrude(plan, thick)
+  // بتخرم الأرض وتربط الصامولة من خلالهم
+  access_holes = hole(board.top, at: [[25 mm, foot], [width - 25 mm, foot]], d: 26 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

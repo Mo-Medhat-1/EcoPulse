@@ -1,0 +1,18 @@
+partdown 3
+part "بورد حساس المستخدم JSN-SR04T" {
+  mass 12 g
+  color "#2a78c2"
+  bought
+  designation "JSN-SR04T control board"
+
+
+  sketch board_plan on xz(-4.6 mm) { outline = rect(42 mm, 29 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch feet_plan on board.front { feet = repeat(circle(d: 5 mm), at: [[-17 mm, 10 mm], [17 mm, 10 mm]]) }
+  feet = extrude(feet_plan, 3 mm)
+  sketch parts_plan on board.back { chip = rect(14 mm, 12 mm, center: [6 mm, 2 mm]) }
+  chip = extrude(parts_plan, 8 mm)
+  color chip "#26282b"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

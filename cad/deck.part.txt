@@ -1,0 +1,25 @@
+partdown 3
+part "A4 أرضية الميكانيزم" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 964 mm "العرض"
+  param depth = 550 mm "العمق"
+  param thick = 18 mm "التخانة"
+  param open_x0 = 97 mm "بداية الفتحة"
+  param open_x1 = 587 mm "نهاية الفتحة"
+  param open_y1 = 384 mm "ضهر الفتحة"
+  param draw_x = 342 mm "مسمار الشد: X"
+
+  sketch plan on xy { outline = rect(width, depth, center: [width / 2, depth / 2]) }
+  board = extrude(plan, thick)
+  // مسمار شد السير
+  draw_hole = hole(board.top, at: [draw_x, open_y1 + thick + 60 mm], d: 7 mm)
+  // فتحة نزول القطعة من المهد
+  sketch open_plan on board.top { opening = rect(open_x1 - open_x0, open_y1 + 10 mm, center: [(open_x0 + open_x1) / 2, open_y1 / 2 - 5 mm]) }
+  opening = cut(open_plan)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

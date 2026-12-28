@@ -1,0 +1,22 @@
+partdown 3
+part "A17 عارضة الرولمان الأمامي" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 490 mm "العرض"
+  param height = 60 mm "الارتفاع"
+  param thick = 18 mm "التخانة"
+
+  sketch plan on xz(-thick) { outline = rect(width, height, center: [width / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // ثقب عدّى العمود
+  shaft_hole = hole(board.front, at: [width / 2, height / 2], d: 12 mm)
+  // مسامير كرسي الرولمان
+  bearing_holes = hole(board.front, at: [[width / 2 - 18 mm, height / 2], [width / 2 + 18 mm, height / 2]], d: 5 mm)
+  // مسامير التثبيت في ضهر الواجهة
+  rail_holes = hole(board.back, at: [[-width / 2 - 180 mm, height / 2], [-width / 2 + 180 mm, height / 2]], d: 5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

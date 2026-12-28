@@ -1,0 +1,16 @@
+partdown 3
+part "مفصلة بيانو: الجزء الثابت" {
+  material "304 stainless"
+  color "#c5ccd2"
+  bought
+  designation "Piano hinge 30 mm, stainless, {length:mm} mm"
+
+  param length = 734 mm "الطول"
+  param side: count = -1 "ناحية الجنب"
+
+  // متثبتة في وش الجنب من جوه، ومسمار كل 50 مم
+  sketch profile on xy { leaf = rect(1 mm, 15 mm, center: [side * 0.5 mm, 7.5 mm]) + rect(1 mm, 3 mm, center: [side * 0.5 mm, -0.5 mm]) + circle(d: 4 mm, center: [0, -2.5 mm]) }
+  hinge = extrude(profile, length)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "قفل كامة بمفتاح" {
+  mass 60 g
+  color "#c5ccd2"
+  bought
+  designation "Cam lock 19 mm, 30 mm barrel"
+
+
+  sketch barrel_plan on xz { barrel = circle(d: 19 mm) }
+  barrel = extrude(barrel_plan, 26.2 mm)
+  sketch rose_plan on xz(-2 mm) { rose = circle(d: 24 mm) }
+  rose = extrude(rose_plan, 2 mm)
+  sketch key_plan on rose.back { key = rect(1.6 mm, 9 mm) }
+  key = cut(key_plan, depth: 2 mm)
+  // مرسومة وهي مفتوحة؛ لما تتقفل الكامة بتلف وتمسك ورا مرينة الركن
+  sketch cam_plan on xz(26.2 mm) { cam = slot(from: [0, 0], to: [0, -36 mm], width: 16 mm) }
+  cam = extrude(cam_plan, 2.5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

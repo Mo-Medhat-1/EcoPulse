@@ -1,0 +1,18 @@
+partdown 3
+part "مباعد خشب للحيطة 100×100" {
+  // why: اللوح طالع 110 مم بره الجنب، فالكشك لازم يبعد عن الحيطة أكتر من كده
+  material "Pine" (density: 500 kg/m3, modulus: 9 GPa, yield: 30 MPa, ultimate: 45 MPa)
+  color "#bf9054"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Beech" (density: 720 kg/m3)
+
+  param length = 130 mm "البعد عن الحيطة"
+  param side = 100 mm "ضلع العرق"
+
+  sketch plan on yz { outline = rect(side, side) }
+  block = extrude(plan, length)
+  // جاويط M10 بيعدّي في النص
+  rod_hole = hole(block.right, at: [0, 0], d: 13 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

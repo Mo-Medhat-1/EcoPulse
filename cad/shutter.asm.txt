@@ -1,0 +1,14 @@
+partdown 3
+assembly "بوابة المدخل" {
+  param skin = 6 mm in 5..6 mm "تخانة الأبلكاش الرفيع"
+  param flap_arm = 125 mm in 120..130 mm "طول دراع البوابة"
+
+
+  use flap = part("flap.part", arm: flap_arm, thick: skin)
+  use hub_s = part("hub.part", bore_d: 5 mm)
+
+  frame flap_at = place(origin: [0, 24 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint flap_fix = fixed(flap_at, flap.seat, same_way: true)
+  frame hub_s_at = place(origin: [0, 30 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint hub_s_fix = fixed(hub_s_at, hub_s.seat, same_way: true)
+}

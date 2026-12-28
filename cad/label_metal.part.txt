@@ -1,0 +1,24 @@
+partdown 3
+part "علامة الميتال (استيكر)" {
+  material "Vinyl film" (density: 1350 kg/m3)
+  color "#3b6ea5"
+  made by "vinyl cutting"
+  or made by laser, material "Acrylic" (density: 1190 kg/m3)
+
+
+  // رسمة علبة وتحتها الكلمة
+  sketch card_plan on xz { card = rect(230 mm, 330 mm, center: [0, -10 mm], corner: 16 mm) }
+  card = extrude(card_plan, 0.2 mm)
+  sketch label_plan on card.front {
+    can = polygon([[-30 mm, -80 mm], [30 mm, -80 mm], [38 mm, -68 mm], [38 mm, 70 mm], [30 mm, 84 mm], [-30 mm, 84 mm], [-38 mm, 70 mm], [-38 mm, -68 mm]], corner: 3 mm)
+    lid = rect(60 mm, 8 mm, center: [0, 95 mm], corner: 2 mm)
+    waist = rect(76 mm, 5 mm, center: [0, 58 mm]) + rect(76 mm, 5 mm, center: [0, -56 mm])
+    word = text("METAL", height: 36 mm, font: bold, at: [0, -140 mm], align: center)
+    outline = (can - waist) + lid + word
+  }
+  label = extrude(label_plan, 0.4 mm)
+  color label.end "#f4f3ec"
+  color label.sides "#f4f3ec"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

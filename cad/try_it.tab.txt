@@ -1,0 +1,863 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "let": {
+  "px": "front_panel.xmin + front_panel.port_x",
+  "pz": "front_panel.zmin + front_panel.port_y",
+  "vz": "(bear_rail.zmin + bear_rail.zmax) / 2 + 28 mm",
+  "vm": "(cradle.vee_r.ymin + cradle.vee_r.ymax) / 2"
+ },
+ "floor": {
+  "material": "paving"
+ },
+ "place": {
+  "sky": "fair",
+  "land": [
+   {
+    "material": "lawn",
+    "at": [
+     "9 m",
+     "14 m"
+    ],
+    "size": [
+     "40 m",
+     "22 m"
+    ]
+   }
+  ],
+  "scatter": [
+   {
+    "model": [
+     "oak_tree",
+     "slender_tree"
+    ],
+    "at": [
+     "8 m",
+     "22 m"
+    ],
+    "size": [
+     "36 m",
+     "18 m"
+    ],
+    "count": 14
+   }
+  ]
+ },
+ "design": {
+  "fixed": true,
+  "hollow": [
+   "front_panel",
+   "deck",
+   "ceil_l",
+   "ceil_r",
+   "bin_p",
+   "bin_m",
+   "port_ring",
+   "cradle.rib_f",
+   "cradle.rib_m",
+   "cradle.rib_r"
+  ],
+  "flexible": [
+   "belt",
+   "sw_l",
+   "sw_r",
+   "sw_home"
+  ]
+ },
+ "joints": {
+  "cradle_tilt": {
+   "sound": "motor"
+  },
+  "shutter_turn": {
+   "sound": "motor"
+  }
+ },
+ "actors": {
+  "ann": {
+   "model": "woman",
+   "at": [
+    "px - 300 mm",
+    "-370 mm",
+    0
+   ],
+   "facing": "60 deg"
+  }
+ },
+ "props": {
+  "building": {
+   "fixed": true,
+   "at": [
+    "wall_spacer1.xmin - 2.5 m",
+    "2.16 m",
+    "1.9 m"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "5 m",
+      "4 m",
+      "3.8 m"
+     ],
+     "material": "brick"
+    }
+   ]
+  },
+  "window": {
+   "model": "window",
+   "fixed": true,
+   "at": [
+    "wall_spacer1.xmin - 1.25 m",
+    "160 mm",
+    "1.05 m"
+   ]
+  },
+  "table": {
+   "model": "round_table",
+   "fixed": true,
+   "at": [
+    "-1190 mm",
+    "-440 mm",
+    0
+   ]
+  },
+  "pack": {
+   "model": "backpack",
+   "at": [
+    "-1360 mm",
+    "-380 mm",
+    "752 mm"
+   ]
+  },
+  "can": {
+   "model": "can",
+   "at": [
+    "-860 mm",
+    "-560 mm",
+    "752 mm"
+   ]
+  },
+  "bottle": {
+   "model": "water_bottle",
+   "at": [
+    "-860 mm",
+    "-400 mm",
+    "752 mm"
+   ]
+  },
+  "bench": {
+   "model": "park_bench",
+   "at": [
+    "2.1 m",
+    "1.7 m",
+    0
+   ],
+   "fixed": true
+  },
+  "bush": {
+   "model": "flowering_bush",
+   "at": [
+    "1.9 m",
+    "3.3 m",
+    0
+   ]
+  },
+  "bike": {
+   "model": "bicycle",
+   "at": [
+    "-2.6 m",
+    "-60 mm",
+    0
+   ]
+  },
+  "lamp": {
+   "model": "street_lamp",
+   "at": [
+    "3.6 m",
+    "3.2 m",
+    0
+   ]
+  },
+  "display": {
+   "fixed": true,
+   "ghost": true,
+   "at": [
+    "(lcd.xmin + lcd.xmax) / 2",
+    "10 mm",
+    "(lcd.zmin + lcd.zmax) / 2"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "71 mm",
+      "25 mm",
+      "1 mm"
+     ],
+     "color": "#1f4fd8",
+     "ink": "#ffffff",
+     "finish": "glow"
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "26 deg",
+   "7 deg"
+  ],
+  "at": [
+   "-120 mm",
+   "100 mm",
+   "1130 mm"
+  ],
+  "span": "3.7 m"
+ },
+ "electronics": {
+  "sensors": {
+   "cp": {
+    "track": "can",
+    "from": [
+     "px",
+     0,
+     "pz"
+    ]
+   },
+   "bp": {
+    "track": "bottle",
+    "from": [
+     "px",
+     0,
+     "pz"
+    ]
+   },
+   "ci": {
+    "track": "can",
+    "from": [
+     "px",
+     "vm",
+     "vz + 45 mm"
+    ]
+   },
+   "bi": {
+    "track": "bottle",
+    "from": [
+     "px",
+     "vm",
+     "vz + 45 mm"
+    ]
+   },
+   "flap": {
+    "joint": "shutter_turn"
+   },
+   "swing": {
+    "joint": "cradle_tilt"
+   }
+  },
+  "loop": {
+   "near": "max((cp < 45 cm) * (cp.y < 3 cm), (bp < 45 cm) * (bp.y < 3 cm))",
+   "seen": "max(seen, near)",
+   "gate": "seen * max(near, since(near) < 1.5 s)",
+   "metal_in": "(max(ci.x, -ci.x) < 7 cm) * (max(ci.y, -ci.y) < 14 cm) * (max(ci.z, -ci.z) < 9 cm)",
+   "plastic_in": "(max(bi.x, -bi.x) < 7 cm) * (max(bi.y, -bi.y) < 14 cm) * (max(bi.z, -bi.z) < 9 cm)",
+   "ready": "max(held(metal_in) > 0.5 s, held(plastic_in) > 0.5 s) * (flap < 5 deg) * not(gate)",
+   "way": "if(rose(ready) * (left <= 0 s), if(metal_in, 1, -1), way)",
+   "metal": "metal + rose(ready) * (left <= 0 s) * metal_in",
+   "plastic": "plastic + rose(ready) * (left <= 0 s) * not(metal_in)",
+   "left": "if(rose(ready) * (left <= 0 s), 1.6 s, max(0 s, left - dt * 1 s / 1 s))"
+  },
+  "outputs": [
+   {
+    "motor": "shutter_turn",
+    "to": "90 deg * gate",
+    "speed": "240 deg/s",
+    "most": "0.4 N·m"
+   },
+   {
+    "motor": "cradle_tilt",
+    "to": "75 deg * way * (left > 0 s)",
+    "speed": "150 deg/s",
+    "most": "2.4 N·m"
+   },
+   {
+    "screen": "display",
+    "text": "CAN {metal}   PET {plastic}"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "ارمي كانز",
+   "duration": "8 s",
+   "expect": [
+    "can on bin_m",
+    "bottle on table",
+    "design stays upright"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "front_panel",
+     "opacity": 0.14,
+     "button": "ارمي الكانز",
+     "restarts": true
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "mid_cover",
+     "opacity": 0.1
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "door_l",
+     "opacity": 0.14
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "door_r",
+     "opacity": 0.14
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "side_r",
+     "opacity": 0.1
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cham_r",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cham_l",
+     "opacity": 0.3
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "ch_left",
+     "opacity": 0.4
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "bear_rail",
+     "opacity": 0.35
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "shut_bridge",
+     "opacity": 0.35
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "wordmark",
+     "opacity": 0.25
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "pulse",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "label_l",
+     "opacity": 0.45
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "label_r",
+     "opacity": 0.45
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "bin_p",
+     "opacity": 0.4
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "bin_m",
+     "opacity": 0.4
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_front",
+     "opacity": 0.15
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_panel_l",
+     "opacity": 0.15
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_panel_r",
+     "opacity": 0.1
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_cover_l",
+     "opacity": 0.15
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_cover_r",
+     "opacity": 0.1
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "el_plate",
+     "opacity": 0.35
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_plate_r",
+     "opacity": 0.15
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "hinge_l",
+     "opacity": 0.2
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "hinge_r",
+     "opacity": 0.2
+    },
+    {
+     "t": "0.4 s",
+     "for": "1.5 s",
+     "carry": "can",
+     "to": [
+      "px",
+      "-60 mm",
+      "pz - 10 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "by": "ann.hand_r",
+     "hold": "0.1 s"
+    },
+    {
+     "t": "1.9 s",
+     "for": "0.7 s",
+     "carry": "can",
+     "to": [
+      "px",
+      "200 mm",
+      "pz - 14 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "lift": 0,
+     "by": "ann.hand_r"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1 s",
+     "actor": "ann",
+     "look": "display"
+    }
+   ],
+   "inputs": [
+    "-150 mm <= front_panel.xmin + front_panel.port_x <= -130 mm",
+    "110 mm <= front_panel.port_d <= 140 mm"
+   ]
+  },
+  {
+   "title": "ارمي إزازة",
+   "duration": "8 s",
+   "expect": [
+    "bottle on bin_p",
+    "can on table",
+    "design stays upright"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "front_panel",
+     "opacity": 0.14,
+     "button": "ارمي الإزازة",
+     "restarts": true
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "mid_cover",
+     "opacity": 0.1
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "door_l",
+     "opacity": 0.14
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "door_r",
+     "opacity": 0.14
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "side_r",
+     "opacity": 0.1
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cham_r",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cham_l",
+     "opacity": 0.3
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "ch_left",
+     "opacity": 0.4
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "bear_rail",
+     "opacity": 0.35
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "shut_bridge",
+     "opacity": 0.35
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "wordmark",
+     "opacity": 0.25
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "pulse",
+     "opacity": 0.12
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "label_l",
+     "opacity": 0.45
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "label_r",
+     "opacity": 0.45
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "bin_p",
+     "opacity": 0.4
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "bin_m",
+     "opacity": 0.4
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_front",
+     "opacity": 0.15
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_panel_l",
+     "opacity": 0.15
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_panel_r",
+     "opacity": 0.1
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_cover_l",
+     "opacity": 0.15
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_cover_r",
+     "opacity": 0.1
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "el_plate",
+     "opacity": 0.35
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "cl_plate_r",
+     "opacity": 0.15
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "hinge_l",
+     "opacity": 0.2
+    },
+    {
+     "t": 0,
+     "for": "0.9 s",
+     "change": "hinge_r",
+     "opacity": 0.2
+    },
+    {
+     "t": "0.4 s",
+     "for": "1.5 s",
+     "carry": "bottle",
+     "to": [
+      "px",
+      "-40 mm",
+      "pz - 10 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "by": "ann.hand_r",
+     "hold": "0.1 s"
+    },
+    {
+     "t": "1.9 s",
+     "for": "0.9 s",
+     "carry": "bottle",
+     "to": [
+      "px",
+      "345 mm",
+      "pz - 14 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "lift": 0,
+     "by": "ann.hand_r"
+    },
+    {
+     "t": "6.8 s",
+     "for": "1 s",
+     "actor": "ann",
+     "look": "display"
+    }
+   ],
+   "inputs": [
+    "-150 mm <= front_panel.xmin + front_panel.port_x <= -130 mm",
+    "110 mm <= front_panel.port_d <= 140 mm"
+   ]
+  },
+  {
+   "title": "فضّي السلة",
+   "duration": "7 s",
+   "expect": [
+    "design stays upright",
+    "travel of bin_m over 0.7 m",
+    "can on bin_m",
+    "can2 on bin_m"
+   ],
+   "actors": {
+    "ann": {
+     "model": "woman",
+     "at": [
+      "-600 mm",
+      "-260 mm",
+      0
+     ],
+     "facing": "-55 deg"
+    }
+   },
+   "design": {
+    "fixed": true,
+    "hollow": [
+     "bin_p",
+     "bin_m"
+    ],
+    "loose": [
+     "bin_m"
+    ],
+    "flexible": [
+     "belt",
+     "sw_l",
+     "sw_r",
+     "sw_home"
+    ]
+   },
+   "props": {
+    "can": {
+     "at": [
+      "(bin_m.xmin + bin_m.xmax) / 2 + 60 mm",
+      "260 mm",
+      "72 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      "30 deg"
+     ]
+    },
+    "can2": {
+     "model": "can",
+     "at": [
+      "(bin_m.xmin + bin_m.xmax) / 2 - 60 mm",
+      "360 mm",
+      "72 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      "-15 deg"
+     ],
+     "color": "#c8452f"
+    }
+   },
+   "grips": {
+    "handle_r": {
+     "kind": "hook",
+     "at": [
+      0,
+      "-30 mm",
+      0
+     ],
+     "from": [
+      0,
+      -1,
+      0
+     ],
+     "thumb": [
+      0,
+      0,
+      1
+     ]
+    },
+    "bin_m": {
+     "kind": "edge",
+     "at": [
+      0,
+      "bin_m.ymin - (bin_m.ymin + bin_m.ymax) / 2 + 8 mm",
+      "622 mm"
+     ],
+     "from": [
+      0,
+      -1,
+      0.4
+     ],
+     "thumb": [
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "camera": {
+    "from": [
+     "9 deg",
+     "10 deg"
+    ],
+    "at": [
+     "40 mm",
+     "-150 mm",
+     "940 mm"
+    ],
+    "span": "3.5 m"
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": "1.3 s",
+     "drive": "door_r_swing",
+     "to": "100 deg",
+     "grip": "handle_r",
+     "button": "افتح وطلّع السلة",
+     "restarts": true
+    },
+    {
+     "t": "2 s",
+     "for": "2.6 s",
+     "carry": "bin_m",
+     "to": [
+      "(bin_m.xmin + bin_m.xmax) / 2",
+      "-560 mm",
+      "4 mm"
+     ],
+     "lift": 0,
+     "hold": "0.6 s"
+    },
+    {
+     "t": "2 s",
+     "for": "2.6 s",
+     "camera": {
+      "span": "3.7 m",
+      "from": [
+       "4 deg",
+       "14 deg"
+      ]
+     }
+    }
+   ],
+   "inputs": [
+    "-150 mm <= front_panel.xmin + front_panel.port_x <= -130 mm",
+    "110 mm <= front_panel.port_d <= 140 mm"
+   ]
+  }
+ ]
+}

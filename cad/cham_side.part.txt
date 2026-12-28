@@ -1,0 +1,16 @@
+partdown 3
+part "B6 جدار غرفة التصوير" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#dcbb88"
+  made by saw then drill then coat
+  or made by laser then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param depth = 404 mm "العمق"
+  param height = 482 mm "الارتفاع"
+  param thick = 6 mm "التخانة"
+
+  sketch plan on yz { outline = rect(depth, height, center: [depth / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

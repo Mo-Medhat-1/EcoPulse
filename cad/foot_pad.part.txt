@@ -1,0 +1,14 @@
+partdown 3
+part "رجل بلاستيك 20 مم" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#33383d"
+  bought
+  designation "HDPE pad, 18 x 80 x 20 mm"
+
+
+  sketch plan on xy { outline = rect(18 mm, 80 mm, center: [9 mm, 40 mm]) }
+  pad = extrude(plan, 20 mm)
+  screw_hole = hole(pad.bottom, at: [9 mm, -40 mm], d: 5 mm, counterbore_d: 11 mm, counterbore_depth: 8 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

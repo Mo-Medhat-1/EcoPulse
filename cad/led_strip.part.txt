@@ -1,0 +1,17 @@
+partdown 3
+part "شريط إضاءة LED" {
+  mass 8 g
+  color "#f3f4f2"
+  bought
+  designation "LED strip 12 V, 300 mm"
+
+  param length = 300 mm "الطول"
+
+  sketch strip_plan on xy { outline = rect(10 mm, length, center: [5 mm, length / 2]) }
+  strip = extrude(strip_plan, 3 mm, down: true)
+  sketch leds_plan on strip.bottom { leds = repeat(rect(5 mm, 5 mm), at: row(from: [5 mm, -12 mm], to: [5 mm, -length + 12 mm], count: 13)) }
+  leds = extrude(leds_plan, 2 mm)
+  color leds.end "#fff2b0"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

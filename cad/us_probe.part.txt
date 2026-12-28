@@ -1,0 +1,19 @@
+partdown 3
+part "راس حساس مسافة مقاوم للمية" {
+  // rough: قطر الراس من كتالوج عام، محتاج قياس قبل الخرم
+  mass 18 g
+  color "#22262a"
+  bought
+  designation "JSN-SR04T waterproof probe, 22 mm hole"
+
+
+  sketch rim_plan on xz { rim = circle(d: 26 mm) }
+  rim = extrude(rim_plan, 2 mm)
+  sketch body_plan on xz(-18 mm) { body = circle(d: 21.8 mm) }
+  body = extrude(body_plan, 18 mm)
+  sketch face_plan on rim.front { face = circle(d: 18 mm) }
+  face = cut(face_plan, depth: 1 mm)
+  color face.floor "#5a6066"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

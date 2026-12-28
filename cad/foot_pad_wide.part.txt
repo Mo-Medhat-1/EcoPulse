@@ -1,0 +1,16 @@
+partdown 3
+part "رجل بلاستيك 20 مم تحت زاوية الأرض" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#33383d"
+  bought
+  designation "HDPE pad, 73 x 80 x 20 mm"
+
+  param hole_x = 43 mm "مكان الجاويط"
+
+  sketch plan on xy { outline = rect(73 mm, 80 mm, center: [36.5 mm, 40 mm]) }
+  pad = extrude(plan, 20 mm)
+  // جاويط الأرض بيعدّي فيها
+  anchor_hole = hole(pad.top, at: [hole_x, 40 mm], d: 9 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

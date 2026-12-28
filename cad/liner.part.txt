@@ -1,0 +1,17 @@
+partdown 3
+part "D5 صاج المجاري" {
+  // why: الوش اللي القطعة بتتزحلق عليه بيتبل ويتخبط، والصاج بيتغسل
+  material "Galvanized steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 240 MPa)
+  color "#b9c2c8"
+  made by shear
+  or made by laser then bend, material "304 stainless"
+
+  param length = 515.2385 mm "الطول"
+  param width = 384 mm "العرض"
+  param gauge = 0.5 mm "تخانة الصاج"
+
+  sketch plan on xy { outline = rect(length, width, center: [length / 2, width / 2]) }
+  board = extrude(plan, gauge)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

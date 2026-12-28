@@ -1,0 +1,27 @@
+partdown 3
+part "A7 ضلفة أمامية ميتال" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 479 mm "العرض"
+  param height = 734 mm "الارتفاع"
+  param thick = 18 mm "التخانة"
+
+  sketch plan on xz(-thick) { outline = rect(width, height, center: [width / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // ثقب أسطوانة القفل
+  lock_hole = hole(board.front, at: [149 mm, height - 20 mm], d: 19.5 mm)
+  // ثقبين المقبض
+  handle_holes = hole(board.front, at: [[44 mm, 476 mm], [44 mm, 604 mm]], d: 5 mm)
+  // كسر حافة خفيف للإيد
+  soft = fillet(edges(board.front, board.sides), 2 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [width + 1 mm, -2.5 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock_at = place(origin: [149 mm, 0, height - 20 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame handle_at = place(origin: [44 mm, 0, 540 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame label_at = place(origin: [width / 2, 0, 330 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame leaf_at = place(origin: [width + 1 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

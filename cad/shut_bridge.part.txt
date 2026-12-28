@@ -1,0 +1,18 @@
+partdown 3
+part "A18 كوبري موتور البوابة" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#cfa56c"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 490 mm "العرض"
+  param depth = 60 mm "العمق"
+  param thick = 18 mm "التخانة"
+
+  sketch plan on xy { outline = rect(width, depth, center: [width / 2, depth / 2]) }
+  board = extrude(plan, thick)
+  // مسامير حامل الموتور
+  bracket_holes = hole(board.top, at: [[width / 2 - 15.5 mm, 32 mm], [width / 2 + 15.5 mm, 32 mm]], d: 4.5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

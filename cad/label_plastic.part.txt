@@ -1,0 +1,24 @@
+partdown 3
+part "علامة البلاستيك (استيكر)" {
+  material "Vinyl film" (density: 1350 kg/m3)
+  color "#2f8f5b"
+  made by "vinyl cutting"
+  or made by laser, material "Acrylic" (density: 1190 kg/m3)
+
+
+  // رسمة قزازة وتحتها الكلمة
+  sketch card_plan on xz { card = rect(230 mm, 330 mm, center: [0, -10 mm], corner: 16 mm) }
+  card = extrude(card_plan, 0.2 mm)
+  sketch label_plan on card.front {
+    bottle = polygon([[-30 mm, -80 mm], [30 mm, -80 mm], [30 mm, 40 mm], [13 mm, 74 mm], [13 mm, 92 mm], [-13 mm, 92 mm], [-13 mm, 74 mm], [-30 mm, 40 mm]], corner: 5 mm)
+    cap = rect(32 mm, 14 mm, center: [0, 103 mm], corner: 2 mm)
+    waist = rect(60 mm, 5 mm, center: [0, 20 mm]) + rect(60 mm, 5 mm, center: [0, -30 mm])
+    word = text("PLASTIC", height: 36 mm, font: bold, at: [0, -140 mm], align: center)
+    outline = (bottle - waist) + cap + word
+  }
+  label = extrude(label_plan, 0.4 mm)
+  color label.end "#f4f3ec"
+  color label.sides "#f4f3ec"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

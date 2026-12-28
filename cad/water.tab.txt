@@ -1,0 +1,369 @@
+{
+ "title": "اختبار المية",
+ "about": "المية بتروح فين، وبتوصل لأي كهربا",
+ "show": "model",
+ "format": "4.160",
+ "headline": "{ML(case, 0)+ML(case, 1)+ML(case, 2)+ML(case, 3)+ML(case, 4)+ML(case, 5)+ML(case, 6)+ML(case, 7)+ML(case, 8) as volume (ml):0} على الكهربا",
+ "note": "تتبّع نقط على شكل الموديل. الكميات تقريبية، والتشرّب من الوصلات مش محسوب.",
+ "look": [
+  0.75,
+  -1.1,
+  0.45
+ ],
+ "faint": "rest",
+ "rows": [
+  {
+   "name": "الحالة",
+   "slider": "case",
+   "range": [
+    1,
+    6
+   ],
+   "start": 2,
+   "step": 1,
+   "note": "1 مطر من قدام، 2 مطر من ورا، 3 الفتحة مقفولة، 4 الفتحة مفتوحة، 5 فرقعة على المهد، 6 فرقعة في المجرى."
+  },
+  {
+   "name": "ESP32 ومحول 5 فولت",
+   "parts": [
+    "board_main",
+    "buck"
+   ],
+   "value": "{ML(case, 0) as volume (ml):1}",
+   "note": "ممكن الرش يعدّي من فتحات التهوية اللي فوق ويوصل للوحة.",
+   "warn": "ML(case, 0) - 0.4 ml"
+  },
+  {
+   "name": "البطارية",
+   "parts": [
+    "battery"
+   ],
+   "value": "{ML(case, 1) as volume (ml):1}",
+   "note": "المية بتدخل من فتحات التهوية اللي تحت، وتتجمع على أرضية البطارية.",
+   "warn": "ML(case, 1) - 0.4 ml"
+  },
+  {
+   "name": "الفيوز والمنظم والمفتاح",
+   "parts": [
+    "fuse_main",
+    "charger",
+    "isolator"
+   ],
+   "value": "{ML(case, 2) as volume (ml):1}",
+   "note": "بتوصلها نقط من فوق الحاجز الخلفي.",
+   "warn": "ML(case, 2) - 0.4 ml"
+  },
+  {
+   "name": "موتور البوابة",
+   "parts": [
+    "mot_shut"
+   ],
+   "value": "{ML(case, 3) as volume (ml):1}",
+   "note": "رذاذ بس وقت الفرقعة. موتورين القلاب موصلهمش حاجة.",
+   "warn": "ML(case, 3) - 0.4 ml"
+  },
+  {
+   "name": "حساس المعادن",
+   "parts": [
+    "cradle.sensor"
+   ],
+   "value": "{ML(case, 4) as volume (ml):1}",
+   "note": "المية بتنزل حوالين الحساس وتمشي على جسمه لحد السلك.",
+   "warn": "ML(case, 4) - 0.4 ml"
+  },
+  {
+   "name": "سويتشات الضلفتين",
+   "parts": [
+    "sw_door_l",
+    "sw_door_r"
+   ],
+   "value": "{ML(case, 5) as volume (ml):1}",
+   "note": "نقط قليلة من حرف سقف السلتين.",
+   "warn": "ML(case, 5) - 0.4 ml"
+  },
+  {
+   "name": "الشاشة",
+   "parts": [
+    "lcd"
+   ],
+   "value": "{ML(case, 6) as volume (ml):1}",
+   "note": "شباك الشاشة في الواجهة مفتوح، من غير غطا شفاف.",
+   "warn": "ML(case, 6) - 0.4 ml"
+  },
+  {
+   "name": "الكاميرا والإضاءة",
+   "parts": [
+    "cam_1",
+    "led_1",
+    "led_2"
+   ],
+   "value": "{ML(case, 7) as volume (ml):1}",
+   "note": "رذاذ بيطلع لسقف الغرفة وقت الفرقعة.",
+   "warn": "ML(case, 7) - 0.4 ml"
+  },
+  {
+   "name": "حساس المستخدم",
+   "parts": [
+    "us_4"
+   ],
+   "value": "{ML(case, 8) as volume (ml):1}",
+   "note": "من العينين المفتوحين في الواجهة.",
+   "warn": "ML(case, 8) - 0.4 ml"
+  },
+  {
+   "name": "رولمان المهد",
+   "parts": [
+    "bear_f",
+    "bear_r"
+   ],
+   "value": "{ML(case, 9) as volume (ml):1}",
+   "note": "مش كهربا، بس المية بتمشي على العمود وتصدّي الرولمان."
+  },
+  {
+   "name": "نزل جوه السلتين",
+   "value": "{BIN(case) as volume (ml):0}",
+   "note": "ده المكان الصح للمية: بتتفضّى مع السلة."
+  }
+ ],
+ "maps": [
+  {
+   "name": "مية على القطعة",
+   "parts": [
+    "board_main",
+    "buck"
+   ],
+   "shownAs": "volume (ml)",
+   "range": [
+    0,
+    "5 ml"
+   ],
+   "value": "ML(case, 0)",
+   "colors": [
+    "#c9d3da",
+    "#f2a03d",
+    "#d62828"
+   ]
+  },
+  {
+   "name": "مية على القطعة",
+   "parts": [
+    "battery"
+   ],
+   "shownAs": "volume (ml)",
+   "range": [
+    0,
+    "5 ml"
+   ],
+   "value": "ML(case, 1)",
+   "colors": [
+    "#c9d3da",
+    "#f2a03d",
+    "#d62828"
+   ]
+  },
+  {
+   "name": "مية على القطعة",
+   "parts": [
+    "fuse_main",
+    "charger",
+    "isolator"
+   ],
+   "shownAs": "volume (ml)",
+   "range": [
+    0,
+    "5 ml"
+   ],
+   "value": "ML(case, 2)",
+   "colors": [
+    "#c9d3da",
+    "#f2a03d",
+    "#d62828"
+   ]
+  },
+  {
+   "name": "مية على القطعة",
+   "parts": [
+    "mot_shut"
+   ],
+   "shownAs": "volume (ml)",
+   "range": [
+    0,
+    "5 ml"
+   ],
+   "value": "ML(case, 3)",
+   "colors": [
+    "#c9d3da",
+    "#f2a03d",
+    "#d62828"
+   ]
+  },
+  {
+   "name": "مية على القطعة",
+   "parts": [
+    "cradle.sensor"
+   ],
+   "shownAs": "volume (ml)",
+   "range": [
+    0,
+    "5 ml"
+   ],
+   "value": "ML(case, 4)",
+   "colors": [
+    "#c9d3da",
+    "#f2a03d",
+    "#d62828"
+   ]
+  },
+  {
+   "name": "مية على القطعة",
+   "parts": [
+    "sw_door_l",
+    "sw_door_r"
+   ],
+   "shownAs": "volume (ml)",
+   "range": [
+    0,
+    "5 ml"
+   ],
+   "value": "ML(case, 5)",
+   "colors": [
+    "#c9d3da",
+    "#f2a03d",
+    "#d62828"
+   ]
+  },
+  {
+   "name": "مية على القطعة",
+   "parts": [
+    "lcd"
+   ],
+   "shownAs": "volume (ml)",
+   "range": [
+    0,
+    "5 ml"
+   ],
+   "value": "ML(case, 6)",
+   "colors": [
+    "#c9d3da",
+    "#f2a03d",
+    "#d62828"
+   ]
+  },
+  {
+   "name": "مية على القطعة",
+   "parts": [
+    "cam_1",
+    "led_1",
+    "led_2"
+   ],
+   "shownAs": "volume (ml)",
+   "range": [
+    0,
+    "5 ml"
+   ],
+   "value": "ML(case, 7)",
+   "colors": [
+    "#c9d3da",
+    "#f2a03d",
+    "#d62828"
+   ]
+  },
+  {
+   "name": "مية على القطعة",
+   "parts": [
+    "us_4"
+   ],
+   "shownAs": "volume (ml)",
+   "range": [
+    0,
+    "5 ml"
+   ],
+   "value": "ML(case, 8)",
+   "colors": [
+    "#c9d3da",
+    "#f2a03d",
+    "#d62828"
+   ]
+  },
+  {
+   "name": "مية على القطعة",
+   "parts": [
+    "bear_f",
+    "bear_r"
+   ],
+   "shownAs": "volume (ml)",
+   "range": [
+    0,
+    "5 ml"
+   ],
+   "value": "ML(case, 9)",
+   "colors": [
+    "#c9d3da",
+    "#f2a03d",
+    "#d62828"
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "path": [
+    "PX(case, round(u * 149), t)",
+    "PY(case, round(u * 149), t)",
+    "PZ(case, round(u * 149), t)"
+   ],
+   "speed": "0.7 m/s",
+   "lines": 150,
+   "color": "#1f7ae0"
+  }
+ ],
+ "marks": [
+  {
+   "at": [
+    "if((case > 0.5) * (case < 1.5), 0 mm)",
+    "410 mm",
+    "2420 mm"
+   ],
+   "text": "مطر من قدام: 10 دقايق، 50 مم/ساعة"
+  },
+  {
+   "at": [
+    "if((case > 1.5) * (case < 2.5), 0 mm)",
+    "410 mm",
+    "2420 mm"
+   ],
+   "text": "مطر من ورا: 10 دقايق، 50 مم/ساعة"
+  },
+  {
+   "at": [
+    "if((case > 2.5) * (case < 3.5), 0 mm)",
+    "410 mm",
+    "2420 mm"
+   ],
+   "text": "نص لتر على الفتحة وهي مقفولة"
+  },
+  {
+   "at": [
+    "if((case > 3.5) * (case < 4.5), 0 mm)",
+    "410 mm",
+    "2420 mm"
+   ],
+   "text": "نص لتر في الفتحة وهي مفتوحة"
+  },
+  {
+   "at": [
+    "if((case > 4.5) * (case < 5.5), 0 mm)",
+    "410 mm",
+    "2420 mm"
+   ],
+   "text": "إزازة 1.5 لتر فرقعت على المهد"
+  },
+  {
+   "at": [
+    "if((case > 5.5) * (case < 6.5), 0 mm)",
+    "410 mm",
+    "2420 mm"
+   ],
+   "text": "إزازة 1.5 لتر فرقعت في المجرى"
+  }
+ ]
+}

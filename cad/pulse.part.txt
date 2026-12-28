@@ -1,0 +1,13 @@
+partdown 3
+part "خط النبض (استيكر)" {
+  material "Vinyl film" (density: 1350 kg/m3)
+  color "#35b56a"
+  made by "vinyl cutting"
+  or made by laser, material "Acrylic" (density: 1190 kg/m3)
+
+
+  sketch pulse_plan on xz { trace = stroke([[-440 mm, 0], [-60 mm, 0], [-40 mm, 14 mm], [-20 mm, 0], [0, 0], [16 mm, -16 mm], [44 mm, 44 mm], [72 mm, -30 mm], [88 mm, 0], [116 mm, 0], [136 mm, 16 mm], [156 mm, 0], [440 mm, 0]], width: 7 mm) }
+  pulse = extrude(pulse_plan, 0.5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "كاميرا ESP32-S3-CAM" {
+  // rough: المقاسات من موديل مشابه، محتاجة قياس
+  mass 12 g
+  color "#1c2024"
+  bought
+  designation "ESP32-S3-CAM"
+
+
+  sketch board_plan on xy { outline = rect(40 mm, 27 mm, corner: 1 mm) }
+  board = extrude(board_plan, 5 mm, down: true)
+  sketch lens_plan on board.bottom { base = rect(8 mm, 8 mm) }
+  lens_base = extrude(lens_plan, 5 mm)
+  color lens_base "#26282b"
+  sketch glass_plan on lens_base.bottom { glass = circle(d: 7 mm) }
+  lens = extrude(glass_plan, 3 mm)
+  color lens.end "#4a7ba6"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

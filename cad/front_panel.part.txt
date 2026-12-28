@@ -1,0 +1,35 @@
+partdown 3
+part "A3 واجهة التحكم" {
+  material "Water-resistant plywood" (density: 680 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#23292b"
+  made by saw then drill then coat
+  or made by cnc_router then coat, material "Birch plywood" (density: 700 kg/m3)
+
+  param width = 964 mm "العرض"
+  param height = 744 mm "الارتفاع"
+  param thick = 18 mm "التخانة"
+  param port_x = 342 mm "مركز الفتحة: X"
+  param port_y = 270 mm "مركز الفتحة: Z"
+  param port_d = 130 mm "قطر الفتحة"
+  param rail_y = 150 mm "ارتفاع عارضة الرولمان"
+
+  sketch plan on xz(-thick) { outline = rect(width, height, center: [width / 2, height / 2]) }
+  board = extrude(plan, thick)
+  // فتحة إدخال القطعة
+  port = hole(board.front, at: [port_x, port_y], d: port_d)
+  // شباك الشاشة
+  sketch lcd_plan on board.front { window = rect(72 mm, 25 mm, center: [width / 2 + 240 mm, 290 mm], corner: 2 mm) }
+  lcd_window = cut(lcd_plan)
+  // راس حساس المستخدم المقاوم للمية
+  eye = hole(board.front, at: [width / 2 + 240 mm, 195 mm], d: 22.5 mm)
+  // زرار الطوارئ
+  stop_hole = hole(board.front, at: [width / 2 + 400 mm, 150 mm], d: 22 mm)
+  // مسامير التثبيت في المراين
+  screw_holes = hole(board.front, at: grid(center: [width / 2, 220 mm], count: [2, 3], step: [width - 40 mm, 160 mm]), d: 5 mm)
+  // ثقوب مسامير كرسي الرولمان الأمامي وعارضته
+  rail_holes = hole(board.back, at: [[-port_x - 180 mm, rail_y], [-port_x + 180 mm, rail_y]], d: 3 mm, depth: 12 mm)
+  // حافة الفتحة مدوّرة عشان متجرحش الإيد
+  port_soft = fillet(edges(board.front, port.wall), 5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

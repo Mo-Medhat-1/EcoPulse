@@ -1,0 +1,14 @@
+partdown 3
+part "إطار الفتحة (استيكر)" {
+  material "Vinyl film" (density: 1350 kg/m3)
+  color "#35b56a"
+  made by "vinyl cutting"
+  or made by laser, material "Acrylic" (density: 1190 kg/m3)
+
+  param port_d = 130 mm "قطر الفتحة"
+
+  sketch ring_plan on xz { outline = circle(d: port_d + 46 mm) - circle(d: port_d + 14 mm) }
+  ring = extrude(ring_plan, 0.5 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

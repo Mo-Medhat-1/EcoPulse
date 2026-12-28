@@ -1,0 +1,26 @@
+partdown 3
+part "كرسي رولمان KFL08" {
+  mass 40 g
+  color "#aab2b9"
+  bought
+  designation "Stainless KFL08 (SKFL08), 8 mm, greased"
+
+  param big = 13.5 mm "نص قطر الجسم"
+  param small = 6 mm "نص قطر الودن"
+  param reach = 18 mm "الودن عن المركز"
+
+  let mx = (big - small) / reach
+  let my = sqrt(1 - mx * mx)
+  sketch flange_plan on xz(-5 mm) {
+    outline = path([big * mx, big * my], line([reach + small * mx, small * my]), arc([reach + small * mx, -small * my], center: [reach, 0], way: cw), line([big * mx, -big * my]), arc([-big * mx, -big * my], center: [0, 0], way: cw), line([-reach - small * mx, -small * my]), arc([-reach - small * mx, small * my], center: [-reach, 0], way: cw), line([-big * mx, big * my]), arc([big * mx, big * my], center: [0, 0], way: cw))
+  }
+  flange = extrude(flange_plan, 5 mm)
+  sketch hub_plan on flange.back { hub = circle(d: 22 mm) }
+  hub = extrude(hub_plan, 8 mm)
+  sketch race_plan on hub.back { race = circle(d: 18 mm) - circle(d: 13 mm) }
+  race = cut(race_plan, depth: 1 mm)
+  bore = hole(flange.front, at: [0, 0], d: 8 mm)
+  bolt_holes = hole(flange.front, at: [[-reach, 0], [reach, 0]], d: 4.8 mm)
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

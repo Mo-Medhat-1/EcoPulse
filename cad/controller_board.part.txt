@@ -1,0 +1,23 @@
+partdown 3
+part "بريد بورد MB102 + ESP32" {
+  mass 110 g
+  color "#eef0f2"
+  bought
+  designation "MB-102 + ESP32 38-pin"
+
+
+  sketch bread_plan on xz { outline = rect(165 mm, 55 mm, center: [82.5 mm, 27.5 mm], corner: 1 mm) }
+  bread = extrude(bread_plan, 9 mm, down: true)
+  sketch groove_plan on bread.back { groove = rect(161 mm, 3 mm, center: [-82.5 mm, 27.5 mm]) }
+  groove = cut(groove_plan, depth: 3 mm)
+  sketch pins_plan on bread.back { rows = repeat(rect(50 mm, 2.5 mm), at: [[-34 mm, 15.5 mm], [-34 mm, 38.5 mm]]) }
+  rows = extrude(pins_plan, 9 mm)
+  sketch esp_plan on xz(-18 mm) { board = rect(52 mm, 28 mm, center: [34 mm, 27 mm], corner: 1 mm) }
+  esp = extrude(esp_plan, 1.6 mm, down: true)
+  color esp "#1c2024"
+  sketch can_plan on esp.back { can = rect(18 mm, 16 mm, center: [-18 mm, 27 mm]) }
+  can = extrude(can_plan, 3 mm)
+  color can "#c5ccd2"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

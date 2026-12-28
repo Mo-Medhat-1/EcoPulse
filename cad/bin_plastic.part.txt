@@ -1,0 +1,36 @@
+partdown 3
+part "سلة البلاستيك 90 لتر" {
+  // rough: السلة لسه متشرتش: المقاس من الموقع، والشكل والوزن تقريبيين، والغطا متشال
+  mass 5.5 kg
+  color "#2f8f5b"
+  bought
+  designation "Wheeled bin 90 L, 540 x 450 x 670 mm"
+
+  param width = 450 mm "العرض"
+  param depth = 540 mm "العمق"
+  param height = 670 mm "الارتفاع بالغطا"
+
+  // جسم مسلوب بحيطان 4 مم
+  sketch foot on xy(25 mm) { outline = rect(width * 0.76, depth * 0.74, corner: 30 mm) }
+  sketch mouth on xy(height - 35 mm) { outline = rect(width * 0.93, depth * 0.93, corner: 34 mm) }
+  body = loft([foot, mouth])
+  sketch foot_in on xy(30 mm) { outline = rect(width * 0.76 - 8 mm, depth * 0.74 - 8 mm, corner: 26 mm) }
+  sketch mouth_in on xy(height - 34 mm) { outline = rect(width * 0.93 - 8 mm, depth * 0.93 - 8 mm, corner: 30 mm) }
+  inside = cut(loft: [foot_in, mouth_in])
+  // الشفة اللي بتتمسك منها
+  sketch rim_plan on xy(height - 65 mm) { outline = rect(width, depth, corner: 40 mm) - rect(width * 0.93 - 7 mm, depth * 0.93 - 7 mm, corner: 30 mm) }
+  rim = extrude(rim_plan, 30 mm)
+  // رجلين قدام عشان السلة تقف مستوية
+  sketch feet_plan on xy { feet = repeat(rect(50 mm, 40 mm, corner: 8 mm), at: [[-width * 0.25, -depth * 0.31], [width * 0.25, -depth * 0.31]]) }
+  feet = extrude(feet_plan, 28 mm)
+  // العجل من ورا
+  sketch wheel_plan on yz(-width / 2 + 12 mm) { wheel = circle(d: 160 mm, center: [depth / 2 - 85 mm, 80 mm]) }
+  wheel_l = extrude(wheel_plan, 34 mm)
+  sketch wheel_plan_r on yz(width / 2 - 46 mm) { wheel = circle(d: 160 mm, center: [depth / 2 - 85 mm, 80 mm]) }
+  wheel_r = extrude(wheel_plan_r, 34 mm)
+  sketch axle_plan on yz(-width / 2 + 40 mm) { axle = circle(d: 16 mm, center: [depth / 2 - 85 mm, 80 mm]) }
+  axle = extrude(axle_plan, width - 80 mm)
+  color wheel_l.sides + wheel_r.sides "#1d2022"
+  // نقطة التركيب في المجموعة
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
