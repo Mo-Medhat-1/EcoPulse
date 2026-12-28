@@ -25,14 +25,14 @@ Supported by the IEEE Region 8 Sustainable Universities Program (IEEE-R8SUP-2026
 |---|---|
 | 3D design | v3.1 drawn, not frozen |
 | Controller logic (ESP32) | Runs in the Wokwi simulator, not on hardware |
-| Wiring schematic | Draft 0.1, waiting for an electrician |
+| Wiring schematic | Draft 0.2, waiting for an electrician |
 | Weather protection | Fails the simulated rain test; fixes proposed |
 | Camera model and app | Not started in this repository |
 
 ## Try it
 
 - **Simulation:** follow [`sim/wokwi/README.md`](sim/wokwi/README.md) (Arabic) to run the controller in your browser, or watch [one full plastic cycle](sim/wokwi-plastic-cycle.mp4).
-- **Wiring:** open the [PDF](electrical/EcoPulse-wiring.pdf), or `electrical/kicad/EcoPulse.kicad_pro` in KiCad 7 or later.
+- **Wiring:** see the [full circuit on one page](electrical/EcoPulse-full-circuit.pdf), the [detailed sheets](electrical/EcoPulse-wiring.pdf), or `electrical/kicad/EcoPulse.kicad_pro` in KiCad 7 or later.
 - **3D viewer:** run the command below, then open <http://localhost:8000>. It needs an internet connection.
 
 ```bash
