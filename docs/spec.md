@@ -33,7 +33,7 @@ WD SN5000 1 TB. NOT confirmed: Raspberry Pi 5, C920, screen, QR reader, XL4015
 - A1 shutter: 17HS4401S direct, falls closed without power
 - ONE panel lengthwise, bolted M6 through its frame holes to two rails, tilt 15 deg, low edge at the front (south). Second panel to be returned
 - Two wall brackets at 1.8 m. Side against the wall, 90 cm free behind for service
-- ESP32 pins (revised 28 Dec 2026 with the wiring, untested): 25/26 A1 step/dir, 27/14 A2+A2b step/dir, 13 EN all (10k to 3.3 V), 32/33 A1 closed/open, 4 A2 home, 16 A2 ends (NC in series), 17 three doors in series, 18 trig bins + user, 19 trig item, 34/35/36/39 echo plastic/metal/item/user via 1k/2k divider, 23 metal sensor via PC817, 5/15 TX/RX to the camera board, 2 LED MOSFET, 21/22 I2C
+- ESP32 pins (revised 28 Dec 2026 with the wiring, untested): 25/26 A1 step/dir, 27/14 A2+A2b step/dir, 13 EN all (10k to 3.3 V), 32/33 A1 closed/open, 4 A2 home, 16 A2 ends (NC in series), 17 four doors in series, 18 trig bins + user, 19 trig item, 34/35/36/39 echo plastic/metal/item/user via 1k/2k divider, 23 three metal sensors in parallel via PC817, 5/15 TX/RX to the Raspberry Pi 5 (or to the camera board without a Pi), 2 LED MOSFET, 21/22 I2C
 - Fed from controller LOAD terminals; GND bar on LOAD -, never on battery -
 
 ## Model changes in v3.1 (relative to the v3.0 FreeCAD script)
@@ -67,10 +67,20 @@ Changed in the assembly steps only: wall and floor fixing now comes before the c
 Drawn terminal to terminal in the CAD's Build it tab, steps 46-62, 100 wires; GPIO map in the tab "خريطة التوصيل".
 - Battery + > 30 A fuse > isolator > controller BAT+. Panel > 15 A inline fuse > PV+, connected last, disconnected first
 - LOAD+ > 3-way fuse box, 5 A each: F2 > emergency stop NC > motor drivers; F3 > XL4015 at 5.1 V > ESP32, camera, HC-SR04; F4 > LEDs and metal sensor. All grounds meet at terminals 7-12 from LOAD-
-- Open: no hole or gland drawn for the panel cable; panel fuse needs an inline holder; at 1 A per coil the cradle may lack torque with a full 2 L bottle; driver-board terminals, camera pins 21/47 and motor ratings unconfirmed; controller terminal order confirmed by photo (panel, battery, load, each + then -); Pi 5 not wired
-- Door cut-off (user request, schematic draft 0.2): each door gets a second micro switch. SW9-SW11 sit in series after the emergency stop and cut the motor 12 V without the program; SW6-SW8 still tell the ESP32. Uses 11 of the 12 switches. Not in the CAD: no mounting drawn. Switch rating at 12 V DC unconfirmed
-- Camera: OV3660 on the ESP32-S3-CAM, serial link to the main ESP32. An ESP32-C3 was considered; it has no camera port. Ribbon pin order unconfirmed
-- Metal sensor: one sensor misses a 115 mm can in about half of the possible resting positions. Three sensors proposed, not accepted yet
+- Changed on 29 Dec 2026, see "Wiring update" below: camera and Pi 5, fourth door, user sensor, metal sensors, second fuse box
+- Open: no hole or gland drawn for the panel cable; panel fuse needs an inline holder; at 1 A per coil the cradle may lack torque with a full 2 L bottle; driver-board terminals, camera pins 21/47 and motor ratings unconfirmed; controller terminal order confirmed by photo (panel, battery, load, each + then -)
+- Door cut-off (user request, schematic draft 0.2): each door gets a second micro switch. SW9-SW11 sit in series after the emergency stop and cut the motor 12 V without the program; SW6-SW8 still tell the ESP32. The battery door added on 29 Dec has no cut-off. Not in the CAD: no mounting drawn. Switch rating at 12 V DC unconfirmed
+- Camera: OV3660 on the ESP32-S3-CAM. An ESP32-C3 was considered; it has no camera port. Ribbon pin order unconfirmed
+- Metal sensor: one sensor missed a 115 mm can in about half of the possible resting positions, so the CAD now has three
+
+### Wiring update (CAD of 29 Dec 2026, schematic draft 0.3, nothing powered or tested)
+The wires are in `electrical/kicad/cad_wires.json`; the rest of `cad/` is still the 28 Dec copy.
+- Camera: the ESP32-S3-CAM only takes pictures and sends them to the Pi 5 over one USB cable (data and power). The Pi names the item and answers the main ESP32: Pi GPIO14 TX to pin 15, pin 5 to Pi GPIO15 RX, 1k in each wire, common GND. No answer in 2 s: the item is given back. Without a Pi the camera board answers on 5/15 as before. ASSUMED: native USB port, 115200 baud, `/dev/ttyAMA0`
+- Pi 5 and CM5 are NOT confirmed. The CM5 connects to the Pi by a network cable
+- Second fuse box from LOAD+: F5 5 A Pi converter, F6 5 A CM5 converter, F7 1 A 80 mm fan. One 5.1 V converter, 5 A or more, per computer. The panel fuse, F5 in draft 0.2, is now F8
+- Doors: left, right, battery, back in series on pin 17 (SW6, SW7, SW12, SW8). OPEN: the battery door stops the motors through the program only. A power cut-off on all four needs 13 switches and there are 12
+- User sensor: JSN-SR04T on the same wires, blind closer than about 20-25 cm (general figure, not measured)
+- Three metal sensors in parallel on pin 23. How many cans they still miss is not tested, so the program does not treat "no metal" as proof
 
 ## Wind and water tests (28 Dec 2026, simplified simulations, not checked against real tests)
 Wind, 100 km/h, tab "Simulate wind": worst case from the back, 1,524 N pull per wall tie against an ASSUMED 1,400 N for M10 set 80 mm in solid brick, so not a pass. 976 N from the front. Untied, it tips at about 49 km/h (back) or 61 km/h (front). Panel lift 424 N.

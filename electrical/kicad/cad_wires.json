@@ -1,0 +1,110 @@
+{
+ "source": "EcoPulse kiosk v3.1 CAD, https://claude.ai/artifact/RSuUKXDGdA25sKba49SxxL, version 1798533368-1a3e, 29 Dec 2026, Build it tab. Wire ends only; newer than ../../cad/.",
+ "steps": [
+  {"step": 49, "title": "جهّز صينية المعالجة", "wires": [
+   {"from": ["conv_pi", "48 mm", "50.5 mm", "20.4 mm"], "to": ["pi5", "11.2 mm", "-0.5 mm", "8.8 mm"]},
+   {"from": ["conv_cm", "48 mm", "50.5 mm", "20.4 mm"], "to": ["cm5", "116 mm", "90.4 mm", "14 mm"]}]},
+  {"step": 52, "title": "وزّع 12 فولت من المنظم", "wires": [
+   {"from": ["charger", "52 mm", "35.4 mm", "8 mm"], "to": ["fuse_box", "100 mm", "18.4 mm", "2 mm"]},
+   {"from": ["charger", "30 mm", "35.4 mm", "8 mm"], "to": ["term", "52.5 mm", "16.4 mm", "6 mm"]},
+   {"from": ["fuse_box", "25 mm", "18.4 mm", "2 mm"], "to": ["term", "92.5 mm", "16.4 mm", "6 mm"]}]},
+  {"step": 53, "title": "عدّي كهربة المواتير على الطوارئ", "wires": [
+   {"from": ["fuse_box", "75 mm", "18.4 mm", "2 mm"], "to": ["estop", "-7 mm", "50.4 mm", 0]},
+   {"from": ["estop", "7 mm", "50.4 mm", 0], "to": ["term", "112.5 mm", "16.4 mm", "6 mm"]}]},
+  {"step": 54, "title": "اظبط محول الـ 5 فولت لوحده", "wires": [
+   {"from": ["fuse_box", "50 mm", "18.4 mm", "2 mm"], "to": ["buck", "3 mm", "8 mm", "31 mm"]},
+   {"from": ["term", "52.5 mm", "16.4 mm", "6 mm"], "to": ["buck", "3 mm", "8 mm", "7 mm"]},
+   {"from": ["buck", "63 mm", "8 mm", "31 mm"], "to": ["term", "72.5 mm", "16.4 mm", "6 mm"]},
+   {"from": ["buck", "63 mm", "8 mm", "7 mm"], "to": ["term", "22.5 mm", "16.4 mm", "6 mm"]}]},
+  {"step": 55, "title": "غذّي الـ ESP32 والبريد بورد", "wires": [
+   {"from": ["term", "72.5 mm", "16.4 mm", "6 mm"], "to": ["board_main", "120 mm", "9.6 mm", "52.5 mm"]},
+   {"from": ["term", "12.5 mm", "16.4 mm", "6 mm"], "to": ["board_main", "124 mm", "9.6 mm", "49.5 mm"]},
+   {"from": ["board_main", "64 mm", "9.6 mm", "52.5 mm"], "to": ["board_main", "56.82 mm", "20.2 mm", "38.5 mm"]},
+   {"from": ["board_main", "48 mm", "9.6 mm", "49.5 mm"], "to": ["board_main", "44.12 mm", "20.2 mm", "38.5 mm"]},
+   {"from": ["board_main", "11.1 mm", "20.2 mm", "38.5 mm"], "to": ["board_main", "6 mm", "9.6 mm", "2.5 mm"]}]},
+  {"step": 56, "title": "وصّل كهربة الدرايفرات", "wires": [
+   {"from": ["term", "112.5 mm", "16.4 mm", "6 mm"], "to": ["drv_1", "51 mm", "12.4 mm", "8 mm"]},
+   {"from": ["term", "102.5 mm", "16.4 mm", "6 mm"], "to": ["drv_2", "51 mm", "12.4 mm", "8 mm"]},
+   {"from": ["term", "106.5 mm", "16.4 mm", "6 mm"], "to": ["drv_3", "51 mm", "12.4 mm", "8 mm"]},
+   {"from": ["term", "42.5 mm", "16.4 mm", "6 mm"], "to": ["drv_1", "51 mm", "12.4 mm", "12.8 mm"]},
+   {"from": ["term", "46.5 mm", "16.4 mm", "6 mm"], "to": ["drv_2", "51 mm", "12.4 mm", "12.8 mm"]},
+   {"from": ["term", "32.5 mm", "16.4 mm", "6 mm"], "to": ["drv_3", "51 mm", "12.4 mm", "12.8 mm"]},
+   {"from": ["board_main", "140 mm", "9.6 mm", "2.5 mm"], "to": ["drv_1", "5 mm", "12.4 mm", "10 mm"]},
+   {"from": ["drv_1", "5 mm", "12.4 mm", "10 mm"], "to": ["drv_2", "5 mm", "12.4 mm", "10 mm"]},
+   {"from": ["drv_2", "5 mm", "12.4 mm", "10 mm"], "to": ["drv_3", "5 mm", "12.4 mm", "10 mm"]}]},
+  {"step": 57, "title": "وصّل أوامر الدرايفرات", "wires": [
+   {"from": ["board_main", "31.42 mm", "20.2 mm", "38.5 mm"], "to": ["drv_1", "5 mm", "12.4 mm", "25 mm"]},
+   {"from": ["board_main", "33.96 mm", "20.2 mm", "38.5 mm"], "to": ["drv_1", "5 mm", "12.4 mm", "30 mm"]},
+   {"from": ["board_main", "36.5 mm", "20.2 mm", "38.5 mm"], "to": ["drv_2", "5 mm", "12.4 mm", "25 mm"]},
+   {"from": ["drv_2", "5 mm", "12.4 mm", "25 mm"], "to": ["drv_3", "5 mm", "12.4 mm", "25 mm"]},
+   {"from": ["board_main", "39.04 mm", "20.2 mm", "38.5 mm"], "to": ["drv_2", "5 mm", "12.4 mm", "30 mm"]},
+   {"from": ["drv_2", "5 mm", "12.4 mm", "30 mm"], "to": ["drv_3", "5 mm", "12.4 mm", "30 mm"]},
+   {"from": ["board_main", "46.66 mm", "20.2 mm", "38.5 mm"], "to": ["drv_1", "5 mm", "12.4 mm", "20 mm"]},
+   {"from": ["drv_1", "5 mm", "12.4 mm", "20 mm"], "to": ["drv_2", "5 mm", "12.4 mm", "20 mm"]},
+   {"from": ["drv_2", "5 mm", "12.4 mm", "20 mm"], "to": ["drv_3", "5 mm", "12.4 mm", "20 mm"]}]},
+  {"step": 58, "title": "وصّل المواتير التلاتة", "wires": [
+   {"from": ["mot_shut", 0, "31.4 mm", "23 mm"], "to": ["drv_1", "51 mm", "12.4 mm", "24.8 mm"]},
+   {"from": ["mot_tilt_a", 0, "51.4 mm", "23 mm"], "to": ["drv_2", "51 mm", "12.4 mm", "24.8 mm"]},
+   {"from": ["mot_tilt_b", 0, "51.4 mm", "23 mm"], "to": ["drv_3", "51 mm", "12.4 mm", "24.8 mm"]}]},
+  {"step": 59, "title": "وصّل سويتشات المهد والبوابة", "wires": [
+   {"from": ["board_main", "90 mm", "9.6 mm", "49.5 mm"], "to": ["sw_closed", "-11 mm", "5 mm", "-12.3 mm"]},
+   {"from": ["sw_closed", "-11 mm", "5 mm", "-12.3 mm"], "to": ["sw_open", "-11 mm", "5 mm", "-12.3 mm"]},
+   {"from": ["sw_closed", "9 mm", "5 mm", "-12.3 mm"], "to": ["board_main", "26.34 mm", "20.2 mm", "38.5 mm"]},
+   {"from": ["sw_open", "9 mm", "5 mm", "-12.3 mm"], "to": ["board_main", "28.88 mm", "20.2 mm", "38.5 mm"]},
+   {"from": ["board_main", "70 mm", "9.6 mm", "49.5 mm"], "to": ["sw_home", "-11 mm", "5 mm", "-12.3 mm"]},
+   {"from": ["sw_home", "9 mm", "5 mm", "-12.3 mm"], "to": ["board_main", "41.58 mm", "20.2 mm", "15.5 mm"]},
+   {"from": ["sw_home", "-11 mm", "5 mm", "-12.3 mm"], "to": ["sw_l", "-11 mm", "5 mm", "-12.3 mm"]},
+   {"from": ["sw_l", "-1 mm", "5 mm", "-12.3 mm"], "to": ["sw_r", "-11 mm", "5 mm", "-12.3 mm"]},
+   {"from": ["sw_r", "-1 mm", "5 mm", "-12.3 mm"], "to": ["board_main", "39.04 mm", "20.2 mm", "15.5 mm"]}]},
+  {"step": 60, "title": "وصّل سويتشات الأبواب الأربعة", "wires": [
+   {"from": ["board_main", "86 mm", "9.6 mm", "49.5 mm"], "to": ["sw_door_l", "-11 mm", "5 mm", "-12.3 mm"]},
+   {"from": ["sw_door_l", "9 mm", "5 mm", "-12.3 mm"], "to": ["sw_door_r", "-11 mm", "5 mm", "-12.3 mm"]},
+   {"from": ["sw_door_r", "9 mm", "5 mm", "-12.3 mm"], "to": ["sw_door_bat", "-11 mm", "5 mm", "-12.3 mm"]},
+   {"from": ["sw_door_bat", "9 mm", "5 mm", "-12.3 mm"], "to": ["sw_door_b", "-11 mm", "5 mm", "-12.3 mm"]},
+   {"from": ["sw_door_b", "9 mm", "5 mm", "-12.3 mm"], "to": ["board_main", "36.5 mm", "20.2 mm", "15.5 mm"]}]},
+  {"step": 61, "title": "وصّل حساسات المسافة الأربعة", "wires": [
+   {"from": [["us_1", "-3.8 mm", "0.5 mm", "-10.6 mm"], ["us_1", "3.8 mm", "0.5 mm", "-10.6 mm"]], "to": [["board_main", "70 mm", "9.6 mm", "52.5 mm"], ["board_main", "69 mm", "9.6 mm", "22 mm"], ["board_main", "92 mm", "9.6 mm", "22 mm"], ["board_main", "70 mm", "9.6 mm", "49.5 mm"]]},
+   {"from": ["board_main", "92 mm", "9.6 mm", "18 mm"], "to": ["board_main", "21.26 mm", "20.2 mm", "38.5 mm"]},
+   {"from": [["us_2", "-3.8 mm", "0.5 mm", "-10.6 mm"], ["us_2", "3.8 mm", "0.5 mm", "-10.6 mm"]], "to": [["board_main", "74 mm", "9.6 mm", "52.5 mm"], ["board_main", "69 mm", "9.6 mm", "22 mm"], ["board_main", "102 mm", "9.6 mm", "22 mm"], ["board_main", "74 mm", "9.6 mm", "49.5 mm"]]},
+   {"from": ["board_main", "102 mm", "9.6 mm", "18 mm"], "to": ["board_main", "23.8 mm", "20.2 mm", "38.5 mm"]},
+   {"from": [["us_3", "-3.8 mm", "0.5 mm", "-10.6 mm"], ["us_3", "3.8 mm", "0.5 mm", "-10.6 mm"]], "to": [["board_main", "78 mm", "9.6 mm", "52.5 mm"], ["board_main", "28.88 mm", "20.2 mm", "15.5 mm"], ["board_main", "112 mm", "9.6 mm", "22 mm"], ["board_main", "78 mm", "9.6 mm", "49.5 mm"]]},
+   {"from": ["board_main", "112 mm", "9.6 mm", "18 mm"], "to": ["board_main", "16.18 mm", "20.2 mm", "38.5 mm"]},
+   {"from": [["us_4", "-3.8 mm", "4.9 mm", "-12.5 mm"], ["us_4", "3.8 mm", "4.9 mm", "-12.5 mm"]], "to": [["board_main", "82 mm", "9.6 mm", "52.5 mm"], ["board_main", "69 mm", "9.6 mm", "22 mm"], ["board_main", "122 mm", "9.6 mm", "22 mm"], ["board_main", "82 mm", "9.6 mm", "49.5 mm"]]},
+   {"from": ["board_main", "122 mm", "9.6 mm", "18 mm"], "to": ["board_main", "18.72 mm", "20.2 mm", "38.5 mm"]},
+   {"from": ["board_main", "69 mm", "9.6 mm", "18 mm"], "to": ["board_main", "31.42 mm", "20.2 mm", "15.5 mm"]}]},
+  {"step": 62, "title": "وصّل حساسات المعادن التلاتة", "wires": [
+   {"from": ["cradle.sensor", "2 mm", 0, "55 mm"], "to": ["term", "92.5 mm", "16.4 mm", "6 mm"]},
+   {"from": ["cradle.sensor", "-2 mm", 0, "55 mm"], "to": ["term", "26.5 mm", "16.4 mm", "6 mm"]},
+   {"from": ["cradle.sensor", 0, "2 mm", "55 mm"], "to": ["board_main", "80 mm", "9.6 mm", "22 mm"]},
+   {"from": ["term", "86.5 mm", "16.4 mm", "6 mm"], "to": ["board_main", "77 mm", "9.6 mm", "22 mm"]},
+   {"from": ["board_main", "80 mm", "9.6 mm", "33 mm"], "to": ["board_main", "13.64 mm", "20.2 mm", "15.5 mm"]},
+   {"from": ["cradle.sensor_f", 0, 0, "55 mm"], "to": ["cradle.sensor", 0, "-3 mm", "55 mm"]},
+   {"from": ["cradle.sensor_r", 0, 0, "55 mm"], "to": ["cradle.sensor", 0, "-3 mm", "55 mm"]}]},
+  {"step": 63, "title": "وصّل الإضاءة", "wires": [
+   {"from": ["term", "82.5 mm", "16.4 mm", "6 mm"], "to": ["mosfet", "6 mm", "12.4 mm", "18 mm"]},
+   {"from": ["term", "36.5 mm", "16.4 mm", "6 mm"], "to": ["mosfet", "6 mm", "12.4 mm", "6 mm"]},
+   {"from": ["board_main", "46.66 mm", "20.2 mm", "15.5 mm"], "to": ["mosfet", "31 mm", "2.6 mm", "18 mm"]},
+   {"from": ["mosfet", "6 mm", "12.4 mm", "14 mm"], "to": ["led_1", "3 mm", "300.4 mm", "-1.5 mm"]},
+   {"from": ["led_1", "3 mm", "300.4 mm", "-1.5 mm"], "to": ["led_2", "3 mm", "300.4 mm", "-1.5 mm"]}]},
+  {"step": 64, "title": "غذّي صينية المعالجة", "wires": [
+   {"from": ["charger", "52 mm", "35.4 mm", "8 mm"], "to": ["fuse_box2", "100 mm", "18.4 mm", "2 mm"]},
+   {"from": ["fuse_box2", "75 mm", "18.4 mm", "2 mm"], "to": ["conv_pi", "10 mm", "50.5 mm", "20.4 mm"]},
+   {"from": ["term", "2.5 mm", "16.4 mm", "6 mm"], "to": ["conv_pi", "22 mm", "50.5 mm", "20.4 mm"]},
+   {"from": ["fuse_box2", "50 mm", "18.4 mm", "2 mm"], "to": ["conv_cm", "10 mm", "50.5 mm", "20.4 mm"]},
+   {"from": ["term", "6.5 mm", "16.4 mm", "6 mm"], "to": ["conv_cm", "22 mm", "50.5 mm", "20.4 mm"]},
+   {"from": ["fuse_box2", "25 mm", "18.4 mm", "2 mm"], "to": ["fan", "10 mm", "12 mm", "80.4 mm"]},
+   {"from": ["term", "16.5 mm", "16.4 mm", "6 mm"], "to": ["fan", "16 mm", "12 mm", "80.4 mm"]}]},
+  {"step": 65, "title": "وصّل الكاميرا والـ Pi والـ ESP32", "wires": [
+   {"from": ["cam_1", "-20.3 mm", 0, "-2.5 mm"], "to": ["pi5", "87.4 mm", "9.5 mm", "16 mm"]},
+   {"from": ["pi5", "17 mm", "52.5 mm", "18 mm"], "to": ["board_main", "49.2 mm", "20.2 mm", "15.5 mm"]},
+   {"from": ["board_main", "33.96 mm", "20.2 mm", "15.5 mm"], "to": ["pi5", "20 mm", "52.5 mm", "18 mm"]}]},
+  {"step": 68, "title": "وصّل البطارية بالمنظم", "wires": [
+   {"from": ["battery", "28 mm", "{battery.width - 28 mm}", "{battery.height + 14.4 mm}"], "to": ["fuse_main", "11.6 mm", "20 mm", "20 mm"]},
+   {"from": ["fuse_main", "68.4 mm", "20 mm", "20 mm"], "to": ["isolator", "22 mm", "30 mm", "-32.5 mm"]},
+   {"from": ["isolator", "-22 mm", "30 mm", "-32.5 mm"], "to": ["charger", "96 mm", "35.4 mm", "8 mm"]},
+   {"from": ["battery", "{battery.length - 28 mm}", "{battery.width - 28 mm}", "{battery.height + 14.4 mm}"], "to": ["charger", "74 mm", "35.4 mm", "8 mm"]}]},
+  {"step": 69, "title": "وصّل اللوح الشمسي في الآخر", "wires": [
+   {"from": ["canopy.panel_glass", "440 mm", 0, "-0.5 mm"], "to": ["charger", "140 mm", "35.4 mm", "8 mm"]},
+   {"from": ["canopy.panel_glass", "460 mm", 0, "-0.5 mm"], "to": ["charger", "118 mm", "35.4 mm", "8 mm"]}]}
+ ]
+}

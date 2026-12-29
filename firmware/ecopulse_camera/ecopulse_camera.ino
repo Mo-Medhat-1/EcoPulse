@@ -2,19 +2,30 @@
   EcoPulse - camera board (ESP32-S3-CAM with OV3660). Arduino C++.
   Board in Arduino IDE: "ESP32S3 Dev Module".
   Tools > PSRAM: "OPI PSRAM" for N8R8 / N16R8 modules (read the metal can on the board).
+  Tools > USB CDC On Boot: "Enabled", USB Mode: "Hardware CDC and JTAG".
   Never run on real hardware.
 
-  Link to the main ESP32, 115200 baud, through R20 and R21:
-    receives "SNAP"  -> answers "PLASTIC,0.93" / "METAL,0.88" / "NONE,0.00"
-    receives "PING"  -> answers "READY" or "NOCAM"
+  The same upload works in both setups:
+
+  1. With a Raspberry Pi 5 (the CAD of 29 Dec 2026; the Pi is NOT confirmed yet).
+     This board only takes pictures. One USB cable to the Pi carries data and power, so
+     connect no other 5 V. ASSUMED, the CAD only says "USB": use the board's native USB
+     socket (GPIO 19/20, often marked "USB" or "OTG"), not the one behind a serial chip.
+       receives "PHOTO" -> answers "JPG <bytes> <crc32>", then that many bytes, or "NOPHOTO"
+       receives "PING"  -> answers "READY" or "NOCAM"
+  2. Without a Pi: 5 V from the terminal strip, USB unplugged, and pins 47 / 21 wired to
+     the main ESP32 through R20 and R21, 115200 baud:
+       receives "SNAP"  -> answers "PLASTIC,0.93" / "METAL,0.88" / "NONE,0.00"
+       receives "PING"  -> answers "READY" or "NOCAM"
 
   THERE IS NO RECOGNITION MODEL YET. classify() always answers NONE, so the main
-  board gives every item back. To train a model, collect photos from inside the
+  board gives every item back. With a Pi the model goes in ecopulse_pi.py instead.
+  To train a model, collect photos from inside the
   machine: join the Wi-Fi network this board prints on USB, open http://192.168.4.1
   and save photos of plastic, metal and other items.
 
-  USB Serial commands (115200):
-    p / m / n = TEST ONLY: pretend every item is plastic / metal / nothing
+  USB Serial commands for a person (115200):
+    p / m / n = TEST ONLY, without a Pi: pretend every item is plastic / metal / nothing
     a         = back to the real answer
     i         = information, including the Wi-Fi password
 */
@@ -23,8 +34,9 @@
 #include <WiFi.h>
 #include "esp_camera.h"
 #include "esp_random.h"
+#include "esp_rom_crc.h"
 
-// ---------- Link to the main board (docs/spec.md, pins NOT confirmed) ----------
+// ---------- Link to the main board without a Pi (docs/spec.md, pins NOT confirmed) ----------
 const int PIN_LINK_RX = 47, PIN_LINK_TX = 21;
 
 // ---------- Camera pins ----------
@@ -92,7 +104,7 @@ camera_fb_t *takePhoto() {
 // ---------- Recognition ----------
 // Put the trained model here: read photo->buf (JPEG, photo->len bytes), set confidence
 // (0 to 1) and return AN_PLASTIC, AN_METAL or AN_NONE. The answer must reach the main
-// board within 3 seconds of SNAP.
+// board within 2 seconds of SNAP.
 Answer classify(const camera_fb_t *photo, float &confidence) {
   confidence = 0;
   return AN_NONE;
@@ -117,6 +129,16 @@ void answerSnap() {
   const char *name = a == AN_PLASTIC ? "PLASTIC" : a == AN_METAL ? "METAL" : "NONE";
   Link.printf("%s,%.2f\n", name, confidence);
   Serial.printf("SNAP -> %s,%.2f\n", name, confidence);
+}
+
+// ---------- Raspberry Pi over USB ----------
+// The checksum lets the Pi refuse a damaged picture. It is the usual CRC-32 (zlib).
+void sendPhoto() {
+  camera_fb_t *photo = takePhoto();
+  if (!photo) { Serial.print("NOPHOTO\n"); return; }
+  Serial.printf("JPG %u %08lx\n", (unsigned)photo->len, (unsigned long)esp_rom_crc32_le(0, photo->buf, photo->len));
+  Serial.write(photo->buf, photo->len);
+  esp_camera_fb_return(photo);
 }
 
 // ---------- Photo page ----------
@@ -160,12 +182,18 @@ void startWeb() {
 void printInfo() {
   Serial.printf("Camera: %s | PSRAM: %s | answers: %s\n", cameraOk ? "ok" : "NOT WORKING",
                 psramFound() ? "ok" : "none", forced == AN_REAL ? "real (no model yet: always NONE)" : "TEST");
+#if !ARDUINO_USB_CDC_ON_BOOT
+  Serial.println("USB for the Raspberry Pi: OFF. Set Tools > USB CDC On Boot to Enabled and upload again.");
+#endif
   Serial.printf("Photo page: Wi-Fi %s, password %s, then http://%s\n", WIFI_NAME,
                 wifiPassword.c_str(), WiFi.softAPIP().toString().c_str());
 }
 
 // ---------- Main ----------
 void setup() {
+#if ARDUINO_USB_CDC_ON_BOOT && ARDUINO_USB_MODE
+  Serial.setTxBufferSize(4096);    // pictures are tens of kilobytes
+#endif
   Serial.begin(115200);
   Link.begin(115200, SERIAL_8N1, PIN_LINK_RX, PIN_LINK_TX);
   delay(500);
@@ -186,8 +214,16 @@ void loop() {
     else if (line.endsWith("PING")) Link.print(cameraOk ? "READY\n" : "NOCAM\n");
     line = "";
   }
+  static String usbLine;           // the Pi sends capital words, a person sends one small letter
   while (Serial.available()) {
     char c = Serial.read();
+    if (c >= 'A' && c <= 'Z') { if (usbLine.length() < 20) usbLine += c; continue; }
+    if (c == '\n') {
+      if (usbLine.endsWith("PHOTO")) sendPhoto();
+      else if (usbLine.endsWith("PING")) Serial.print(cameraOk ? "READY\n" : "NOCAM\n");
+      usbLine = "";
+      continue;
+    }
     if (c == 'p') forced = AN_PLASTIC;
     else if (c == 'm') forced = AN_METAL;
     else if (c == 'n') forced = AN_NONE;

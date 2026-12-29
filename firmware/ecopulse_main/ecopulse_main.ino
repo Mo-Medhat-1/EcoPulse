@@ -23,12 +23,13 @@ const int PIN_EN = 13;                            // all drivers, active LOW
 const int PIN_SW_CLOSED = 32, PIN_SW_OPEN = 33;   // NO to GND: LOW = reached
 const int PIN_SW_HOME = 4;                        // NO to GND: LOW = centred
 const int PIN_SW_ENDS = 16;   // two NC in series: HIGH = at an end OR wire cut
-const int PIN_DOORS = 17;     // SW6-SW8 in series: LOW = all closed (SW9-SW11 cut the 12 V)
-const int PIN_TRIG_BINS = 18, PIN_TRIG_ITEM = 19; // 18 also fires the user sensor
+const int PIN_DOORS = 17;     // 4 doors in series (left, right, battery, back): LOW = all closed.
+                              // SW9-SW11 also cut the motor 12 V, but not for the battery door
+const int PIN_TRIG_BINS = 18, PIN_TRIG_ITEM = 19; // 18 also fires the user sensor (JSN-SR04T)
 const int PIN_ECHO_PLASTIC = 34, PIN_ECHO_METAL = 35;
 const int PIN_ECHO_ITEM = 36, PIN_ECHO_USER = 39;
-const int PIN_METAL = 23;                         // via PC817: LOW = metal
-const int PIN_CAM_TX = 5, PIN_CAM_RX = 15;
+const int PIN_METAL = 23;                         // 3 sensors in parallel via PC817: LOW = metal
+const int PIN_CAM_TX = 5, PIN_CAM_RX = 15;        // Raspberry Pi 5, or the camera board without a Pi
 const int PIN_LED = 2;
 const int PIN_SDA = 21, PIN_SCL = 22;
 
@@ -45,7 +46,7 @@ const unsigned TILT_SLOW_US = 2500, TILT_FAST_US = 1100;
 const long RAMP_STEPS = 120;
 
 // ---------- Thresholds, all ASSUMED ----------
-const int USER_CM = 60;            // someone is standing in front
+const int USER_CM = 60;            // someone is standing in front. The JSN-SR04T is blind below about 20-25 cm
 const int ITEM_CM = 25;            // below this an item is in the cradle
 const int BIN_FULL_CM = 12;        // sensor to top of the pile
 const float CAM_MIN_CONF = 0.70;
@@ -53,7 +54,7 @@ const unsigned long ITEM_WAIT_MS = 15000;
 const unsigned long ITEM_STABLE_MS = 1000;
 const unsigned long ITEM_GONE_MS = 15000;  // long, so you can move the slider
 const unsigned long TAKE_BACK_MS = 30000;
-const unsigned long CAM_TIMEOUT_MS = 3000;
+const unsigned long CAM_TIMEOUT_MS = 2000;  // CAD: no answer in 2 s = give the item back
 const unsigned long DUMP_HOLD_MS = 800;
 const int CLOSE_TRIES = 3;
 const int POINTS_PLASTIC = 10, POINTS_METAL = 15;
@@ -255,7 +256,8 @@ bool closeShutter() {
 }
 
 // ---------- Camera ----------
-// Protocol of ecopulse_camera.ino, 115200: send "SNAP\n", get "PLASTIC,0.93" / "METAL,0.88" / "NONE,0.00"
+// Answered by the Raspberry Pi (ecopulse_pi.py) or, without a Pi, by ecopulse_camera.ino.
+// 115200 baud is ASSUMED, the CAD does not give it: send "SNAP\n", get "PLASTIC,0.93" / "METAL,0.88" / "NONE,0.00"
 Item askCamera(float &conf) {
   while (Serial2.available()) Serial2.read();
   Serial2.print("SNAP\n");
@@ -281,7 +283,8 @@ Item askCamera(float &conf) {
   return IT_UNKNOWN;
 }
 
-// The metal sensor misses about half the cans, so "no metal" proves nothing.
+// Three metal sensors in parallel: any one of them means metal. How many cans they
+// still miss has not been tested, so "no metal" is not used as proof.
 // "Metal" together with a plastic verdict is a conflict: give the item back.
 Item identify() {
   float conf;

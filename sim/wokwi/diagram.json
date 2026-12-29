@@ -248,7 +248,7 @@
   },
   {
    "type": "wokwi-slide-switch",
-   "id": "door_b",
+   "id": "door_bat",
    "left": 380,
    "top": 220,
    "attrs": {
@@ -257,8 +257,26 @@
   },
   {
    "type": "wokwi-text",
+   "id": "t_door_bat",
+   "left": 375,
+   "top": 195,
+   "attrs": {
+    "text": "Door battery"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "door_b",
+   "left": 470,
+   "top": 220,
+   "attrs": {
+    "value": "1"
+   }
+  },
+  {
+   "type": "wokwi-text",
    "id": "t_door_b",
-   "left": 380,
+   "left": 470,
    "top": 195,
    "attrs": {
     "text": "Door back"
@@ -267,7 +285,7 @@
   {
    "type": "wokwi-slide-switch",
    "id": "metal",
-   "left": 480,
+   "left": 570,
    "top": 220,
    "attrs": {
     "value": ""
@@ -276,7 +294,7 @@
   {
    "type": "wokwi-text",
    "id": "t_metal",
-   "left": 470,
+   "left": 560,
    "top": 195,
    "attrs": {
     "text": "Metal (right = yes)"
@@ -931,6 +949,14 @@
   ],
   [
    "door_r:3",
+   "door_bat:2",
+   "gray",
+   [
+    "v22"
+   ]
+  ],
+  [
+   "door_bat:3",
    "door_b:2",
    "gray",
    [

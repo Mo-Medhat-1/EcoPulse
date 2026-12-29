@@ -7,7 +7,7 @@
   Open the Serial Monitor at 115200 and send one character:
     h  help                     w  watch all switches, doors and the metal sensor
     u  four distance sensors    l  chamber lights on / off
-    c  camera board             d  display (I2C search)
+    c  camera answer            d  display (I2C search)
     1 / 2  shutter motor, a short move each way
     3 / 4  cradle motors, a short move each way
     x  motors off
@@ -17,7 +17,8 @@
 #include <Wire.h>
 
 const int PIN_SHUT_STEP = 25, PIN_SHUT_DIR = 26, PIN_TILT_STEP = 27, PIN_TILT_DIR = 14, PIN_EN = 13;
-const int PIN_SW_CLOSED = 32, PIN_SW_OPEN = 33, PIN_SW_HOME = 4, PIN_SW_ENDS = 16, PIN_DOORS = 17;
+const int PIN_SW_CLOSED = 32, PIN_SW_OPEN = 33, PIN_SW_HOME = 4, PIN_SW_ENDS = 16;
+const int PIN_DOORS = 17;          // 4 doors in series: left, right, battery, back
 const int PIN_TRIG_BINS = 18, PIN_TRIG_ITEM = 19;
 const int PIN_ECHO_PLASTIC = 34, PIN_ECHO_METAL = 35, PIN_ECHO_ITEM = 36, PIN_ECHO_USER = 39;
 const int PIN_METAL = 23, PIN_CAM_TX = 5, PIN_CAM_RX = 15, PIN_LED = 2, PIN_SDA = 21, PIN_SCL = 22;
@@ -42,7 +43,8 @@ void printSwitches() {
 }
 
 void watchSwitches() {
-  Serial.println("Press each switch by hand, open each door, hold metal at the sensor. Send any character to stop.");
+  Serial.println("Press each switch by hand. Open the 4 doors one at a time: left, right, battery, back.\n"
+                 "Hold metal at each of the 3 metal sensors in turn. Send any character to stop.");
   int last = -1;
   while (!Serial.available()) {
     int now = 0;
@@ -61,7 +63,8 @@ void distance(const char *name, int trig, int echo) {
 }
 
 void testDistance() {
-  Serial.println("Hold a hand in front of each sensor. Send any character to stop.");
+  Serial.println("Hold a hand in front of each sensor. Send any character to stop.\n"
+                 "The user sensor (JSN-SR04T) cannot see closer than about 20-25 cm: test it at 40 cm or more.");
   while (!Serial.available()) {
     distance("plastic", PIN_TRIG_BINS, PIN_ECHO_PLASTIC);
     distance("metal", PIN_TRIG_BINS, PIN_ECHO_METAL);
@@ -84,9 +87,9 @@ void testCamera() {
     if (line.length() < 40) line += c;
   }
   line.trim();
-  if (line == "READY") Serial.println("Camera board: OK, the camera works");
-  else if (line == "NOCAM") Serial.println("Camera board answers, but its camera did not start: check the ribbon");
-  else Serial.println("Camera board: NO ANSWER. Check power, GND, and that TX and RX cross over");
+  if (line == "READY") Serial.println("Camera: OK, it answers and works");
+  else if (line == "NOCAM") Serial.println("Something answers, but the camera does not work: check the ribbon, and with a Raspberry Pi its USB cable");
+  else Serial.println("Camera: NO ANSWER. Check that the Raspberry Pi program runs (or the camera board has power), GND, and that TX and RX cross over");
 }
 
 void testDisplay() {
