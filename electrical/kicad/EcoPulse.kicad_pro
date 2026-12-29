@@ -29,8 +29,12 @@
       "Switches and sensors"
     ],
     [
-      "d84220fe-e47b-5e22-a92e-d814ab6dba06",
-      "Camera, lights and display"
+      "d85943b6-1509-538b-9cc7-a43b21e4a2c5",
+      "Camera, Raspberry Pi and tray"
+    ],
+    [
+      "d18b2f1f-e313-5511-8c40-7035a2aa33f2",
+      "Lights and display"
     ]
   ]
 }

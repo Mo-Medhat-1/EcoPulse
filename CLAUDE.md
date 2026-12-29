@@ -37,13 +37,15 @@ Snapshot moved from the claude.ai Project "EcoPulse" on 28 Dec 2026.
 - `docs/spec.md` (imported below): consolidated v3.1 spec. Main reference.
 - `docs/components.md` (imported below): component list and unresolved conflicts.
 - `docs/history.md`: earlier decisions, superseded designs, grant application. Read only when history matters.
-- `cad/`: newest CAD source (v3.1 plus the "Engineering CAD rebuild" additions). `main.asm.txt` is the top assembly,
+- `cad/`: CAD source copy of 28 Dec 2026 (v3.1 plus the "Engineering CAD rebuild" additions). The online CAD is newer
+  (29 Dec: Pi 5, fourth door, second fuse box); only its wires are here, in `electrical/kicad/cad_wires.json`. `main.asm.txt` is the top assembly,
   `*.part.txt` the parts, `*.tab.txt` build steps / wiring map / simulations, `FORMAT.md` the language reference.
-- `firmware/`: Arduino `.ino` sketches (main, camera, part test), compiled with esp32 core 3.3.5, never run on hardware.
+- `firmware/`: Arduino `.ino` sketches (main, camera, part test), compiled with esp32 core 3.3.5, and `ecopulse_pi/` for the
+  Raspberry Pi 5 (not confirmed). Never run on hardware.
   `sim/wokwi/sketch.ino` must stay a copy of `ecopulse_main.ino`. No recognition model yet: `classify()` answers NONE.
 - `sim/wokwi/`: ESP32 sketch and Wokwi circuit (logic only). Steps in its `README.md`.
 - `electrical/`: wiring PDF and KiCad 7+ project, draft, never powered. `kicad/generate.py` writes the `.kicad_*` files,
-  `kicad/check.py` compares the netlist with the CAD wires and the sketch pins,
+  `kicad/check.py` compares the netlist with `cad_wires.json` and the sketch pins,
   `kicad/full_page.py` draws the one-page circuit from the netlist and traces it. Run all three after a change.
   `kicad/pack.py` writes the Arabic detail pages merged into `EcoPulse-electrical-pack.pdf`.
 - `viewer/`: the older v3.1 3D viewer. `parts.json` is 1.8 MB of mesh data: query it with a script, never read it whole.

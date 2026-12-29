@@ -12,7 +12,7 @@ NET = {}
 for part in t.split('(net (code')[1:]:
     n = re.search(r'\(name "([^"]*)"\)', part)[1]
     for p in re.findall(r'\(node \(ref "([^"]*)"\) \(pin "([^"]*)"\)', part): NET[p] = n
-W, H = 2560, 2230
+W, H = 2580, 2510
 RAILC = {'+12V_MOT': '#d11a1a', '+12V_AUX': '#e07b00', '+5V': '#b0189a', '+3V3': '#0a8f5b', 'GND': '#111111'}
 PAL = ['#1f6fd6', '#7a3fc4', '#0f8a99', '#a65a00', '#3f7d1f', '#c2356b', '#4b5fa8', '#8a6d00', '#00796b', '#9c4a2f']
 _c = {}
@@ -51,22 +51,25 @@ def go(a, b, *mid):
 # ---------- power strip ----------
 Y12, YAUX, Y5, YG = 520, 550, 580, 610
 XM, XGL, X5, XA, XG = 290, 320, 2420, 2450, 2480
+XF = {'F5': 2500, 'F6': 2520, 'F7': 2540}          # outputs of the second fuse box
 box('PV1', '', 60, 100, 220, 170, right={'1': (120, 'PV+'), '2': (150, 'PV-')}, fill='#dfeafc'); title(140, 92, 'PV1', 'Solar panel 160 W')
 box('BT1', '', 60, 200, 220, 270, right={'1': (220, '+'), '2': (250, '-')}, fill='#ffd9d9'); title(140, 290, 'BT1', 'Battery 12.8 V')
 T(60, 307, 'DO NOT USE until capacity and BMS are proven', 11, fill='#b00000')
-small('F5', 'F5 15A', 280, 370, 120, '1', '2'); small('F1', 'F1 30A', 280, 370, 220, '1', '2'); small('S1', 'S1 isolator', 420, 520, 220, '1', '2')
+small('F8', 'F8 15A', 280, 370, 120, '1', '2'); small('F1', 'F1 30A', 280, 370, 220, '1', '2'); small('S1', 'S1 isolator', 420, 520, 220, '1', '2')
 box('U1', '', 570, 100, 750, 270, {'1': (120, 'PV+'), '2': (150, 'PV-'), '3': (220, 'BAT+'), '4': (250, 'BAT-')}, {'5': (120, 'LOAD+'), '6': (250, 'LOAD-')}, fill='#dfeafc'); title(660, 92, 'U1', 'Solar controller 20 A PWM')
-go(('PV1', '1'), ('F5', '1')); go(('F5', '2'), ('U1', '1')); go(('PV1', '2'), ('U1', '2')); go(('BT1', '1'), ('F1', '1')); go(('F1', '2'), ('S1', '1')); go(('S1', '2'), ('U1', '3')); go(('BT1', '2'), ('U1', '4'))
+go(('PV1', '1'), ('F8', '1')); go(('F8', '2'), ('U1', '1')); go(('PV1', '2'), ('U1', '2')); go(('BT1', '1'), ('F1', '1')); go(('F1', '2'), ('S1', '1')); go(('S1', '2'), ('U1', '3')); go(('BT1', '2'), ('U1', '4'))
 small('F2', 'F2 5A', 840, 920, 120, '1', '2'); small('F3', 'F3 5A', 840, 920, 220, '1', '2'); small('F4', 'F4 5A', 840, 920, 320, '1', '2')
 L = NET[('U1', '5')]; wire(L, pin('U1', '5'), (800, 120), pin('F2', '1')); wire(L, (800, 120), (800, 220), pin('F3', '1')); wire(L, (800, 220), (800, 320), pin('F4', '1'))
+for i, (r, a) in enumerate((('F5', '5A'), ('F6', '5A'), ('F7', '1A'))): small(r, f'{r} {a}', 840, 920, 370 + 45 * i, '1', '2'); wire(L, (800, 320 + (i and 5 + 45 * i)), (800, 370 + 45 * i), pin(r, '1'))
+T(1230, 362, 'Second fuse box: F5 Raspberry Pi, F6 CM5, F7 tray fan', 13, bold=True)
 small('S2', 'S2 E-STOP', 970, 1080, 120, '1', '2', fill='#ffc9c9')
-for i, (r, d) in enumerate((('SW9', 'left'), ('SW10', 'right'), ('SW11', 'rear'))): small(r, f'{r} door {d}', 1120 + i * 210, 1310 + i * 210, 120, 'COM', 'NO', 'COM', 'NO', 34, '#ffe3b8')
-T(1425, 84, 'DOOR CUT-OFF: any open door cuts the motor 12 V, even if the program hangs', 15, 'middle', True, '#b00000')
+for i, (r, d) in enumerate((('SW9', 'left'), ('SW10', 'right'), ('SW13', 'batt.'), ('SW11', 'rear'))): small(r, f'{r} {d}', 1115 + i * 168, 1267 + i * 168, 120, 'COM', 'NO', 'COM', 'NO', 34, '#ffe3b8')
+T(1425, 84, 'DOOR CUT-OFF: any of the four doors cuts the motor 12 V, even if the program hangs. SW13 is not bought yet.', 15, 'middle', True, '#b00000')
 T(1425, 158, 'Drawn with all doors closed (switch pressed, COM joined to NO)', 11, 'middle')
-go(('F2', '2'), ('S2', '1')); go(('S2', '2'), ('SW9', 'COM')); go(('SW9', 'NO'), ('SW10', 'COM')); go(('SW10', 'NO'), ('SW11', 'COM'))
+go(('F2', '2'), ('S2', '1')); go(('S2', '2'), ('SW9', 'COM')); go(('SW9', 'NO'), ('SW10', 'COM')); go(('SW10', 'NO'), ('SW13', 'COM')); go(('SW13', 'NO'), ('SW11', 'COM'))
 box('U2', '', 980, 200, 1160, 270, {'1': (220, 'IN+'), '2': (250, 'IN-')}, {'3': (220, 'OUT+'), '4': (250, 'OUT-')}, fill='#dfeafc'); title(1070, 192, 'U2', 'XL4015, set to 5.1 V first')
 go(('F3', '2'), ('U2', '1'))
-wire('+12V_MOT', pin('SW11', 'NO'), (1760, 120), (1760, Y12)); wire('+12V_MOT', (XM, Y12), (1920, Y12))
+wire('+12V_MOT', pin('SW11', 'NO'), (1800, 120), (1800, Y12)); wire('+12V_MOT', (XM, Y12), (1920, Y12))
 wire('+12V_AUX', pin('F4', '2'), (940, 320), (940, YAUX)); wire('+12V_AUX', (940, YAUX), (XA, YAUX))
 wire('GND', pin('U2', '2'), (960, 250), (960, YG)); wire('GND', pin('U2', '4'), (1180, 250), (1180, YG)); wire('+5V', pin('U2', '3'), (1210, 220), (1210, Y5)); wire('+5V', (980, Y5), (X5, Y5))
 wire('GND', pin('U1', '6'), (780, 250), (780, YG)); wire('GND', (XGL, YG), (XG, YG))
@@ -102,7 +105,7 @@ def head(y, s): T(XL, y, s, 15, bold=True, fill='#1d4f91')
 y = 700; head(y - 30, 'Distance sensors (5 V echo cut to 3.3 V by 1k / 2k)')
 for i, (r, w) in enumerate((('US1', 'plastic bin'), ('US2', 'metal bin'), ('US3', 'item'), ('US4', 'user'))):
     a, b = f'R{10+2*i}', f'R{11+2*i}'
-    box(r, '', 1900, y - 14, 2140, y + 34, {'2': (y, 'TRIG'), '3': (y + 20, 'ECHO')}, {'1': (y, 'VCC'), '4': (y + 20, 'GND')}, fill='#dfeafc'); T(2020, y + 4, f'{r}  HC-SR04', 13, 'middle', True); T(2020, y + 22, w, 12, 'middle')
+    box(r, '', 1900, y - 14, 2140, y + 34, {'2': (y, 'TRIG'), '3': (y + 20, 'ECHO')}, {'1': (y, 'VCC'), '4': (y + 20, 'GND')}, fill='#dfeafc'); T(2020, y + 4, f'{r}  {"JSN-SR04T" if r == "US4" else "HC-SR04"}', 13, 'middle', True); T(2020, y + 22, w, 12, 'middle')
     small(a, f'{a} 1k', XL + 60, XL + 150, y + 20, '2', '1', h=20); small(b, f'{b} 2k', XL + 60, XL + 150, y + 60, '1', '2', h=20)
     go((r, '3'), (a, '1')); nx = XL + 30; net = NET[(a, '2')]
     wire(net, pin(a, '2'), (nx, y + 20)); wire(net, (nx, y + 20), (nx, y + 60), pin(b, '1')); sig('r', net, y + 20, nx); left_pin(r, '2')
@@ -113,21 +116,32 @@ for r, w in (('SW1', 'shutter closed'), ('SW2', 'shutter open'), ('SW3', 'cradle
     small(r, f'{r} {w}', XL + 60, XL + 280, y, 'NO', 'COM', 'NO', 'COM'); left_pin(r, 'NO'); rail(r, 'COM'); y += 40
 small('SW5', 'SW5 cradle right', XL + 60, XL + 260, y, 'NC', 'COM', 'NC', 'COM'); small('SW4', 'SW4 cradle left', XL + 310, XL + 510, y, 'NC', 'COM', 'NC', 'COM')
 left_pin('SW5', 'NC'); go(('SW5', 'COM'), ('SW4', 'NC')); rail('SW4', 'COM')
-y += 80; head(y - 24, 'Door switches read by the program (second switch on each door)')
-for i, (r, w) in enumerate((('SW8', 'rear'), ('SW7', 'right'), ('SW6', 'left'))): small(r, f'{r} door {w}', XL + 60 + 230 * i, XL + 240 + 230 * i, y, 'NO', 'COM', 'NO', 'COM', fill='#ffe3b8')
-left_pin('SW8', 'NO'); go(('SW8', 'COM'), ('SW7', 'NO')); go(('SW7', 'COM'), ('SW6', 'NO')); rail('SW6', 'COM')
-y += 80; head(y - 26, 'Metal sensor, isolated from the ESP32')
+y += 80; head(y - 24, 'Door switches read by the program (4 doors in series)')
+for i, (r, w) in enumerate((('SW8', 'rear'), ('SW12', 'batt.'), ('SW7', 'right'), ('SW6', 'left'))): small(r, f'{r} {w}', XL + 60 + 200 * i, XL + 220 + 200 * i, y, 'NO', 'COM', 'NO', 'COM', fill='#ffe3b8')
+left_pin('SW8', 'NO'); go(('SW8', 'COM'), ('SW12', 'NO')); go(('SW12', 'COM'), ('SW7', 'NO')); go(('SW7', 'COM'), ('SW6', 'NO')); rail('SW6', 'COM')
+y += 80; head(y - 26, 'Three metal sensors in parallel, isolated from the ESP32')
 box('U4', '', XL + 60, y - 16, XL + 200, y + 36, {'4': (y, 'out'), '3': (y + 20, 'gnd')}, {'1': (y, 'led +'), '2': (y + 20, 'led -')}); T(XL + 130, y + 14, 'U4 PC817', 12, 'middle', True)
 small('R8', 'R8 1k', XL + 260, XL + 340, y, '2', '1', h=20); go(('U4', '1'), ('R8', '2')); rail('R8', '1'); left_pin('U4', '4')
-box('B1', '', 2000, y + 24, 2220, y + 76, {'BK': (y + 40, 'black')}, {'BN': (y + 40, 'brown'), 'BU': (y + 60, 'blue')}, fill='#dfeafc'); T(2105, y + 48, 'B1  metal sensor', 12, 'middle', True); T(2105, y + 64, 'NPN NO, 12 V', 11, 'middle')
-go(('U4', '2'), ('B1', 'BK'), (XL + 230, y + 20), (XL + 230, y + 40)); rail('B1', 'BN'); rail('B1', 'BU')
-gx, gy = pin('U4', '3'); wire('GND', (gx, gy), (XL + 30, gy), (XL + 30, y + 90), (XG, y + 90))
-y += 150; head(y - 26, 'Camera: ESP32-S3-CAM with the OV3660')
+for i, (r, w) in enumerate((('B1', 'middle'), ('B2', 'front'), ('B3', 'back'))):
+    v = y + 60 * i; box(r, '', 2000, v + 24, 2220, v + 76, {'BK': (v + 40, 'black')}, {'BN': (v + 40, 'brown'), 'BU': (v + 60, 'blue')}, fill='#dfeafc'); T(2105, v + 48, f'{r}  metal, {w}', 12, 'middle', True); T(2105, v + 64, 'NPN NO, 12 V', 11, 'middle'); rail(r, 'BN'); rail(r, 'BU')
+    if i: wire(NET[(r, 'BK')], (1960, v - 20), (1960, v + 40), pin(r, 'BK'))
+go(('U4', '2'), ('B1', 'BK'), (XL + 230, y + 20), (XL + 230, y + 40))
+gx, gy = pin('U4', '3'); wire('GND', (gx, gy), (XL + 30, gy), (XL + 30, y + 210), (XG, y + 210))
+y += 290; head(y - 26, 'Camera, Raspberry Pi 5 and processing tray (Pi 5 and CM5 are NOT confirmed)')
 small('R20', 'R20 1k', XL + 60, XL + 150, y, '1', '2', h=20); small('R21', 'R21 1k', XL + 60, XL + 150, y + 40, '1', '2', h=20)
-box('U5', '', 1860, y - 20, 2200, y + 60, {'47': (y, 'GPIO47 RX'), '21': (y + 40, 'GPIO21 TX')}, {'5V': (y, '5V'), 'GND': (y + 20, 'GND')}, bottom={'FPC': (2030, 'camera socket')}, fill='#dfeafc'); T(2030, y + 12, 'U5  ESP32-S3-CAM', 14, 'middle', True)
-box('J1', '', 1940, y + 85, 2120, y + 115, top={'FPC': (2030, '')}, fill='#dfeafc'); T(2030, y + 105, 'J1  OV3660 camera', 13, 'middle', True); T(2130, y + 105, '24-way ribbon, one cable', 11)
-go(('U5', 'FPC'), ('J1', 'FPC')); go(('R20', '2'), ('U5', '47')); go(('R21', '2'), ('U5', '21')); left_pin('R20', '1'); left_pin('R21', '1'); rail('U5', '5V'); rail('U5', 'GND')
-y += 180; head(y - 26, 'Chamber lights')
+box('U10', '', 1790, y - 20, 1990, y + 120, {'10': (y, 'RXD pin 10'), '8': (y + 40, 'TXD pin 8')}, {'USB': (y, 'USB-A'), 'C5': (y + 60, 'USB-C 5.1V'), 'CG': (y + 80, 'USB-C GND')}, bottom={'ETH': (1840, 'network')}, opt=True, fill='#dfeafc'); T(1880, y + 70, 'U10  Pi 5', 14, 'middle', True)
+box('U11', '', 1790, y + 150, 1990, y + 220, right={'C5': (y + 170, 'USB-C 5.1V'), 'CG': (y + 190, 'USB-C GND')}, top={'ETH': (1840, 'network')}, opt=True, fill='#dfeafc'); T(1845, y + 195, 'U11  CM5', 14, 'middle', True)
+box('U5', '', 2080, y - 20, 2260, y + 30, {'USB': (y, 'USB')}, {'FPC': (y, 'socket')}, fill='#dfeafc'); T(2170, y + 20, 'U5  ESP32-S3-CAM', 13, 'middle', True)
+box('J1', '', 2300, y - 20, 2400, y + 30, {'FPC': (y, '')}, fill='#dfeafc'); T(2350, y + 4, 'J1  OV3660', 13, 'middle', True); T(2350, y + 20, '24-way ribbon', 11, 'middle')
+T(1996, y - 6, 'one USB cable', 11)
+for u, f_, v, w in (('U8', 'F5', y + 60, 'for the Pi'), ('U9', 'F6', y + 170, 'for the CM5')):
+    box(u, '', 2080, v - 20, 2320, v + 36, {'OUT+': (v, 'OUT+'), 'OUT-': (v + 20, 'OUT-')}, {'IN+': (v, 'IN+'), 'IN-': (v + 20, 'IN-')}, opt=True); T(2200, v - 4, f'{u}  12 V to 5.1 V', 12, 'middle', True); T(2200, v + 14, f'{w}, 5 A or more', 11, 'middle')
+box('FAN1', '', 2080, y + 240, 2320, y + 290, right={'+': (y + 255, '+'), '-': (y + 275, '-')}, opt=True); T(2200, y + 270, 'FAN1  80 mm, 12 V', 12, 'middle', True)
+go(('U5', 'USB'), ('U10', 'USB')); go(('U5', 'FPC'), ('J1', 'FPC')); go(('U10', 'ETH'), ('U11', 'ETH')); go(('R20', '2'), ('U10', '10')); go(('R21', '2'), ('U10', '8')); left_pin('R20', '1'); left_pin('R21', '1')
+for a, b in (('U10', 'U8'), ('U11', 'U9')): go((a, 'C5'), (b, 'OUT+')); go((a, 'CG'), (b, 'OUT-')); rail(b, 'IN-')
+rail('FAN1', '-')
+for f_, k in (('F5', ('U8', 'IN+')), ('F6', ('U9', 'IN+')), ('F7', ('FAN1', '+'))): x, v = pin(*k); wire(NET[k], pin(f_, '2'), (XF[f_], pin(f_, '2')[1]), (XF[f_], v), (x, v))
+y += 335; head(y - 26, 'Chamber lights')
 box('U6', '', XL + 60, y - 16, XL + 240, y + 76, {'SIG': (y, 'SIG')}, {'V+': (y, 'V+'), 'V-': (y + 20, 'V-'), 'O+': (y + 40, 'OUT+'), 'O-': (y + 60, 'OUT-')}); T(XL + 125, y + 34, 'U6 MOSFET', 12, 'middle', True)
 left_pin('U6', 'SIG'); rail('U6', 'V+'); rail('U6', 'V-')
 for r, dy in (('LED1', 40), ('LED2', 100)): box(r, '', 2000, y + dy - 12, 2160, y + dy + 32, {'+': (y + dy, '+'), '-': (y + dy + 20, '-')}, fill='#fffbe0'); T(2090, y + dy + 14, f'{r} strip 12 V', 12, 'middle', True)
@@ -170,16 +184,17 @@ channel('r', range(1250, 1250 + 16 * 18, 16), up + dn[::-1] + ['+3V3'])
 
 # ---------- notes ----------
 notes = ['How to read it', 'Same colour touching = same wire. A dot is a joint. Lines that cross without a dot do NOT touch.', '',
- 'Doors', 'Each door has two micro switches. One cuts the motor 12 V, the other tells the program.', 'The 5 V boards, the lights and the battery side stay live with a door open.',
+ 'Doors', 'Each door has two micro switches. One cuts the motor 12 V, the other tells the program.', 'SW13 on the battery door is not bought yet (13 needed, 12 bought). Do not bridge its place with a wire.', 'The 5 V boards, the lights and the battery side stay live with a door open.',
  'Before service: press the E-stop, then open the battery isolator S1.', '',
- 'Camera', 'Fit the OV3660 on the ESP32-S3-CAM. An ESP32-C3 has no camera port, so it cannot replace it.', '',
- 'Check on the real parts first', 'LOAD polarity of U1; terminal order of the driver boards; camera pins 21 and 47; ribbon pin order.', 'Micro switch rating at 12 V DC; motor current; 100 uF on each driver VMOT.',
- 'Not bought yet: U2, U4, U6, U7, DS1, B1, S1, S2, TB1, fuses, LED strips.', '',
- 'Spare, not wired', '3 motors 17HS4401, 4 or 5 DRV8825, 1 micro switch, second solar panel.']
+ 'Camera and Raspberry Pi', 'The camera board only takes pictures. The Pi names the item and answers the ESP32 in 2 s, or the item is given back.', 'Never connect USB between the Pi and U3, or a second 5 V to the camera or the Pi.',
+ 'Without a Pi: camera USB unplugged, R20 to camera pin 47, R21 to pin 21, camera 5V to TB1-5 and GND to TB1-11.', '',
+ 'Check on the real parts first', 'Converters U8 and U9: 5.1 V, and IN- joined to OUT-. LOAD polarity of U1; terminal order of the driver boards; camera pins 21 and 47; ribbon pin order.', 'Micro switch rating at 12 V DC; motor current; 100 uF on each driver VMOT.',
+ 'Not bought yet: SW13, U2, U4, U6-U11, DS1, B1-B3, US4, FAN1, S1, S2, TB1, fuses, LED strips.', '',
+ 'Spare, not wired', '3 motors 17HS4401, 4 or 5 DRV8825, 1 HC-SR04, second solar panel.']
 ny = 1740
 for n in notes:
-    h = n in ('How to read it', 'Doors', 'Camera', 'Check on the real parts first', 'Spare, not wired'); T(60, ny, n, 16 if h else 14, bold=h, fill='#1d4f91' if h else '#222'); ny += 22 if n else 10
-T(60, 45, 'EcoPulse: full circuit on one page', 26, bold=True); T(640, 45, 'Draft 0.2, 28 Dec 2026. PROVISIONAL: never powered, not reviewed by an electrician. Do not power from this drawing.', 15, bold=True, fill='#b00000')
+    h = n in ('How to read it', 'Doors', 'Camera and Raspberry Pi', 'Check on the real parts first', 'Spare, not wired'); T(60, ny, n, 16 if h else 14, bold=h, fill='#1d4f91' if h else '#222'); ny += 22 if n else 10
+T(60, 45, 'EcoPulse: full circuit on one page', 26, bold=True); T(640, 45, 'Draft 0.3, 29 Dec 2026. PROVISIONAL: never powered, not reviewed by an electrician. Do not power from this drawing.', 15, bold=True, fill='#b00000')
 
 # ---------- trace the drawing and compare with the netlist ----------
 def on(p, a, b): return min(a[0], b[0]) <= p[0] <= max(a[0], b[0]) and min(a[1], b[1]) <= p[1] <= max(a[1], b[1])

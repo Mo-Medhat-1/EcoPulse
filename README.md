@@ -15,7 +15,7 @@ Supported by the IEEE Region 8 Sustainable Universities Program (IEEE-R8SUP-2026
 
 1. A distance sensor sees someone in front, and the shutter opens.
 2. One item goes into a V-shaped cradle, and the shutter closes.
-3. The camera and a metal sensor check the item.
+3. The camera and three metal sensors check the item.
 4. The cradle tips left for plastic or right for metal. Anything unclear is given back.
 5. The machine records the points. The app that will receive them is planned.
 
@@ -25,15 +25,15 @@ Supported by the IEEE Region 8 Sustainable Universities Program (IEEE-R8SUP-2026
 |---|---|
 | 3D design | v3.1 drawn, not frozen |
 | Controller logic (ESP32) | Runs in the Wokwi simulator, not on hardware |
-| Wiring schematic | Draft 0.2, waiting for an electrician |
+| Wiring schematic | Draft 0.3, waiting for an electrician |
 | Weather protection | Fails the simulated rain test; fixes proposed |
-| Firmware | Three sketches compile; not run on hardware |
+| Firmware | Three ESP32 sketches compile, Raspberry Pi program tested with a pretend camera; not run on hardware |
 | Recognition model and app | Not started in this repository |
 
 ## Try it
 
 - **Simulation:** follow [`sim/wokwi/README.md`](sim/wokwi/README.md) (Arabic) to run the controller in your browser, or watch [one full plastic cycle](sim/wokwi-plastic-cycle.mp4).
-- **Firmware:** three Arduino sketches (`.ino`) with steps in [`firmware/README.md`](firmware/README.md) (Arabic).
+- **Firmware:** three Arduino sketches (`.ino`) and a Raspberry Pi program with steps in [`firmware/README.md`](firmware/README.md) (Arabic).
 - **Wiring:** read the [electrical pack](electrical/EcoPulse-electrical-pack.pdf) (drawings plus Arabic connection tables), the [full circuit on one page](electrical/EcoPulse-full-circuit.pdf), the [detailed sheets](electrical/EcoPulse-wiring.pdf), or `electrical/kicad/EcoPulse.kicad_pro` in KiCad 7 or later.
 - **3D viewer:** run the command below, then open <http://localhost:8000>. It needs an internet connection.
 
@@ -46,16 +46,16 @@ python3 -m http.server 8000 --directory viewer
 | Folder | Contents |
 |---|---|
 | [`docs/`](docs) | [Specification](docs/spec.md), [component list](docs/components.md) and design history |
-| [`cad/`](cad) | Newest CAD source, build steps, and wind and water simulations |
+| [`cad/`](cad) | CAD source of 28 Dec 2026, build steps, and wind and water simulations |
 | [`electrical/`](electrical) | Wiring PDF and KiCad project |
-| [`firmware/`](firmware) | Arduino sketches: main controller, camera board and wiring test |
+| [`firmware/`](firmware) | Arduino sketches (main controller, camera board, wiring test) and the Raspberry Pi program |
 | [`sim/`](sim) | ESP32 sketch, Wokwi circuit and recordings |
 | [`viewer/`](viewer) | 3D viewer of the older v3.1 model |
 | [`model/`](model) | Reserved for the FreeCAD script, not added yet |
 
 ## Main hardware
 
-ESP32 controller, ESP32-S3-CAM camera board, three stepper motors with DRV8825 drivers, four HC-SR04 distance sensors, a 160 W solar panel and a 12.8 V battery, in a plywood body of 1000 x 820 x 1900 mm. Some parts are not confirmed yet; see the [component list](docs/components.md).
+ESP32 controller, ESP32-S3-CAM camera board, Raspberry Pi 5 (not confirmed), three stepper motors with DRV8825 drivers, four ultrasonic distance sensors, three metal sensors, a 160 W solar panel and a 12.8 V battery, in a plywood body of 1000 x 820 x 1900 mm. Some parts are not confirmed yet; see the [component list](docs/components.md).
 
 ## بالعربي
 
