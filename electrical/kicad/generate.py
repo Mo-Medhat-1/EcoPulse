@@ -199,8 +199,8 @@ for a, b in zip(ys, ys[1:]): s.wire((bus, a), (bus, b))
 for yy in ys[1:]: s.dot(bus, yy)
 s.wire((bus, ys[-1]), (bus, ys[-1] + 10.16)); s.label('LOAD+', bus, ys[-1] + 10.16, 270)   # second fuse box, sheet 6
 s.put(ESTOP, 'S2', 'E-STOP, NC contact', 230, s.pin('F2', '2')[1]); s.join(('F2', '2'), ('S2', '1'))
-prev = ('S2', '2')                               # door interlock: spare switches cut the motor 12 V itself
-for i, (ref, val) in enumerate([('SW9', 'door left 12V'), ('SW10', 'door right 12V'), ('SW11', 'door rear 12V')]):
+prev = ('S2', '2')                               # door interlock: a second switch on each door cuts the motor 12 V itself
+for i, (ref, val) in enumerate([('SW9', 'door left 12V'), ('SW10', 'door right 12V'), ('SW13', 'door battery 12V'), ('SW11', 'door rear 12V')]):
     s.put(MSW, ref, val, 262 + i * 33, s.pin('S2', '2')[1]); s.join(prev, (ref, 'COM')); s.nc(ref, 'NC'); prev = (ref, 'NO')
 s.net('SW11', 'NO', '+12V_MOT')
 px, py, _ = s.pin('F3', '2'); s.put(BUCK, 'U2', 'XL4015 set to 5.1V', 245, py + 1.27*2)
@@ -211,13 +211,13 @@ for i, n in enumerate(['+12V_MOT']*2 + ['+12V_AUX']*2 + ['+5V']*2): s.net('TB1',
 for i in range(7, 13): s.net('TB1', str(i), 'GND', 5.08 + 5.08 * (i - 6))
 s.text('ORDER: battery first, panel last. To disconnect: panel first, then battery isolator.\n'
        'S2 is NORMALLY CLOSED and opens when pressed.\n'
-       'SW9-SW11: a closed door presses its switch (COM to NO). Opening the left, right or back door cuts the motor 12 V, even if the program hangs.\n'
-       'The BATTERY DOOR has no such switch: it stops the motors through the program only. Decision still open (13 switches needed, 12 bought).\n'
+       'SW9, SW10, SW13, SW11: a closed door presses its switch (COM to NO). Opening ANY of the four doors cuts the motor 12 V, even if the program hangs.\n'
+       'SW13 (battery door) is NOT BOUGHT YET: 13 switches needed, 12 bought. Without it the motors get no 12 V. Do not bridge its place with a wire.\n'
        'Both cut motor power only. The battery, the lights and the 5 V boards stay live.', 25, 170)
 s.text('OPEN ITEMS\n- BT1: do not use this pack until its capacity and BMS are proven.\n- F1 must sit within 100 mm of the battery +. It is drawn farther away in the CAD.\n'
        '- U1: terminal order matches the marks on the real unit (photo, 28 Dec 2026). Still measure LOAD polarity before fitting F2-F4.\n- XL4015 not bought yet. Set 5.1 V on the bench BEFORE any board is connected.\n'
        '- Wire sizes to be confirmed by an electrician: battery 6 mm2, panel 4 mm2, LOAD 2.5 mm2, branches 1 mm2.\n'
-       '- SW9-SW11 are the spare V-156-1C25 switches. Their DC rating at 12 V and their mounting are NOT confirmed; not drawn in the CAD yet.\n'
+       '- SW9, SW10, SW11 and SW13 are V-156-1C25 switches. Their DC rating at 12 V and their mounting are NOT confirmed; not drawn in the CAD yet.\n'
        '- F8 was called F5 in draft 0.2; the CAD now uses F5-F7 for the second fuse box. LOAD+ feeds both boxes.\n- The 0 V bar joins LOAD- only. Never join it to BAT- outside the controller.', 25, 200)
 
 # --- 2 controller
@@ -272,7 +272,7 @@ sw('SW4', 'cradle end left', 195, 80); sw('SW5', 'cradle end right', 240, 80)
 s.net('SW4', 'COM', 'GND', 2.54); s.join(('SW4', 'NC'), ('SW5', 'COM')); s.net('SW5', 'NC', 'SW_ENDS'); s.nc('SW4', 'NO'); s.nc('SW5', 'NO')
 for i, (ref, val) in enumerate([('SW6', 'door left'), ('SW7', 'door right'), ('SW12', 'door battery'), ('SW8', 'door rear')]): sw(ref, val, 195 + i * 45, 115); s.nc(ref, 'NC')
 s.net('SW6', 'COM', 'GND', 2.54); s.join(('SW6', 'NO'), ('SW7', 'COM')); s.join(('SW7', 'NO'), ('SW12', 'COM')); s.join(('SW12', 'NO'), ('SW8', 'COM')); s.net('SW8', 'NO', 'DOORS')
-s.text('A closed door presses its switch (COM to NO). Any open door breaks the loop\nand the program switches the drivers off. SW9-SW11 (power sheet) also cut the motor 12 V,\nexcept for the battery door SW12, which has the program stop only.', 180, 130)
+s.text('A closed door presses its switch (COM to NO). Any open door breaks the loop\nand the program switches the drivers off. The second switch on each door\n(SW9, SW10, SW13, SW11, power sheet) also cuts the motor 12 V.', 180, 130)
 s.text('Three metal sensors in parallel, isolated from the ESP32', 170, 155, bold=True)
 for i, (ref, val) in enumerate([('B1', 'middle'), ('B2', 'front'), ('B3', 'back')]): s.put(PROX, ref, f'NPN NO, {val}', 195, 180 + i * 32); s.net(ref, 'BN', '+12V_AUX'); s.net(ref, 'BU', 'GND', 5.08)
 s.put(OPTO, 'U4', 'PC817', 300, 183); s.put(R, 'R8', '1k', 270, s.pin('U4', '1')[1], 90)

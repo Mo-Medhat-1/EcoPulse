@@ -69,7 +69,7 @@ Drawn terminal to terminal in the CAD's Build it tab, steps 46-62, 100 wires; GP
 - LOAD+ > 3-way fuse box, 5 A each: F2 > emergency stop NC > motor drivers; F3 > XL4015 at 5.1 V > ESP32, camera, HC-SR04; F4 > LEDs and metal sensor. All grounds meet at terminals 7-12 from LOAD-
 - Changed on 29 Dec 2026, see "Wiring update" below: camera and Pi 5, fourth door, user sensor, metal sensors, second fuse box
 - Open: no hole or gland drawn for the panel cable; panel fuse needs an inline holder; at 1 A per coil the cradle may lack torque with a full 2 L bottle; driver-board terminals, camera pins 21/47 and motor ratings unconfirmed; controller terminal order confirmed by photo (panel, battery, load, each + then -)
-- Door cut-off (user request, schematic draft 0.2): each door gets a second micro switch. SW9-SW11 sit in series after the emergency stop and cut the motor 12 V without the program; SW6-SW8 still tell the ESP32. The battery door added on 29 Dec has no cut-off. Not in the CAD: no mounting drawn. Switch rating at 12 V DC unconfirmed
+- Door cut-off (user request, schematic draft 0.2): each door gets a second micro switch. SW9, SW10, SW13 (battery door, decided 29 Dec) and SW11 sit in series after the emergency stop and cut the motor 12 V without the program; SW6-SW8 and SW12 tell the ESP32. Needs 13 switches; 12 are bought, SW13 is not bought yet. Not in the CAD: no mounting drawn. Switch rating at 12 V DC unconfirmed
 - Camera: OV3660 on the ESP32-S3-CAM. An ESP32-C3 was considered; it has no camera port. Ribbon pin order unconfirmed
 - Metal sensor: one sensor missed a 115 mm can in about half of the possible resting positions, so the CAD now has three
 
@@ -78,7 +78,7 @@ The wires are in `electrical/kicad/cad_wires.json`; the rest of `cad/` is still 
 - Camera: the ESP32-S3-CAM only takes pictures and sends them to the Pi 5 over one USB cable (data and power). The Pi names the item and answers the main ESP32: Pi GPIO14 TX to pin 15, pin 5 to Pi GPIO15 RX, 1k in each wire, common GND. No answer in 2 s: the item is given back. Without a Pi the camera board answers on 5/15 as before. ASSUMED: native USB port, 115200 baud, `/dev/ttyAMA0`
 - Pi 5 and CM5 are NOT confirmed. The CM5 connects to the Pi by a network cable
 - Second fuse box from LOAD+: F5 5 A Pi converter, F6 5 A CM5 converter, F7 1 A 80 mm fan. One 5.1 V converter, 5 A or more, per computer. The panel fuse, F5 in draft 0.2, is now F8
-- Doors: left, right, battery, back in series on pin 17 (SW6, SW7, SW12, SW8). OPEN: the battery door stops the motors through the program only. A power cut-off on all four needs 13 switches and there are 12
+- Doors: left, right, battery, back in series on pin 17 (SW6, SW7, SW12, SW8). All four also cut the motor 12 V, see "Door cut-off" above
 - User sensor: JSN-SR04T on the same wires, blind closer than about 20-25 cm (general figure, not measured)
 - Three metal sensors in parallel on pin 23. How many cans they still miss is not tested, so the program does not treat "no metal" as proof
 

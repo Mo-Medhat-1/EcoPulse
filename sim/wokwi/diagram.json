@@ -365,7 +365,7 @@
   },
   {
    "type": "wokwi-slide-switch",
-   "id": "cut_b",
+   "id": "cut_bat",
    "left": -400,
    "top": 410,
    "attrs": {
@@ -374,8 +374,26 @@
   },
   {
    "type": "wokwi-text",
+   "id": "t_cut_bat",
+   "left": -405,
+   "top": 390,
+   "attrs": {
+    "text": "12V battery"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "cut_b",
+   "left": -320,
+   "top": 410,
+   "attrs": {
+    "value": "1"
+   }
+  },
+  {
+   "type": "wokwi-text",
    "id": "t_cut_b",
-   "left": -400,
+   "left": -320,
    "top": 390,
    "attrs": {
     "text": "12V back"
@@ -775,6 +793,12 @@
   ],
   [
    "cut_r:3",
+   "cut_bat:2",
+   "red",
+   []
+  ],
+  [
+   "cut_bat:3",
    "cut_b:2",
    "red",
    []

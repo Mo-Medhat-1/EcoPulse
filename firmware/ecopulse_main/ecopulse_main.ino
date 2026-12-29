@@ -24,7 +24,7 @@ const int PIN_SW_CLOSED = 32, PIN_SW_OPEN = 33;   // NO to GND: LOW = reached
 const int PIN_SW_HOME = 4;                        // NO to GND: LOW = centred
 const int PIN_SW_ENDS = 16;   // two NC in series: HIGH = at an end OR wire cut
 const int PIN_DOORS = 17;     // 4 doors in series (left, right, battery, back): LOW = all closed.
-                              // SW9-SW11 also cut the motor 12 V, but not for the battery door
+                              // A second switch on each door cuts the motor 12 V itself
 const int PIN_TRIG_BINS = 18, PIN_TRIG_ITEM = 19; // 18 also fires the user sensor (JSN-SR04T)
 const int PIN_ECHO_PLASTIC = 34, PIN_ECHO_METAL = 35;
 const int PIN_ECHO_ITEM = 36, PIN_ECHO_USER = 39;

@@ -63,13 +63,13 @@ L = NET[('U1', '5')]; wire(L, pin('U1', '5'), (800, 120), pin('F2', '1')); wire(
 for i, (r, a) in enumerate((('F5', '5A'), ('F6', '5A'), ('F7', '1A'))): small(r, f'{r} {a}', 840, 920, 370 + 45 * i, '1', '2'); wire(L, (800, 320 + (i and 5 + 45 * i)), (800, 370 + 45 * i), pin(r, '1'))
 T(1230, 362, 'Second fuse box: F5 Raspberry Pi, F6 CM5, F7 tray fan', 13, bold=True)
 small('S2', 'S2 E-STOP', 970, 1080, 120, '1', '2', fill='#ffc9c9')
-for i, (r, d) in enumerate((('SW9', 'left'), ('SW10', 'right'), ('SW11', 'rear'))): small(r, f'{r} door {d}', 1120 + i * 210, 1310 + i * 210, 120, 'COM', 'NO', 'COM', 'NO', 34, '#ffe3b8')
-T(1425, 84, 'DOOR CUT-OFF: left, right and rear door cut the motor 12 V, even if the program hangs. The battery door does NOT.', 15, 'middle', True, '#b00000')
+for i, (r, d) in enumerate((('SW9', 'left'), ('SW10', 'right'), ('SW13', 'batt.'), ('SW11', 'rear'))): small(r, f'{r} {d}', 1115 + i * 168, 1267 + i * 168, 120, 'COM', 'NO', 'COM', 'NO', 34, '#ffe3b8')
+T(1425, 84, 'DOOR CUT-OFF: any of the four doors cuts the motor 12 V, even if the program hangs. SW13 is not bought yet.', 15, 'middle', True, '#b00000')
 T(1425, 158, 'Drawn with all doors closed (switch pressed, COM joined to NO)', 11, 'middle')
-go(('F2', '2'), ('S2', '1')); go(('S2', '2'), ('SW9', 'COM')); go(('SW9', 'NO'), ('SW10', 'COM')); go(('SW10', 'NO'), ('SW11', 'COM'))
+go(('F2', '2'), ('S2', '1')); go(('S2', '2'), ('SW9', 'COM')); go(('SW9', 'NO'), ('SW10', 'COM')); go(('SW10', 'NO'), ('SW13', 'COM')); go(('SW13', 'NO'), ('SW11', 'COM'))
 box('U2', '', 980, 200, 1160, 270, {'1': (220, 'IN+'), '2': (250, 'IN-')}, {'3': (220, 'OUT+'), '4': (250, 'OUT-')}, fill='#dfeafc'); title(1070, 192, 'U2', 'XL4015, set to 5.1 V first')
 go(('F3', '2'), ('U2', '1'))
-wire('+12V_MOT', pin('SW11', 'NO'), (1760, 120), (1760, Y12)); wire('+12V_MOT', (XM, Y12), (1920, Y12))
+wire('+12V_MOT', pin('SW11', 'NO'), (1800, 120), (1800, Y12)); wire('+12V_MOT', (XM, Y12), (1920, Y12))
 wire('+12V_AUX', pin('F4', '2'), (940, 320), (940, YAUX)); wire('+12V_AUX', (940, YAUX), (XA, YAUX))
 wire('GND', pin('U2', '2'), (960, 250), (960, YG)); wire('GND', pin('U2', '4'), (1180, 250), (1180, YG)); wire('+5V', pin('U2', '3'), (1210, 220), (1210, Y5)); wire('+5V', (980, Y5), (X5, Y5))
 wire('GND', pin('U1', '6'), (780, 250), (780, YG)); wire('GND', (XGL, YG), (XG, YG))
@@ -184,12 +184,12 @@ channel('r', range(1250, 1250 + 16 * 18, 16), up + dn[::-1] + ['+3V3'])
 
 # ---------- notes ----------
 notes = ['How to read it', 'Same colour touching = same wire. A dot is a joint. Lines that cross without a dot do NOT touch.', '',
- 'Doors', 'All four doors tell the program. The left, right and rear doors also cut the motor 12 V.', 'The battery door has no cut-off switch: that decision is open (13 switches needed, 12 bought).', 'The 5 V boards, the lights and the battery side stay live with a door open.',
+ 'Doors', 'Each door has two micro switches. One cuts the motor 12 V, the other tells the program.', 'SW13 on the battery door is not bought yet (13 needed, 12 bought). Do not bridge its place with a wire.', 'The 5 V boards, the lights and the battery side stay live with a door open.',
  'Before service: press the E-stop, then open the battery isolator S1.', '',
  'Camera and Raspberry Pi', 'The camera board only takes pictures. The Pi names the item and answers the ESP32 in 2 s, or the item is given back.', 'Never connect USB between the Pi and U3, or a second 5 V to the camera or the Pi.',
  'Without a Pi: camera USB unplugged, R20 to camera pin 47, R21 to pin 21, camera 5V to TB1-5 and GND to TB1-11.', '',
  'Check on the real parts first', 'Converters U8 and U9: 5.1 V, and IN- joined to OUT-. LOAD polarity of U1; terminal order of the driver boards; camera pins 21 and 47; ribbon pin order.', 'Micro switch rating at 12 V DC; motor current; 100 uF on each driver VMOT.',
- 'Not bought yet: U2, U4, U6-U11, DS1, B1-B3, US4, FAN1, S1, S2, TB1, fuses, LED strips.', '',
+ 'Not bought yet: SW13, U2, U4, U6-U11, DS1, B1-B3, US4, FAN1, S1, S2, TB1, fuses, LED strips.', '',
  'Spare, not wired', '3 motors 17HS4401, 4 or 5 DRV8825, 1 HC-SR04, second solar panel.']
 ny = 1740
 for n in notes:

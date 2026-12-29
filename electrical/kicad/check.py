@@ -49,11 +49,11 @@ def pin(e):
     if n == 'isolator': return ('S1', '1' if x > 0 else '2')
     raise KeyError(e)
 SERIES = {frozenset([('U3', '29'), ('U10', '10')]): 'R20', frozenset([('U3', '35'), ('U10', '8')]): 'R21'}   # 1k drawn as a plain wire in the CAD
-CUTOFF = [('S2', '2'), ('SW9', 'COM'), ('SW9', 'NO'), ('SW10', 'COM'), ('SW10', 'NO'), ('SW11', 'COM'), ('SW11', 'NO'), ('TB1', '1')]   # added after the CAD
+CUTOFF = [('S2', '2'), ('SW9', 'COM'), ('SW9', 'NO'), ('SW10', 'COM'), ('SW10', 'NO'), ('SW13', 'COM'), ('SW13', 'NO'), ('SW11', 'COM'), ('SW11', 'NO'), ('TB1', '1')]   # added after the CAD
 wires = 0
 pairs = [(CUTOFF[i], CUTOFF[i + 1]) for i in range(0, len(CUTOFF), 2)]
 cutoff_ok = all(of.get(a) and of.get(a) == of.get(b) for a, b in pairs) and len({of[a] for a, _ in pairs}) == len(pairs)
-if not cutoff_ok: bad.append('door cut-off SW9-SW11 is not in series between the E-stop and +12V_MOT')
+if not cutoff_ok: bad.append('door cut-off SW9, SW10, SW13, SW11 is not in series between the E-stop and +12V_MOT')
 if {of[(f'A{i}', 'VMOT')] for i in (1, 2, 3)} != {of[('SW11', 'NO')]}: bad.append('a driver gets 12 V without passing the doors')
 def same(a, b, why):
     global wires; wires += 1

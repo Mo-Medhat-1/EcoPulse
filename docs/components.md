@@ -15,6 +15,9 @@ List given on 28 Dec 2026, names as written:
 | 1 | Camera WS-OV3660-8225N-40027 |
 | 7 | Stepper motor driver DRV8825 |
 
+## To buy: one more micro switch
+The drawings need 13 micro switches V-156-1C25 and 12 were bought. The missing one is SW13, the battery door cut-off.
+
 ## In the CAD of 29 Dec 2026, not bought
 JSN-SR04T (user sensor), 3x LJ12A3-4-Z/BX metal sensor, 2x 12 V to 5.1 V 10 A converter, second 3-way fuse box, 80 mm 12 V fan.
 Raspberry Pi 5 and CM5: NOT confirmed.
