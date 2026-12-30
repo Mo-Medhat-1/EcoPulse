@@ -2,6 +2,8 @@
   EcoPulse - camera board (ESP32-S3-CAM with OV3660). Arduino C++.
   Board in Arduino IDE: "ESP32S3 Dev Module".
   Tools > PSRAM: "OPI PSRAM" for N8R8 / N16R8 modules (read the metal can on the board).
+  Tools > Partition Scheme: "Huge APP (3MB No OTA/1MB SPIFFS)". The recognition model does not
+  fit the default 1.2 MB.
   Tools > USB CDC On Boot: "Enabled", USB Mode: "Hardware CDC and JTAG".
   Never run on real hardware.
 
@@ -18,9 +20,10 @@
        receives "SNAP"  -> answers "PLASTIC,0.93" / "METAL,0.88" / "NONE,0.00"
        receives "PING"  -> answers "READY" or "NOCAM"
 
-  THERE IS NO RECOGNITION MODEL YET. classify() always answers NONE, so the main
-  board gives every item back. With a Pi the model goes in ecopulse_pi.py instead.
-  To train a model, collect photos from inside the
+  THE MODEL IS A FIRST VERSION, trained on public photos and never tried in the kiosk
+  (ml/v1/README.md). It knows plastic, metal, other and empty. Other, empty and anything it is
+  not sure of are answered NONE, so the main board gives the item back. Setup 1 does not use it.
+  To train a better one, collect photos from inside the
   machine: join the Wi-Fi network this board prints on USB, open http://192.168.4.1
   and save photos of plastic, metal and other items.
 
@@ -35,6 +38,9 @@
 #include "esp_camera.h"
 #include "esp_random.h"
 #include "esp_rom_crc.h"
+#include "esp_heap_caps.h"
+#include "jpeg_decoder.h"
+#include "eco_vision.h"            // the model itself is ecopulse_model.h, made by ml/export.py
 
 // ---------- Link to the main board without a Pi (docs/spec.md, pins NOT confirmed) ----------
 const int PIN_LINK_RX = 47, PIN_LINK_TX = 21;
@@ -49,6 +55,9 @@ const int CAM_PWDN = -1, CAM_RESET = -1;
 const char *WIFI_NAME = "EcoPulse-Camera";
 const int STALE_FRAMES = 2;        // thrown away, so exposure settles after the light turns on
 
+const size_t ARENA_BYTES = 400 * 1024;     // working memory of the model: about 325,000 bytes on an ESP32-S3 (ml/cpp/build.sh)
+const unsigned long ANSWER_MS = 1800;      // the main board stops waiting at 2000 ms
+
 enum Answer { AN_REAL, AN_PLASTIC, AN_METAL, AN_NONE };
 Answer forced = AN_REAL;           // test answer, lost at every restart
 HardwareSerial Link(1);
@@ -56,6 +65,8 @@ WebServer web(80);
 Preferences store;
 String wifiPassword;
 bool cameraOk = false;
+EcoVision vision;
+SET_LOOP_TASK_STACK_SIZE(16 * 1024);   // the default 8 KB is tight for a web page and the model
 
 // ---------- Camera ----------
 bool startCamera() {
@@ -102,17 +113,48 @@ camera_fb_t *takePhoto() {
 }
 
 // ---------- Recognition ----------
-// Put the trained model here: read photo->buf (JPEG, photo->len bytes), set confidence
-// (0 to 1) and return AN_PLASTIC, AN_METAL or AN_NONE. The answer must reach the main
-// board within 2 seconds of SNAP.
+void startVision() {
+  // Too big for the internal memory next to the Wi-Fi, so it goes in PSRAM.
+  uint8_t *arena = (uint8_t *)heap_caps_aligned_alloc(16, ARENA_BYTES, MALLOC_CAP_SPIRAM);
+  if (vision.begin(arena, ARENA_BYTES))
+    Serial.printf("Model ready: %u of %u bytes of PSRAM used\n", (unsigned)vision.arenaUsed(), (unsigned)ARENA_BYTES);
+  else
+    Serial.println("Model did not start: every answer will be NONE. Check Tools > PSRAM.");
+}
+
+// JPEG -> small R,G,B picture (160 x 120 from VGA) -> model. Only a sure plastic or metal is answered.
 Answer classify(const camera_fb_t *photo, float &confidence) {
   confidence = 0;
-  return AN_NONE;
+  if (!vision.ready()) return AN_NONE;
+  esp_jpeg_image_cfg_t job = {};
+  job.indata = photo->buf;
+  job.indata_size = photo->len;
+  job.out_format = JPEG_IMAGE_FORMAT_RGB888;
+  job.out_scale = photo->width >= 4 * ECO_MODEL_SIDE ? JPEG_IMAGE_SCALE_1_4
+                : photo->width >= 2 * ECO_MODEL_SIDE ? JPEG_IMAGE_SCALE_1_2 : JPEG_IMAGE_SCALE_0;
+  esp_jpeg_image_output_t size = {};
+  if (esp_jpeg_get_image_info(&job, &size) != ESP_OK) { Serial.println("Photo not readable"); return AN_NONE; }
+  uint8_t *rgb = (uint8_t *)ps_malloc(size.output_len);
+  if (!rgb) rgb = (uint8_t *)malloc(size.output_len);
+  if (!rgb) { Serial.println("No memory for the photo"); return AN_NONE; }
+  job.outbuf = rgb;
+  job.outbuf_size = size.output_len;
+  bool ok = esp_jpeg_decode(&job, &size) == ESP_OK;
+  if (ok) vision.load(rgb, size.width, size.height);
+  free(rgb);
+  EcoResult r;
+  if (!ok || !vision.run(r)) { Serial.println("Recognition failed"); return AN_NONE; }
+  const char *CLASS_NAME[] = {"plastic", "metal", "other", "empty"};
+  Serial.printf("Model: %s %.2f%s\n", CLASS_NAME[r.best], r.confidence, r.accepted ? "" : " -> not accepted");
+  if (!r.accepted) return AN_NONE;
+  confidence = r.confidence;
+  return r.best == ECO_PLASTIC ? AN_PLASTIC : AN_METAL;
 }
 
 void answerSnap() {
   Answer a = AN_NONE;
   float confidence = 0;
+  unsigned long t0 = millis();
   if (forced != AN_REAL) {
     a = forced;
     confidence = a == AN_NONE ? 0 : 0.99;
@@ -120,8 +162,15 @@ void answerSnap() {
   } else {
     camera_fb_t *photo = takePhoto();
     if (photo) {
+      unsigned long t1 = millis();
       a = classify(photo, confidence);
       esp_camera_fb_return(photo);
+      Serial.printf("Photo %lu ms, recognition %lu ms\n", t1 - t0, millis() - t1);
+      if (millis() - t0 > ANSWER_MS) {   // an old answer must never sort an item
+        Serial.println("Too slow: answering NONE");
+        a = AN_NONE;
+        confidence = 0;
+      }
     } else {
       Serial.println("No photo");
     }
@@ -181,7 +230,7 @@ void startWeb() {
 
 void printInfo() {
   Serial.printf("Camera: %s | PSRAM: %s | answers: %s\n", cameraOk ? "ok" : "NOT WORKING",
-                psramFound() ? "ok" : "none", forced == AN_REAL ? "real (no model yet: always NONE)" : "TEST");
+                psramFound() ? "ok" : "none", forced != AN_REAL ? "TEST" : vision.ready() ? "real (model v1, public photos only)" : "always NONE, the model did not start");
 #if !ARDUINO_USB_CDC_ON_BOOT
   Serial.println("USB for the Raspberry Pi: OFF. Set Tools > USB CDC On Boot to Enabled and upload again.");
 #endif
@@ -200,6 +249,7 @@ void setup() {
   Serial.println("\nEcoPulse camera. Commands: p, m, n = test answers, a = real, i = information");
   cameraOk = startCamera();
   startWeb();
+  startVision();                   // after the Wi-Fi, which needs internal memory
   printInfo();
 }
 
