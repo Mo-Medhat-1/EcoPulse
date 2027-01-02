@@ -89,6 +89,7 @@ uint16_t machineId = 0;            // 0 = test machine, the server never accepts
 uint32_t sessionCounter = 0;       // 0 = this session has no code
 int sessionPlastic = 0, sessionMetal = 0;
 bool sessionOpen = false;
+bool sessionFull = false;          // ended at the item limit: keep its code up before opening again
 char codeText[12] = "";            // "12345 67890" while a code may be shown, else empty
 unsigned long lastUserSeen = 0, lastItemAt = 0, sessionEnd = 0;
 
@@ -165,6 +166,7 @@ void startSession() {
   sessionCounter = saved ? next : 0;
   sessionPlastic = sessionMetal = 0;
   sessionOpen = true;
+  sessionFull = false;
   if (saved) Serial.printf("Session %lu started\n", (unsigned long)next);
   else Serial.println("Session number NOT saved: no code for this session");
 }
@@ -482,12 +484,15 @@ void setup() {
 }
 
 void loop() {
-  static String typed;             // the k command needs a whole line
+  static String typed;             // the k command needs a whole line, or a 3 s pause
+  static unsigned long typedAt = 0;
+  if (typed.length() && millis() - typedAt > 3000) { testCommand(typed); typed = ""; }
   while (Serial.available()) {
     char c = Serial.read();
     if (typed.length() || c == 'k') {
       if (c == '\n' || c == '\r') { testCommand(typed); typed = ""; }
       else if (typed.length() < 40) typed += c;
+      typedAt = millis();
       continue;
     }
     if (c == 's') printStatus();
@@ -514,7 +519,6 @@ void loop() {
       }
       motorsOff();
       checkBins();
-      lastUserSeen = millis();     // nobody was watched while the machine was busy or stopped
       go(ST_IDLE);
       idleScreen();
       break;
@@ -530,7 +534,7 @@ void loop() {
       sessionTick();
       if (fullPlastic && fullMetal) break;
       if (waitUserLeaves && !user) waitUserLeaves = false;
-      if (user && !waitUserLeaves) {
+      if (user && !waitUserLeaves && !(sessionFull && codeText[0])) {
         if (!sessionOpen) codeText[0] = 0;   // a new person: the old code is not theirs
         go(ST_OPEN);
       }
@@ -553,12 +557,15 @@ void loop() {
         break;
       }
       seenSince = 0;
-      if (millis() - stateStart > ITEM_WAIT_MS) {
-        Serial.println("No item: closing");
+      if (userPresent()) lastUserSeen = millis();
+      bool wasOpen = sessionOpen;
+      sessionTick();               // the next person must not join this session
+      bool left = wasOpen && !sessionOpen && millis() - lastUserSeen >= USER_GONE_MS;
+      if (left || millis() - stateStart > ITEM_WAIT_MS) {
+        Serial.println(left ? "User left: closing" : "No item: closing");
         if (!closeShutter()) break;
         motorsOff();
-        waitUserLeaves = true;     // do not flap while the same person stands there
-        lastUserSeen = millis();
+        waitUserLeaves = !left;    // do not flap while the same person stands there
         idleScreen();
         go(ST_IDLE);
       }
@@ -617,7 +624,7 @@ void loop() {
       waitUserLeaves = false;      // the same person may add another item
       if (sessionPlastic + sessionMetal >= SESSION_MAX_ITEMS) {
         endSession("full");        // the next item needs a new code: leave time to copy this one
-        waitUserLeaves = true;
+        sessionFull = waitUserLeaves = true;
       }
       go(ST_IDLE);
       break;

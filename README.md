@@ -50,7 +50,7 @@ python3 -m http.server 8000 --directory viewer
 | [`electrical/`](electrical) | Wiring PDF and KiCad project |
 | [`firmware/`](firmware) | Arduino sketches (main controller, camera board, wiring test, key setup) and the Raspberry Pi program |
 | [`tools/`](tools) | Points code reference in Python, test vectors and the check against the firmware |
-| [`sim/`](sim) | ESP32 sketch, Wokwi circuit and recordings |
+| [`sim/`](sim) | ESP32 sketch, Wokwi circuit, recordings and a PC test of whole visits |
 | [`viewer/`](viewer) | 3D viewer of the older v3.1 model |
 | [`model/`](model) | Reserved for the FreeCAD script, not added yet |
 

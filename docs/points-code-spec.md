@@ -4,9 +4,9 @@ Draft of 2 Jan 2027. The kiosk has no internet and no clock. It shows a signed 1
 
 ## Session
 - Starts at the first accepted item. One code per session, recalculated after every accepted item.
-- Ends when nobody has stood in front for 10 s, when 60 s pass without an item, or at 20 items. The code then stays on the display for 30 s, or until the next person starts. All four numbers are ASSUMED.
+- Ends when nobody has stood in front for 10 s, when 60 s pass without an item, or at 20 items. The code then stays on the display for 30 s, or until the next person starts. All four numbers are ASSUMED. The user sensor is not read while the motors run, so the 10 s start again when a code appears.
 - The session counter is saved in the board's memory (NVS) and read back **before** the first code is calculated. A power cut can skip a number but never use one twice. If saving fails, the display says "No code".
-- After a restart the next item opens a new session. A code already on the display before the power cut still works.
+- After a restart the next item opens a new session. A code somebody copied before the power cut still works. A code nobody had copied is lost, with its points: nothing can show it again.
 
 ## Code
 `HMAC-SHA256(key, message)`, with a different 32-byte key for each machine. Message, 9 bytes, big-endian:
@@ -32,9 +32,9 @@ It fits one 16-character line and is still quick to type. With 138,000 codes val
 
 ## Known limits
 - **A code belongs to whoever types it first.** Someone can photograph the display.
-- **A new person within 10 s joins the previous session.** Both then hold codes for the same counter, and only the first one typed is paid. The same happens to a student who types a code and then adds more items: type the code at the end.
+- **A new person who steps up before the 10 s are over joins the previous session.** Both then hold codes for the same counter, and only the first one typed is paid. The same happens to a student who types a code and then adds more items: type the code at the end.
 - The key can be read by someone who opens the machine and copies the flash. One key per machine keeps the damage to that machine.
 - Erasing the board restarts the counter at 1 and the server answers "already used". Use `counter` in `ecopulse_provision` to raise it again.
 
 ## Files
-`tools/points_code.py` reference and verifier, `tools/points_code_vectors.json` test vectors, `tools/check_points_code.py` compares C with Python, `firmware/ecopulse_provision` writes the key.
+`tools/points_code.py` reference and verifier, `tools/points_code_vectors.json` test vectors, `tools/check_points_code.py` compares C with Python, `sim/host/run.py` runs the sketch through whole visits, `firmware/ecopulse_provision` writes the key.
