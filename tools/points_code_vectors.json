@@ -1,0 +1,18 @@
+{
+ "key": "public test key: bytes 0, 1, 2 ... 31",
+ "vectors": [
+  {"machine": 0, "counter": 1, "plastic": 1, "metal": 0, "code": "5678208737"},
+  {"machine": 0, "counter": 1, "plastic": 0, "metal": 1, "code": "9970260516"},
+  {"machine": 0, "counter": 1, "plastic": 1, "metal": 1, "code": "4316500088"},
+  {"machine": 1, "counter": 1, "plastic": 1, "metal": 0, "code": "2445541802"},
+  {"machine": 1, "counter": 2, "plastic": 1, "metal": 0, "code": "3419271406"},
+  {"machine": 1, "counter": 42, "plastic": 3, "metal": 2, "code": "8346795127"},
+  {"machine": 1, "counter": 42, "plastic": 2, "metal": 3, "code": "5335645032"},
+  {"machine": 1, "counter": 255, "plastic": 20, "metal": 0, "code": "0764687821"},
+  {"machine": 1, "counter": 256, "plastic": 0, "metal": 20, "code": "2783503684"},
+  {"machine": 1, "counter": 65536, "plastic": 10, "metal": 10, "code": "6225886746"},
+  {"machine": 258, "counter": 16909060, "plastic": 5, "metal": 6, "code": "6132235100"},
+  {"machine": 65535, "counter": 4294967295, "plastic": 255, "metal": 255, "code": "0093667739"},
+  {"machine": 1, "counter": 14, "plastic": 1, "metal": 1, "code": "0871788294"}
+ ]
+}

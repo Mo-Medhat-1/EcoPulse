@@ -10,11 +10,15 @@
 
   Upload ecopulse_test first and pass every check, then upload this file.
   Never connect USB while the 5 V wire feeds the board.
-  Serial commands (115200): s = status, r = reset after a fault, z = clear counters
+  Points: a signed 10-digit code on the display, see docs/points-code-spec.md.
+  ecopulse_provision writes the secret key once. Without it the codes are TEST codes.
+  Serial commands (115200): s = status, r = reset after a fault, z = clear counters,
+    k <machine> <counter> <plastic> <metal> = code made with the public TEST key
 */
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <Preferences.h>
+#include <psa/crypto.h>
 
 // ---------- Pins (docs/spec.md) ----------
 const int PIN_SHUT_STEP = 25, PIN_SHUT_DIR = 26;
@@ -57,7 +61,12 @@ const unsigned long TAKE_BACK_MS = 30000;
 const unsigned long CAM_TIMEOUT_MS = 2000;  // CAD: no answer in 2 s = give the item back
 const unsigned long DUMP_HOLD_MS = 800;
 const int CLOSE_TRIES = 3;
-const int POINTS_PLASTIC = 10, POINTS_METAL = 15;
+
+// ---------- Points session (docs/points-code-spec.md), times ASSUMED ----------
+const unsigned long USER_GONE_MS = 10000;     // nobody in front for this long ends the session
+const unsigned long SESSION_IDLE_MS = 60000;  // no item for this long ends it too
+const unsigned long CODE_HOLD_MS = 30000;     // the last code stays on the display after the end
+const int SESSION_MAX_ITEMS = 20;             // the server searches up to this many
 
 enum State { ST_BOOT, ST_IDLE, ST_OPEN, ST_WAIT_ITEM, ST_CLOSE, ST_IDENTIFY,
              ST_DUMP, ST_CENTRE, ST_RETURN_ITEM, ST_DOOR, ST_FAULT };
@@ -74,6 +83,14 @@ bool fullPlastic = false, fullMetal = false;
 bool waitUserLeaves = false;
 unsigned long lastBinCheck = 0;
 long countPlastic = 0, countMetal = 0, countReturned = 0;
+
+uint8_t machineKey[32];            // from NVS, or the public test key
+uint16_t machineId = 0;            // 0 = test machine, the server never accepts it
+uint32_t sessionCounter = 0;       // 0 = this session has no code
+int sessionPlastic = 0, sessionMetal = 0;
+bool sessionOpen = false;
+char codeText[12] = "";            // "12345 67890" while a code may be shown, else empty
+unsigned long lastUserSeen = 0, lastItemAt = 0, sessionEnd = 0;
 
 // ---------- Small helpers ----------
 bool isLow(int pin) {              // 3 equal reads: ignores contact bounce spikes
@@ -101,6 +118,102 @@ void show(const char *a, const char *b) {
   snprintf(line, sizeof line, "%-16s", b); lcd->setCursor(0, 1); lcd->print(line);
 }
 
+// ---------- Points code ----------
+// tools/check_points_code.py compiles this part alone and compares it with tools/points_code.py.
+// HMAC-SHA256 through PSA: newer esp32 cores no longer have mbedtls_md_hmac.
+bool hmac256(const uint8_t key[32], const uint8_t *msg, size_t len, uint8_t mac[32]) {
+  psa_key_attributes_t a = PSA_KEY_ATTRIBUTES_INIT;
+  psa_set_key_type(&a, PSA_KEY_TYPE_HMAC);
+  psa_set_key_usage_flags(&a, PSA_KEY_USAGE_SIGN_MESSAGE);
+  psa_set_key_algorithm(&a, PSA_ALG_HMAC(PSA_ALG_SHA_256));
+  psa_key_id_t id;
+  size_t got = 0;
+  if (psa_crypto_init() != PSA_SUCCESS || psa_import_key(&a, key, 32, &id) != PSA_SUCCESS) return false;
+  bool ok = psa_mac_compute(id, PSA_ALG_HMAC(PSA_ALG_SHA_256), msg, len, mac, 32, &got) == PSA_SUCCESS;
+  psa_destroy_key(id);
+  return ok && got == 32;
+}
+void pointsCode(const uint8_t key[32], uint16_t machine, uint32_t counter, uint8_t plastic,
+                uint8_t metal, char out[12]) {
+  uint8_t msg[9] = {1, (uint8_t)(machine >> 8), (uint8_t)machine, (uint8_t)(counter >> 24),
+                    (uint8_t)(counter >> 16), (uint8_t)(counter >> 8), (uint8_t)counter, plastic, metal};
+  uint8_t mac[32];
+  out[0] = 0;
+  if (!hmac256(key, msg, sizeof msg, mac)) return;
+  uint64_t n = 0;
+  for (int i = 0; i < 8; i++) n = n << 8 | mac[i];
+  n %= 10000000000ULL;
+  snprintf(out, 12, "%05lu %05lu", (unsigned long)(n / 100000), (unsigned long)(n % 100000));
+}
+void testKey(uint8_t key[32]) { for (int i = 0; i < 32; i++) key[i] = i; }   // public on purpose
+// ---------- End of points code ----------
+
+void loadKey() {
+  machineId = store.getUShort("machine", 0);
+  if (machineId == 0 || store.getBytesLength("pkey") != 32 || store.getBytes("pkey", machineKey, 32) != 32) {
+    machineId = 0;
+    testKey(machineKey);
+    Serial.println("NO SECRET KEY: the codes are TEST codes. Run ecopulse_provision once.");
+  }
+}
+
+// The new counter is saved and read back BEFORE any code exists, so a power cut can
+// only skip a number, never use one twice. If saving fails there is no code.
+void startSession() {
+  uint32_t next = store.getUInt("session", 0) + 1;
+  bool saved = next != 0 && store.putUInt("session", next) == 4 && store.getUInt("session", 0) == next;
+  sessionCounter = saved ? next : 0;
+  sessionPlastic = sessionMetal = 0;
+  sessionOpen = true;
+  if (saved) Serial.printf("Session %lu started\n", (unsigned long)next);
+  else Serial.println("Session number NOT saved: no code for this session");
+}
+
+void endSession(const char *why) {
+  sessionOpen = false;
+  sessionEnd = millis();
+  Serial.printf("Session %lu ended: %s\n", (unsigned long)sessionCounter, why);
+}
+
+void showCode() {
+  char line[17];
+  snprintf(line, sizeof line, "P%d M%d %s", sessionPlastic, sessionMetal, machineId ? "code:" : "TEST");
+  show(line, codeText);
+}
+
+// Counts an accepted item and makes the code for everything in this session so far.
+void addToSession(bool plastic) {
+  if (!sessionOpen) startSession();
+  if (plastic) sessionPlastic++; else sessionMetal++;
+  lastItemAt = lastUserSeen = millis();
+  codeText[0] = 0;
+  if (sessionCounter) pointsCode(machineKey, machineId, sessionCounter, sessionPlastic, sessionMetal, codeText);
+  if (codeText[0]) showCode(); else show("Item accepted", "No code, sorry");
+  Serial.printf("CODE %s machine=%u counter=%lu plastic=%d metal=%d%s\n", codeText[0] ? codeText : "none",
+                machineId, (unsigned long)sessionCounter, sessionPlastic, sessionMetal, machineId ? "" : " TEST");
+}
+
+// What the display says while the machine waits
+void idleScreen() {
+  if (codeText[0]) showCode();
+  else if (state == ST_FAULT) show("Out of service", faultText.c_str());
+  else if (state == ST_DOOR) show("Door open", "Motors stopped");
+  else if (fullPlastic && fullMetal) show("Bins are full", "Sorry");
+  else show("EcoPulse ready", "Come closer");
+}
+
+// Ends the session and later clears the code. Runs whenever the machine waits.
+void sessionTick() {
+  unsigned long now = millis();
+  if (sessionOpen) {
+    if (now - lastUserSeen >= USER_GONE_MS) endSession("nobody in front");
+    else if (now - lastItemAt >= SESSION_IDLE_MS) endSession("no more items");
+  } else if (codeText[0] && now - sessionEnd >= CODE_HOLD_MS) {
+    codeText[0] = 0;
+    idleScreen();
+  }
+}
+
 void go(State next) {
   if (next == state) return;
   Serial.printf("[%lu] %s -> %s\n", millis(), STATE_NAME[state], STATE_NAME[next]);
@@ -112,16 +225,16 @@ void fault(const String &why) {
   digitalWrite(PIN_LED, LOW);
   faultText = why;
   Serial.println("FAULT: " + why + "  (fix it, then send r)");
-  show("Out of service", why.c_str());
   go(ST_FAULT);
+  idleScreen();                    // a code already earned stays readable first
 }
 
 void doorStop() {
   motorsOff();
   digitalWrite(PIN_LED, LOW);
   Serial.println("Service door open: motors off");
-  show("Door open", "Motors stopped");
   go(ST_DOOR);
+  idleScreen();
 }
 
 // ---------- Ultrasonic: median of 3, -1 = no echo ----------
@@ -314,10 +427,27 @@ void printStatus() {
     STATE_NAME[state], countPlastic, countMetal, countReturned,
     digitalRead(PIN_SW_CLOSED), digitalRead(PIN_SW_OPEN), digitalRead(PIN_SW_HOME),
     digitalRead(PIN_SW_ENDS), digitalRead(PIN_DOORS), digitalRead(PIN_METAL));
+  Serial.printf("POINTS machine=%u%s last session=%lu %s\n", machineId, machineId ? "" : " (TEST key)",
+    (unsigned long)store.getUInt("session", 0), sessionOpen ? "open" : "ended");
 }
 
 // ---------- Main sequence ----------
 Item current = IT_UNKNOWN;
+
+// "k 1 42 3 2": always the public test key, so a USB cable cannot make real codes.
+void testCommand(const String &line) {
+  unsigned long machine, counter, plastic, metal;
+  if (sscanf(line.c_str(), "k %lu %lu %lu %lu", &machine, &counter, &plastic, &metal) != 4 ||
+      machine > 65535 || plastic > 255 || metal > 255) {
+    Serial.println("Use: k <machine> <counter> <plastic> <metal>");
+    return;
+  }
+  uint8_t key[32];
+  char code[12];
+  testKey(key);
+  pointsCode(key, machine, counter, plastic, metal, code);
+  Serial.printf("TEST CODE %s\n", code);
+}
 unsigned long stateStart = 0;
 
 void setup() {
@@ -342,24 +472,31 @@ void setup() {
     lcd->backlight();
     break;
   }
-  Serial.println("\nEcoPulse controller. Commands: s = status, r = reset, z = clear counters");
+  Serial.println("\nEcoPulse controller. Commands: s = status, r = reset, z = clear counters, k = test code");
   if (!lcd) Serial.println("No display found: running without it");
   store.begin("ecopulse", false);
   countPlastic = store.getLong("plastic", 0);
   countMetal = store.getLong("metal", 0);
+  loadKey();
   show("EcoPulse", "Starting...");
 }
 
 void loop() {
+  static String typed;             // the k command needs a whole line
   while (Serial.available()) {
     char c = Serial.read();
+    if (typed.length() || c == 'k') {
+      if (c == '\n' || c == '\r') { testCommand(typed); typed = ""; }
+      else if (typed.length() < 40) typed += c;
+      continue;
+    }
     if (c == 's') printStatus();
     if (c == 'r' && state == ST_FAULT) go(ST_BOOT);
     if (c == 'z') {
       countPlastic = countMetal = countReturned = 0;
       store.putLong("plastic", 0);
       store.putLong("metal", 0);
-      Serial.println("Counters cleared");
+      Serial.println("Counters cleared");   // the session number is never cleared
     }
   }
   if (state != ST_FAULT && state != ST_DOOR && !doorsClosed()) { doorStop(); return; }
@@ -377,29 +514,33 @@ void loop() {
       }
       motorsOff();
       checkBins();
+      lastUserSeen = millis();     // nobody was watched while the machine was busy or stopped
       go(ST_IDLE);
-      show("EcoPulse ready", "Come closer");
+      idleScreen();
       break;
 
     case ST_IDLE: {
       if (millis() - lastBinCheck > 2000) {
         bool before = fullPlastic && fullMetal;
         checkBins();
-        bool now = fullPlastic && fullMetal;
-        if (now && !before) show("Bins are full", "Sorry");
-        if (!now && before) show("EcoPulse ready", "Come closer");
+        if (before != (fullPlastic && fullMetal)) idleScreen();
       }
-      if (fullPlastic && fullMetal) break;
       bool user = userPresent();
+      if (user) lastUserSeen = millis();
+      sessionTick();
+      if (fullPlastic && fullMetal) break;
       if (waitUserLeaves && !user) waitUserLeaves = false;
-      if (user && !waitUserLeaves) go(ST_OPEN);
+      if (user && !waitUserLeaves) {
+        if (!sessionOpen) codeText[0] = 0;   // a new person: the old code is not theirs
+        go(ST_OPEN);
+      }
       break;
     }
 
     case ST_OPEN:
-      show("Welcome", "Opening...");
+      show(sessionOpen ? "Opening..." : "Welcome", codeText[0] ? codeText : "Opening...");
       if (!openShutter()) break;
-      show("Put ONE item in", "then move hand");
+      show("Put ONE item in", codeText[0] ? codeText : "then move hand");
       stateStart = millis();
       go(ST_WAIT_ITEM);
       break;
@@ -417,7 +558,8 @@ void loop() {
         if (!closeShutter()) break;
         motorsOff();
         waitUserLeaves = true;     // do not flap while the same person stands there
-        show("EcoPulse ready", "Come closer");
+        lastUserSeen = millis();
+        idleScreen();
         go(ST_IDLE);
       }
       break;
@@ -465,18 +607,18 @@ void loop() {
       }
       if (!doorsClosed()) { doorStop(); break; }
       if (!gone) { fault("Item stuck"); break; }
-      int pts = current == IT_PLASTIC ? POINTS_PLASTIC : POINTS_METAL;
       if (current == IT_PLASTIC) store.putLong("plastic", ++countPlastic);
       else store.putLong("metal", ++countMetal);
-      // The app link does not exist yet: this line is where it would be sent.
-      Serial.printf("EVENT {\"item\":\"%s\",\"points\":%d}\n",
-                    current == IT_PLASTIC ? "plastic" : "metal", pts);
-      char line[17];
-      snprintf(line, sizeof line, "+%d points", pts);
-      show("Thank you!", line);
+      Serial.printf("EVENT {\"item\":\"%s\"}\n", current == IT_PLASTIC ? "plastic" : "metal");
+      addToSession(current == IT_PLASTIC);   // the points are worked out by the server
       delay(2000);
       checkBins();
+      lastUserSeen = millis();
       waitUserLeaves = false;      // the same person may add another item
+      if (sessionPlastic + sessionMetal >= SESSION_MAX_ITEMS) {
+        endSession("full");        // the next item needs a new code: leave time to copy this one
+        waitUserLeaves = true;
+      }
       go(ST_IDLE);
       break;
     }
@@ -496,12 +638,14 @@ void loop() {
       motorsOff();
       countReturned++;
       waitUserLeaves = true;
-      show("EcoPulse ready", "Come closer");
+      lastItemAt = lastUserSeen = millis();
+      idleScreen();
       go(ST_IDLE);
       break;
     }
 
     case ST_DOOR:
+      sessionTick();
       if (doorsClosed()) {
         delay(500);                // must stay closed, not bounce
         if (doorsClosed()) { Serial.println("Doors closed: starting again"); go(ST_BOOT); }
@@ -509,6 +653,7 @@ void loop() {
       break;
 
     case ST_FAULT:
+      sessionTick();
       delay(50);
       break;
   }
