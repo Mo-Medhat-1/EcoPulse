@@ -1,0 +1,10 @@
+# datasets, checkpoints and environments never go in git
+data/
+work/
+venv/
+.venv/
+*.keras
+*.h5
+*.zip
+kaggle.json
+__pycache__/
