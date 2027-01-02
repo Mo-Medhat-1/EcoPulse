@@ -47,6 +47,7 @@ uint64_t now = 0, endAt = 60000000;
 std::vector<Planned> plan;
 std::vector<Hook> hooks;
 std::string logText;
+uint64_t motorsUs = 0, lightUs = 0;     // for the energy budget, tools/energy_budget.py
 int openMoves = 0;                 // cradle steps away from home while the shutter is open
 
 void in(double s, Action f) { plan.push_back({now + (uint64_t)(s * 1e6), f, false}); }
@@ -55,6 +56,8 @@ void always(std::string text, Action f) { hooks.push_back({text, f, true}); }   
 void type(double s, const char *text) { in(s, [=] { for (const char *c = text; *c; c++) Serial.in.push_back(*c); }); }
 
 void advance(uint64_t us) {
+  if (!pins[13] && chipPins[chipPin["VMOT"]]) motorsUs += us;   // EN low powers all three motors, moving or not
+  if (pins[2]) lightUs += us;
   uint64_t target = now + us;
   for (;;) {
     for (size_t i = 0; i < plan.size(); i++)
@@ -194,6 +197,7 @@ int main(int argc, char **argv) {
   std::string why;
   for (auto &w : wanted) if (logText.find(w) == std::string::npos) why += " missing: " + w;
   for (auto &w : unwanted) if (logText.find(w) != std::string::npos) why += " unexpected: " + w;
+  if (getenv("V")) fprintf(stderr, "motors powered %.1f s, light on %.1f s\n", motorsUs / 1e6, lightUs / 1e6);
   if (openMoves) why += " cradle moved with the shutter open";
   printf("%s%s\n", why.empty() ? "PASS" : "FAIL", why.c_str());
   return !why.empty();

@@ -42,7 +42,9 @@ Snapshot moved from the claude.ai Project "EcoPulse" on 28 Dec 2026.
   `*.part.txt` the parts, `*.tab.txt` build steps / wiring map / simulations, `FORMAT.md` the language reference.
 - `firmware/`: Arduino `.ino` sketches (main, camera, part test), compiled with esp32 core 3.3.5, and `ecopulse_pi/` for the
   Raspberry Pi 5 (not confirmed). Never run on hardware.
-  `sim/wokwi/sketch.ino` must stay a copy of `ecopulse_main.ino`. No recognition model yet: `classify()` answers NONE.
+  `sim/wokwi/sketch.ino` must stay a copy of `ecopulse_main.ino`. The camera board has a first
+  recognition model (`ml/v1/README.md`, public photos only). The Pi program has none: its `classify()` answers NONE.
+- `docs/energy-budget.md`: the one daily energy budget, written by `tools/energy_budget.py`. Calculated, not measured.
 - `docs/points-code-spec.md`: the offline points code. `tools/points_code.py` is the reference; run
   `tools/check_points_code.py` after any change to the code in `ecopulse_main.ino`. Never put a real key in a file.
 - `sim/host/run.py`: compiles the real sketches on a PC and runs them through 44 scenarios (doors, faults, power cuts,

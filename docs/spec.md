@@ -43,7 +43,8 @@ bl/bw/bh 190/150/100; pl/pw/ph 1220/680/30; controller body 170 x 100 x 35; new 
 - 0 clashes, 13 poses, 114 parts. 2D drop simulation 640/640
 - Torque margin (0.8 Nm holding, 50% dynamic, 2 motors): 1.5 L full 1.8x, 2 L full 1.25x
 - FreeCAD v3.1 without the additions below: mass about 128 kg, tips at about 56 km/h if free-standing. For 100 km/h at 1.5 margin: about 1,050 N on the wall brackets, or about 470 kg ballast
-- Load 67 Wh/day (231 with a Pi 5); one panel 560 Wh, 280 if shaded half the day
+- Load 103 Wh/day expected, 226 high, without a Pi (table in `docs/energy-budget.md`, calculated, not measured)
+- One panel 560 Wh/day, 280 if shaded half the day, about 200 in December
 
 ## Engineering CAD rebuild (28 Dec 2026)
 227 bodies, about 154 kg (bin and battery weights are guesses). No overlap as drawn. Doors, cradle and shutter each moved alone without a clash in a quick check.
