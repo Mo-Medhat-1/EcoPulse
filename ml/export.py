@@ -15,6 +15,9 @@ from train import SIZE, scaled, shrink
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAMERA = os.path.join(HERE, '..', 'firmware', 'ecopulse_camera')
 MAIN_MIN_CONF = 0.70              # CAM_MIN_CONF in ecopulse_main.ino
+# Never below this, whatever the 2% rule says. Plastic is stricter because no sensor confirms it: on the validation
+# photos 0.80 left 2 wrong items of 396, and the 0.723 of the 2% rule left 8 of 417, for 3 points fewer bottles.
+FLOOR = dict(plastic=0.80, metal=MAIN_MIN_CONF)
 WRONG_BIN = 0.02                  # accepted items of a class that may be something else
 
 
@@ -118,8 +121,9 @@ def header(blob, use, path):
 #define ECO_MODEL_SIDE {SIZE}
 #define ECO_MODEL_CLASSES {len(CLASSES)}
 enum {{ {', '.join('ECO_' + c.upper() for c in CLASSES)} }};
-// Lowest confidence that may be answered: the larger of the {MAIN_MIN_CONF:.2f} the main board asks for and the
-// level that kept wrong items in the bin at or under {WRONG_BIN:.0%} on the validation photos.
+// Lowest confidence that may be answered: the larger of a floor (plastic {FLOOR['plastic']:.2f}, because no sensor confirms it,
+// metal {FLOOR['metal']:.2f}, what the main board asks for) and the level that kept wrong items in the bin at or under
+// {WRONG_BIN:.0%} on the validation photos.
 #define ECO_MIN_CONF_PLASTIC {use['plastic']:.8f}f
 #define ECO_MIN_CONF_METAL {use['metal']:.8f}f
 alignas(16) const unsigned char eco_model_tflite[] = {{
@@ -191,7 +195,7 @@ def main():
     for k, m in (('val', va), ('test', te)):
         pq[k], arena = run_camera_code(a.work, small[m])
     t = {c: threshold(pq['val'], y[va], k) for k, c in enumerate(CLASSES)}
-    use = {c: max(MAIN_MIN_CONF, t[c] or 1.1) for c in ('plastic', 'metal')}   # 1.1 = never answered
+    use = {c: max(FLOOR[c], t[c] or 1.1) for c in ('plastic', 'metal')}   # 1.1 = never answered
     ops = header(blob, use, h)
     shutil.copy(h, CAMERA)
     fl, q = measures(pf['test'], y[te], src[te]), measures(pq['test'], y[te], src[te])
@@ -206,7 +210,7 @@ def main():
         val_accuracy=dict(float=measures(pf['val'], y[va], src[va])['accuracy'], int8=measures(pq['val'], y[va], src[va])['accuracy']),
         int8_agrees_with_float_on_test=round(float((pf['test'].argmax(1) == pq['test'].argmax(1)).mean()), 4),
         thresholds=dict(rule=f'lowest confidence that keeps wrong items among the accepted ones <= {WRONG_BIN} on validation (int8)',
-                        from_validation=t, used_in_firmware=use),
+                        from_validation=t, floor=FLOOR, used_in_firmware=use),
         kiosk_decision=dict(val=machine(pq['val'], y[va], use), test=machine(pq['test'], y[te], use)),
     ), open(os.path.join(a.out, 'metrics.json'), 'w'), indent=1)
     plots(hist['history'], hist['head_epochs'], hist['best_epoch'], q['confusion_rows_true_columns_predicted'], a.out)

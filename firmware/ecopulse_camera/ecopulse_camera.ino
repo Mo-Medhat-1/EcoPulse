@@ -1,6 +1,7 @@
 /*
   EcoPulse - camera board (ESP32-S3-CAM with OV3660). Arduino C++.
-  Board in Arduino IDE: "ESP32S3 Dev Module".
+  Board in Arduino IDE: "ESP32S3 Dev Module", core "esp32 by Espressif Systems" 3.3.5.
+  arduino-cli takes the settings below from sketch.yaml by itself; in the IDE set them by hand.
   Tools > PSRAM: "OPI PSRAM" for N8R8 / N16R8 modules (read the metal can on the board).
   Tools > Partition Scheme: "Huge APP (3MB No OTA/1MB SPIFFS)". The recognition model does not
   fit the default 1.2 MB.
@@ -32,6 +33,9 @@
     a         = back to the real answer
     i         = information, including the Wi-Fi password
 */
+#ifndef BOARD_HAS_PSRAM
+#pragma message("Tools > PSRAM is off: the recognition model will not run and every answer will be NONE.")
+#endif
 #include <Preferences.h>
 #include <WebServer.h>
 #include <WiFi.h>
@@ -40,6 +44,9 @@
 #include "esp_rom_crc.h"
 #include "esp_heap_caps.h"
 #include "jpeg_decoder.h"
+#if ESP_ARDUINO_VERSION != ESP_ARDUINO_VERSION_VAL(3, 3, 5)
+#pragma message("Tested with esp32 core 3.3.5 only. Other versions bring another TensorFlow Lite Micro.")
+#endif
 #include "eco_vision.h"            // the model itself is ecopulse_model.h, made by ml/export.py
 
 // ---------- Link to the main board without a Pi (docs/spec.md, pins NOT confirmed) ----------
@@ -66,6 +73,8 @@ Preferences store;
 String wifiPassword;
 bool cameraOk = false;
 EcoVision vision;
+const char *visionProblem = "not started yet";   // why there is no recognition, printed at every SNAP
+struct { unsigned long stale, capture, decode, shrink, model; } took;   // microseconds of the last SNAP
 SET_LOOP_TASK_STACK_SIZE(16 * 1024);   // the default 8 KB is tight for a web page and the model
 
 // ---------- Camera ----------
@@ -105,27 +114,43 @@ bool startCamera() {
 // The caller must give the frame back with esp_camera_fb_return().
 camera_fb_t *takePhoto() {
   if (!cameraOk) return nullptr;
+  unsigned long t0 = micros();
   for (int i = 0; i < STALE_FRAMES; i++) {
     camera_fb_t *old = esp_camera_fb_get();
     if (old) esp_camera_fb_return(old);
   }
-  return esp_camera_fb_get();
+  unsigned long t1 = micros();
+  camera_fb_t *photo = esp_camera_fb_get();
+  took.stale = t1 - t0;
+  took.capture = micros() - t1;
+  return photo;
 }
 
 // ---------- Recognition ----------
+// The model works only with PSRAM: its memory does not fit beside the Wi-Fi. Without it the board
+// keeps running and every answer is NONE.
 void startVision() {
-  // Too big for the internal memory next to the Wi-Fi, so it goes in PSRAM.
-  uint8_t *arena = (uint8_t *)heap_caps_aligned_alloc(16, ARENA_BYTES, MALLOC_CAP_SPIRAM);
-  if (vision.begin(arena, ARENA_BYTES))
+  uint8_t *arena = nullptr;
+  if (!psramFound()) {
+    visionProblem = "no PSRAM found. Check Tools > PSRAM and the module (N8R8 or N16R8)";
+  } else if (!(arena = (uint8_t *)heap_caps_aligned_alloc(16, ARENA_BYTES, MALLOC_CAP_SPIRAM))) {
+    visionProblem = "not enough free PSRAM for the model";
+  } else if (!vision.begin(arena, ARENA_BYTES)) {
+    visionProblem = "the model did not start, ARENA_BYTES may be too small";
+    // arena is not freed: the interpreter may still point to it
+  } else {
+    visionProblem = nullptr;
     Serial.printf("Model ready: %u of %u bytes of PSRAM used\n", (unsigned)vision.arenaUsed(), (unsigned)ARENA_BYTES);
-  else
-    Serial.println("Model did not start: every answer will be NONE. Check Tools > PSRAM.");
+    return;
+  }
+  Serial.printf("NO RECOGNITION: %s. Every answer will be NONE. Free PSRAM: %u bytes\n", visionProblem,
+                (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
 }
 
 // JPEG -> small R,G,B picture (160 x 120 from VGA) -> model. Only a sure plastic or metal is answered.
 Answer classify(const camera_fb_t *photo, float &confidence) {
   confidence = 0;
-  if (!vision.ready()) return AN_NONE;
+  if (visionProblem) { Serial.printf("NO RECOGNITION: %s\n", visionProblem); return AN_NONE; }
   esp_jpeg_image_cfg_t job = {};
   job.indata = photo->buf;
   job.indata_size = photo->len;
@@ -139,11 +164,18 @@ Answer classify(const camera_fb_t *photo, float &confidence) {
   if (!rgb) { Serial.println("No memory for the photo"); return AN_NONE; }
   job.outbuf = rgb;
   job.outbuf_size = size.output_len;
+  unsigned long t0 = micros();
   bool ok = esp_jpeg_decode(&job, &size) == ESP_OK;
+  unsigned long t1 = micros();
   if (ok) vision.load(rgb, size.width, size.height);
+  unsigned long t2 = micros();
   free(rgb);
   EcoResult r;
-  if (!ok || !vision.run(r)) { Serial.println("Recognition failed"); return AN_NONE; }
+  ok = ok && vision.run(r);
+  took.decode = t1 - t0;
+  took.shrink = t2 - t1;
+  took.model = micros() - t2;
+  if (!ok) { Serial.println("Recognition failed"); return AN_NONE; }
   const char *CLASS_NAME[] = {"plastic", "metal", "other", "empty"};
   Serial.printf("Model: %s %.2f%s\n", CLASS_NAME[r.best], r.confidence, r.accepted ? "" : " -> not accepted");
   if (!r.accepted) return AN_NONE;
@@ -155,6 +187,7 @@ void answerSnap() {
   Answer a = AN_NONE;
   float confidence = 0;
   unsigned long t0 = millis();
+  took = {};
   if (forced != AN_REAL) {
     a = forced;
     confidence = a == AN_NONE ? 0 : 0.99;
@@ -162,10 +195,10 @@ void answerSnap() {
   } else {
     camera_fb_t *photo = takePhoto();
     if (photo) {
-      unsigned long t1 = millis();
       a = classify(photo, confidence);
       esp_camera_fb_return(photo);
-      Serial.printf("Photo %lu ms, recognition %lu ms\n", t1 - t0, millis() - t1);
+      Serial.printf("Times in us: old frames %lu, capture %lu, JPEG decode %lu, shrink %lu, model %lu | total %lu ms\n",
+                    took.stale, took.capture, took.decode, took.shrink, took.model, millis() - t0);
       if (millis() - t0 > ANSWER_MS) {   // an old answer must never sort an item
         Serial.println("Too slow: answering NONE");
         a = AN_NONE;
@@ -230,7 +263,8 @@ void startWeb() {
 
 void printInfo() {
   Serial.printf("Camera: %s | PSRAM: %s | answers: %s\n", cameraOk ? "ok" : "NOT WORKING",
-                psramFound() ? "ok" : "none", forced != AN_REAL ? "TEST" : vision.ready() ? "real (model v1, public photos only)" : "always NONE, the model did not start");
+                psramFound() ? "ok" : "none", forced != AN_REAL ? "TEST" : !visionProblem ? "real (model v1, public photos only)" : "always NONE, no recognition");
+  if (visionProblem) Serial.printf("NO RECOGNITION: %s\n", visionProblem);
 #if !ARDUINO_USB_CDC_ON_BOOT
   Serial.println("USB for the Raspberry Pi: OFF. Set Tools > USB CDC On Boot to Enabled and upload again.");
 #endif

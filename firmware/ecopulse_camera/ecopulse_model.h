@@ -6,9 +6,10 @@
 #define ECO_MODEL_SIDE 96
 #define ECO_MODEL_CLASSES 4
 enum { ECO_PLASTIC, ECO_METAL, ECO_OTHER, ECO_EMPTY };
-// Lowest confidence that may be answered: the larger of the 0.70 the main board asks for and the
-// level that kept wrong items in the bin at or under 2% on the validation photos.
-#define ECO_MIN_CONF_PLASTIC 0.72265625f
+// Lowest confidence that may be answered: the larger of a floor (plastic 0.80, because no sensor confirms it,
+// metal 0.70, what the main board asks for) and the level that kept wrong items in the bin at or under
+// 2% on the validation photos.
+#define ECO_MIN_CONF_PLASTIC 0.80000000f
 #define ECO_MIN_CONF_METAL 0.96093750f
 alignas(16) const unsigned char eco_model_tflite[] = {
 0x20,0x00,0x00,0x00,0x54,0x46,0x4c,0x33,0x00,0x00,0x00,0x00,0x14,0x00,0x20,0x00,

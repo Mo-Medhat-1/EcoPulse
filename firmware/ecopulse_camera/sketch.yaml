@@ -1,0 +1,6 @@
+# Build settings that arduino-cli uses on its own: arduino-cli compile firmware/ecopulse_camera
+# Needs the core these were tested with: arduino-cli core install esp32:esp32@3.3.5
+#   PSRAM=opi                  8 MB PSRAM modules (N8R8, N16R8). The model lives there
+#   PartitionScheme=huge_app   3 MB for the program. The sketch is 1.74 MB, the default is 1.2 MB
+#   CDCOnBoot=cdc              USB messages, and the link to a Raspberry Pi
+default_fqbn: esp32:esp32:esp32s3:PSRAM=opi,PartitionScheme=huge_app,CDCOnBoot=cdc
