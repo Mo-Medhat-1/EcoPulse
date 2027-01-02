@@ -1,3 +1,5 @@
 __pycache__/
 *-backups/
 *.kicad_prl
+# secret keys never go in this repository
+*.key

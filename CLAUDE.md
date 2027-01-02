@@ -43,6 +43,10 @@ Snapshot moved from the claude.ai Project "EcoPulse" on 28 Dec 2026.
 - `firmware/`: Arduino `.ino` sketches (main, camera, part test), compiled with esp32 core 3.3.5, and `ecopulse_pi/` for the
   Raspberry Pi 5 (not confirmed). Never run on hardware.
   `sim/wokwi/sketch.ino` must stay a copy of `ecopulse_main.ino`. No recognition model yet: `classify()` answers NONE.
+- `docs/points-code-spec.md`: the offline points code. `tools/points_code.py` is the reference; run
+  `tools/check_points_code.py` after any change to the code in `ecopulse_main.ino`. Never put a real key in a file.
+- `sim/host/run.py`: compiles the real sketches on a PC and runs them through 44 scenarios (doors, faults, power cuts,
+  points sessions). Run it after any change to `firmware/ecopulse_main` or `ecopulse_test`.
 - `sim/wokwi/`: ESP32 sketch and Wokwi circuit (logic only). Steps in its `README.md`.
 - `electrical/`: wiring PDF and KiCad 7+ project, draft, never powered. `kicad/generate.py` writes the `.kicad_*` files,
   `kicad/check.py` compares the netlist with `cad_wires.json` and the sketch pins,

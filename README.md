@@ -17,7 +17,7 @@ Supported by the IEEE Region 8 Sustainable Universities Program (IEEE-R8SUP-2026
 2. One item goes into a V-shaped cradle, and the shutter closes.
 3. The camera and three metal sensors check the item.
 4. The cradle tips left for plastic or right for metal. Anything unclear is given back.
-5. The machine records the points. The app that will receive them is planned.
+5. The display shows a signed 10-digit code for the whole visit. You will type it in the web app, which is planned, to get the points. The machine needs no internet ([how it works](docs/points-code-spec.md)).
 
 ## Status
 
@@ -27,13 +27,13 @@ Supported by the IEEE Region 8 Sustainable Universities Program (IEEE-R8SUP-2026
 | Controller logic (ESP32) | Runs in the Wokwi simulator, not on hardware |
 | Wiring schematic | Draft 0.3, waiting for an electrician |
 | Weather protection | Fails the simulated rain test; fixes proposed |
-| Firmware | Three ESP32 sketches compile, Raspberry Pi program tested with a pretend camera; not run on hardware |
+| Firmware | Four ESP32 sketches compile, Raspberry Pi program tested with a pretend camera; not run on hardware |
 | Recognition model and app | Not started in this repository |
 
 ## Try it
 
 - **Simulation:** follow [`sim/wokwi/README.md`](sim/wokwi/README.md) (Arabic) to run the controller in your browser, or watch [one full plastic cycle](sim/wokwi-plastic-cycle.mp4).
-- **Firmware:** three Arduino sketches (`.ino`) and a Raspberry Pi program with steps in [`firmware/README.md`](firmware/README.md) (Arabic).
+- **Firmware:** four Arduino sketches (`.ino`) and a Raspberry Pi program with steps in [`firmware/README.md`](firmware/README.md) (Arabic).
 - **Wiring:** read the [electrical pack](electrical/EcoPulse-electrical-pack.pdf) (drawings plus Arabic connection tables), the [full circuit on one page](electrical/EcoPulse-full-circuit.pdf), the [detailed sheets](electrical/EcoPulse-wiring.pdf), or `electrical/kicad/EcoPulse.kicad_pro` in KiCad 7 or later.
 - **3D viewer:** run the command below, then open <http://localhost:8000>. It needs an internet connection.
 
@@ -48,8 +48,9 @@ python3 -m http.server 8000 --directory viewer
 | [`docs/`](docs) | [Specification](docs/spec.md), [component list](docs/components.md) and design history |
 | [`cad/`](cad) | CAD source of 28 Dec 2026, build steps, and wind and water simulations |
 | [`electrical/`](electrical) | Wiring PDF and KiCad project |
-| [`firmware/`](firmware) | Arduino sketches (main controller, camera board, wiring test) and the Raspberry Pi program |
-| [`sim/`](sim) | ESP32 sketch, Wokwi circuit and recordings |
+| [`firmware/`](firmware) | Arduino sketches (main controller, camera board, wiring test, key setup) and the Raspberry Pi program |
+| [`tools/`](tools) | Points code reference in Python, test vectors and the check against the firmware |
+| [`sim/`](sim) | ESP32 sketch, Wokwi circuit, recordings and a PC test of whole visits |
 | [`viewer/`](viewer) | 3D viewer of the older v3.1 model |
 | [`model/`](model) | Reserved for the FreeCAD script, not added yet |
 
