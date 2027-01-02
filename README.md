@@ -45,7 +45,7 @@ python3 -m http.server 8000 --directory viewer
 
 | Folder | Contents |
 |---|---|
-| [`docs/`](docs) | [Specification](docs/spec.md), [component list](docs/components.md) and design history |
+| [`docs/`](docs) | [Specification](docs/spec.md), [component list](docs/components.md), [energy budget](docs/energy-budget.md) and design history |
 | [`cad/`](cad) | CAD source of 28 Dec 2026, build steps, and wind and water simulations |
 | [`electrical/`](electrical) | Wiring PDF and KiCad project |
 | [`firmware/`](firmware) | Arduino sketches (main controller, camera board, wiring test, key setup) and the Raspberry Pi program |
